@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-28T15:18",
+ "generado": "2026-11-28T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1157,6 +1157,18 @@
    "ticker": "PUIG",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (27/11/2026 20:03)",
    "detalle": "nº 3436: Puig suscribe acuerdos con la intención de adquirir el 75% del capital social del Grupo Artessence.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P62b8c2b4",
+   "creado": "2026-11-28T18:56",
+   "origen": "cruce con la nube",
+   "ticker": "MRL",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (28/11/2026 18:00)",
+   "detalle": "nº 43870: MERLIN - Operaciones vinculadas Santander 2026",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
