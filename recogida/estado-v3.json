@@ -1,13 +1,14 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-28T13:45",
+ "generado": "2026-11-28T14:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-11-28T13:45",
+  "cuando": "2026-11-28T14:45",
   "ficheros": [
-   "recogida/publicaciones/PUIG.json",
+   "recogida/publicaciones/ISUR.json",
+   "recogida/publicaciones/MVC.json",
    "recogida/publicaciones/dias/2026-11.json"
   ]
  },
