@@ -41,7 +41,7 @@
   function calc(){
     var t=T(), car=C(), n=num(($i('opAcc')||{}).value), pr=num(($i('opPrecio')||{}).value);
     if(!t||!(n>0)||!(pr>0)) return null;
-    var fecha=($i('opFecha')||{}).value||new Date().toISOString().slice(0,10);
+    var fecha=($i('opFecha')||{}).value||new Date()._isoL();
     var lista=(DB.operaciones||[]).filter(function(o){ return o.id!==editando(); }).concat([{id:'__prev',ticker:t,cartera:car,fecha:fecha,tipo:'venta',acciones:n,precio:pr}]);
     var F=null; try{ F=nFifo(lista); }catch(e){ return null; }
     var vend=F.sold.filter(function(s){ return s.opId==='__prev'; });

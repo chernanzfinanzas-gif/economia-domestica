@@ -8,13 +8,13 @@
   if(typeof _calPendNoReg!=='function') return;
   var orig=_calPendNoReg;
   _calPendNoReg=function(T,year){ var r=orig.apply(this,arguments)||[];
-    try{ T=String(T||'').toUpperCase(); var hoy=(typeof _calHoy==='function')?_calHoy():new Date().toISOString().slice(0,10);
+    try{ T=String(T||'').toUpperCase(); var hoy=(typeof _calHoy==='function')?_calHoy():new Date()._isoL();
       var a=(typeof evoAnioM==='function')?evoAnioM(T,year):null, an=DB.divAnotado||{}, exDe={};
       ((a&&a.pagos)||[]).forEach(function(p){ var pg=String(p.pago||'').slice(0,10), ex=String(p.exDiv||'').slice(0,10); if(pg) exDe[pg]=ex; });
       var reg=((DB.dividendos||{})[T]||[]).map(function(d){ return String(d.fecha||'').slice(0,10); }).filter(function(f){ return f&&f<=hoy; });
       return r.filter(function(e){ if(!(e.fecha>hoy)) return true; var ex=exDe[e.fecha];
         if(ex&&an[T+'|'+ex]&&an[T+'|'+ex].tipo!=='descartado') return false;
-        var desde=ex||e.fecha, d0=new Date(Date.parse(desde+'T12:00:00')-3*864e5).toISOString().slice(0,10);
+        var desde=ex||e.fecha, d0=new Date(Date.parse(desde+'T12:00:00')-3*864e5)._isoL();
         return !reg.some(function(f){ return f>=d0; }); });
     }catch(err){ return r; } };
 })();
@@ -32,7 +32,7 @@
   function clave(s){ var w=norm(s).split(' ').filter(function(x){ return x.length>=3&&!GEN[x]; }); return w[0]||''; }
   var cache={k:'',v:{}};
   function delBanco(){ var M=DB.movimientos||[], k=M.length+'|'+Object.keys(DB.dividendos||{}).length+'|'+Object.keys(DB.divAnotado||{}).length; if(cache.k===k) return cache.v;
-    var hoy=new Date().toISOString().slice(0,10), d120=new Date(Date.now()-120*864e5).toISOString().slice(0,10), held=(typeof _emHeldSet==='function')?_emHeldSet():new Set(), C={};
+    var hoy=new Date()._isoL(), d120=new Date(Date.now()-120*864e5)._isoL(), held=(typeof _emHeldSet==='function')?_emHeldSet():new Set(), C={};
     held.forEach(function(t){ var v=(DB.valores||{})[t]||{}; var c=clave(v.nombre||''); if(c) C[c]=t; C[U(t)]=t; });
     var out={};
     M.forEach(function(m){ if(!m.bk||!m.fecha||m.fecha<d120||m.fecha>hoy) return; var cat=((DB.categorias||[]).filter(function(x){ return x.id===m.categoriaId; })[0]||{}).nombre||'';

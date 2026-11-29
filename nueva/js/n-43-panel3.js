@@ -84,7 +84,7 @@
   function cargarLib(){
     if(typeof khEvCargar!=='function') return Promise.resolve();
     return khEvCargar().then(function(){
-      var out=[], hoy=hoyIso(), lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10);
+      var out=[], hoy=hoyIso(), lim=new Date(Date.now()-60*864e5)._isoL();
       var T={}; try{ invPositions().forEach(function(p){ if((+p.acciones||0)>0.0001) T[String(p.ticker||'').toUpperCase()]=1; }); }catch(e){}
       Object.keys(T).forEach(function(t){
         (khEvLista(t)||[]).forEach(function(e){

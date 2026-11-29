@@ -41,7 +41,7 @@ function _dvBase(posHoy){
   DB.diversifBase=DB.diversifBase||null;
   var tot=0; Object.keys(posHoy).forEach(function(t){ tot+=posHoy[t].coste; });
   if((!DB.diversifBase||!DB.diversifBase.pos) && tot>0){
-    DB.diversifBase={ fecha:new Date().toISOString().slice(0,10), pos:JSON.parse(JSON.stringify(posHoy)) };
+    DB.diversifBase={ fecha:new Date()._isoL(), pos:JSON.parse(JSON.stringify(posHoy)) };
     if(typeof scheduleSave==='function')scheduleSave();
   }
   return DB.diversifBase;
@@ -50,7 +50,7 @@ function reiniciarFotoDiversif(){
   var pos=_dvPos(); var tot=0; Object.keys(pos).forEach(function(t){ tot+=pos[t].coste; });
   if(tot<=0){ alert('No hay cartera con coste para fotografiar.'); return; }
   if(!confirm('¿Reiniciar la «foto inicial» de diversificación a la situación de HOY? A partir de ahora el desfase se mide desde este punto.'))return;
-  DB.diversifBase={ fecha:new Date().toISOString().slice(0,10), pos:JSON.parse(JSON.stringify(pos)) };
+  DB.diversifBase={ fecha:new Date()._isoL(), pos:JSON.parse(JSON.stringify(pos)) };
   if(typeof scheduleSave==='function')scheduleSave();
   if(typeof renderDiversifComp==='function')renderDiversifComp();
 }
@@ -107,7 +107,7 @@ function renderDiversifComp(){
 
   H+=_dvEvalBlock(aHoy,aObj);
 
-  var esHoyIgualIni=(base&&base.fecha===new Date().toISOString().slice(0,10));
+  var esHoyIgualIni=(base&&base.fecha===new Date()._isoL());
   if(esHoyIgualIni)H+='<div class="dv-note">La foto inicial se ha tomado hoy, así que <b>Inicial y Hoy coinciden</b> de momento. El desfase entre ambas se irá viendo con el tiempo, según el mercado mueva los pesos.</div>';
 
   /* Tabla por arquetipo */

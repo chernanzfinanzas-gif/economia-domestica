@@ -551,7 +551,7 @@ function _mcMaxIntraSesion(fecha, series, acc, accCierre){
    el gráfico por empresa, para que las dos se lean igual-. Devuelve null mientras las
    series no estén descargadas; quien llama repinta cuando lleguen. */
 function mcSerieIntraCartera(){
-  const hoy=new Date().toISOString().slice(0,10);
+  const hoy=new Date()._isoL();
   const tks=Object.keys(_mcAccionesEn(hoy));
   if(!tks.length) return null;
   if(!_mcSeriesPedidas){ _mcMaxIntradia(); return null; }   /* dispara la descarga */
@@ -624,7 +624,7 @@ function _mcVolcarIntra(series){
    No se guarda nada: el archivo de 5 minutos recoge la sesión de hoy y mañana, al abrir la
    app, el registro se pone al día solo. Aquí solo se deja de mentir en pantalla. */
 function _mcMaxIntradia(valorHoy){
-  const tks=Object.keys(_mcAccionesEn(new Date().toISOString().slice(0,10)));
+  const tks=Object.keys(_mcAccionesEn(new Date()._isoL()));
   if(!_mcSeriesPedidas){
     _mcSeriesPedidas=true;
     if(typeof khCargarSerie5!=='function' || !tks.length) return null;
@@ -653,7 +653,7 @@ function _mcMaxIntradia(valorHoy){
   if(vh > out.valor+0.005){
     const j=(typeof _intradia!=='undefined')?_intradia:(window._intradia||null);
     out.valor=vh;
-    out.fecha=new Date().toISOString().slice(0,10);
+    out.fecha=new Date()._isoL();
     out.hora=(j&&(j.datoHora||j.hora))||'';
     out.parcial=false;
     out.vivo=true;                  /* lo marca la pantalla: es de ahora, no del archivo */

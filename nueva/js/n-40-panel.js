@@ -7,7 +7,7 @@
   var TIPO={exdiv:['EX-DIV','#16A34A'],pago:['PAGO','#0D9488'],junta:['JUNTA','#7C3AED'],res:['RESULTADOS','#2563EB']};
   function agenda(){
     if(typeof calAgenda!=='function') return '';
-    var hoy=new Date(); var hS=hoy.toISOString().slice(0,10), lim=new Date(hoy.getTime()+30*864e5).toISOString().slice(0,10);
+    var hoy=new Date(); var hS=hoy._isoL(), lim=new Date(hoy.getTime()+30*864e5)._isoL();
     var evs=[]; try{ evs=calAgenda(hS); }catch(e){ return ''; }
     var en30=evs.filter(function(e){ return e.fecha<=lim; }); if(en30.length<5) en30=evs.slice(0,5);
     if(!en30.length) return '';

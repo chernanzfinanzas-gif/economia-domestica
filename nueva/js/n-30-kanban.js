@@ -6,13 +6,16 @@
   if(typeof renderEmbudo!=='function') return;
   function fmt(x){ x=+x||0; try{ return x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'; }catch(e){ return window.fmt(x); } }
   function kpis(sec){
-    var caja=(typeof _saldoCajaHoy==='function')?_saldoCajaHoy():null;
-    var hoy=new Date(); hoy.setHours(0,0,0,0); var hS=hoy.toISOString().slice(0,10), lS=new Date(hoy.getTime()+30*864e5).toISOString().slice(0,10);
+    /* 29-nov-2026: la caja nueva (extracto de R4, la de la pestaña Caja) manda; la antigua solo si aquella no puede calcularse */
+    var R=(typeof window.nCajaR4Hoy==='function')?window.nCajaR4Hoy():null, nueva=!!(R&&R.total!=null);
+    var caja=nueva?R.total:((typeof _saldoCajaHoy==='function')?_saldoCajaHoy():null);
+    var hoy=new Date(); hoy.setHours(0,0,0,0); var hS=hoy._isoL(), lS=new Date(hoy.getTime()+30*864e5)._isoL();
     var div=0,apor=0,otros=0; if(typeof cajaMovs==='function'){ try{ cajaMovs().forEach(function(mv){ var f=mv.fecha||''; if(f>hS&&f<=lS){ var e=_emNum(mv.entra); if(mv.div)div+=e; else if(mv.apor)apor+=e; else otros+=e; } }); }catch(e){} }
+    if(nueva){ div=R.div30; apor=R.otros30; otros=0; }
     var ing=div+apor+otros, yr=new Date().getFullYear(), pi=(typeof _planYearInfo==='function')?_planYearInfo(yr):null, libre=pi?pi.remaining:null;
     var nAcc=sec.querySelectorAll('.em-lane .em-card').length;
     return '<div class="n-ctrl n-emk">'+
-      nKpi({c:'#1F4A9A',bg:'#EAF1FD',ic:'💶',t:'Caja bróker hoy',v:caja!=null?fmt(caja):'sin configurar',s:'disponible para comprar',p:'cálculo actual (la caja nueva llega con la fase 3)'})+
+      nKpi({c:'#1F4A9A',bg:'#EAF1FD',ic:'💶',t:'Caja bróker hoy',v:caja!=null?fmt(caja):'sin configurar',s:'disponible para comprar',p:nueva?('efectivo + Foncuenta'+(R.fuente==='R4'&&R.fecha?' · extracto de R4 al '+R.fecha.slice(8,10)+'/'+R.fecha.slice(5,7):'')):'cálculo antiguo: falta el extracto de R4'})+
       nKpi({c:'#16A34A',bg:'#DCFCE7',ic:'📈',t:'Ingresos previstos 30 d',v:(ing>0.005?'+':'')+fmt(ing),vCls:ing>0.005?'n-pos':'',s:'dividendos <b>'+fmt(div)+'</b> · aportaciones <b>'+fmt(apor)+'</b>'})+
       nKpi({c:'#D97706',bg:'#FEF3C7',ic:'🗓️',t:'Presupuesto libre '+yr,v:libre!=null?fmt(libre):'—',vCls:libre!=null&&libre<0?'n-neg':'',s:'lo que queda del Plan de compras del año'})+
       '<div data-nemacc="1">'+nKpi({c:nAcc?'#DC2626':'#16A34A',bg:nAcc?'#FEE2E2':'#DCFCE7',ic:'⚡',t:'Necesita tu acción',v:String(nAcc),vCls:nAcc?'n-neg':'n-pos',s:nAcc?'señales, compras en zona y dividendos sin anotar':'nada pendiente ahora mismo',p:nAcc?'pulsa para ir a la lista':''})+'</div>'+

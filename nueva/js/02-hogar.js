@@ -470,8 +470,8 @@ function _estFechaUTC(iso){ var m=(''+iso).match(/(\d{4})-(\d{2})-(\d{2})/); ret
 function _estDiasDesde(iso){ var d=_estFechaUTC(iso); return d?Math.floor((Date.now()-d.getTime())/86400000):null; }
 function _estFmtFecha(iso){ var d=_estFechaUTC(iso); if(!d)return null; var dias=['dom','lun','mar','mié','jue','vie','sáb']; return dias[d.getUTCDay()]+' '+d.getUTCDate(); }
 function _estFmtFechaCorta(iso){ var d=_estFechaUTC(iso); if(!d)return null; var meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; return d.getUTCDate()+'-'+meses[d.getUTCMonth()]; }
-function _estProximoLunes(iso){ var d=_estFechaUTC(iso)||new Date(); d=new Date(d.getTime()); do{ d.setUTCDate(d.getUTCDate()+1); }while(d.getUTCDay()!==1); return d.toISOString().slice(0,10); }
-function _estProximoPrimerLunes(iso){ var b=_estFechaUTC(iso)||new Date(); var d=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,1)); while(d.getUTCDay()!==1){ d.setUTCDate(d.getUTCDate()+1); } return d.toISOString().slice(0,10); }
+function _estProximoLunes(iso){ var d=_estFechaUTC(iso)||new Date(); d=new Date(d.getTime()); do{ d.setUTCDate(d.getUTCDate()+1); }while(d.getUTCDay()!==1); return d._isoL(); }
+function _estProximoPrimerLunes(iso){ var b=_estFechaUTC(iso)||new Date(); var d=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,1)); while(d.getUTCDay()!==1){ d.setUTCDate(d.getUTCDate()+1); } return d._isoL(); }
 function renderInformeBlock(){
   var sec=document.getElementById('view-panel'); if(!sec) return;
   if(document.getElementById('panelEstadoStrip')) return;
@@ -500,7 +500,9 @@ function renderInformeBlock(){
     // 1 · Cotizaciones (Action cotizaciones.yml + cierre de Google + intradía)
     var cFecha=pEstado&&pEstado.actualizado, cDias=_estDiasDesde(cFecha);
     var cOk=(pEstado==null)?null:(cDias!=null&&cDias<=3);
-    chips.push({ ic:'📊', txt:'Cotizaciones: '+(cFecha?('cierre '+_estFmtFecha(cFecha)):'—'), ok:cOk });
+    /* 29-nov-2026 (auditoría): «cierre sáb 28» era la fecha en que corrió la descarga, no la del cierre. Ahora: el cierre más reciente de las empresas. */
+    var cCierre=null; try{ Object.keys((pEstado&&pEstado.empresas)||{}).forEach(function(k){ var u=pEstado.empresas[k]&&pEstado.empresas[k].ultima; if(u&&(!cCierre||u>cCierre)) cCierre=u; }); }catch(_e){}
+    chips.push({ ic:'📊', txt:'Cotizaciones: '+((cCierre||cFecha)?('cierre '+_estFmtFecha(cCierre||cFecha)):'—'), ok:cOk });
 
     // 2 · Revisiones pendientes (recogida/estado-v3.json)
     if(v3){ chips.push({ ic:'📋', txt:'Revisiones pendientes: '+(v3.n_pendientes||0), ok:(v3.n_pendientes?null:true) }); }
@@ -527,6 +529,8 @@ function renderInformeBlock(){
     chips.push({ ic:'⚠️', txt:'Alertas: '+(uniFecha?_estFmtFecha(uniFecha):'—')+(uniOk?'':(' (siguiente '+_estFmtFechaCorta(_estProximoPrimerLunes(uniFecha))+')')),
       ok:uniOk, href:(uniOk===false?_alHref:null), ordenPrep:_alOrden, tarea:'la revisión de alertas', carpeta:'de Economía Doméstica' });
 
+    /* 29-nov-2026: registro de errores de la app (n-9j) — sin revisar de los últimos 7 días */
+    try{ if(typeof window.nErrores==='function'){ var _er=window.nErrores(7); chips.push({ ic:'🐞', txt:'Errores de la app: '+(_er.length?_er.length+' sin revisar':'ninguno'), ok:!_er.length }); } }catch(_e){}
     try{ var _r4=(typeof nR4Xls==='function')?nR4Xls():null, _r4d=_r4?Math.round((Date.now()-new Date(_r4.fecha+'T12:00:00'))/864e5):null; chips.push({ ic:'🏦', txt:'Extracto R4: '+(_r4?_estFmtFechaCorta(_r4.fecha):'sin subir'), ok:(_r4&&_r4d<=31)?true:false }); }catch(_e){}
     _wrap.innerHTML = chips.map(function(c,i){
       var color = c.ok===true?'#16a34a':(c.ok===false?'#dc2626':'#64748b');
@@ -673,7 +677,7 @@ function _mvGrpCls(g){
 }
 function _mvMesLbl(f){ var p=(f||'').split('-'); return (MV_MESES[(+p[1]||1)-1]||'')+' '+(p[0]||''); }
 function _mvDia(f){ try{ return MV_DIAS[new Date(f+'T00:00:00').getDay()]||''; }catch(e){ return ''; } }
-function _mvHoy(){ return new Date().toISOString().slice(0,10); }
+function _mvHoy(){ return new Date()._isoL(); }
 /* Bloque desplegable de una fila (detalle + caja de conciliación) */
 function _mvDetalle(m){
   var c=catById(m.categoriaId);
@@ -1550,7 +1554,7 @@ function drawPatChart(snaps){
 
 function renderPatForm(){
   const el=$('#patFormFields'); if(!el) return;
-  const today=new Date().toISOString().slice(0,10);
+  const today=new Date()._isoL();
   let html='<div class="pat-fld"><label>Fecha</label><input type="date" id="patFecha" value="'+today+'"></div>';
   /* [25-ago-2026] Las cuentas ARCHIVADAS (c.baja) no piden importe en las fotos nuevas: ya no se usan,
      pero su histórico sigue intacto en DB.patrimonio. Archivar es la salida no destructiva de una
@@ -2114,7 +2118,7 @@ function proyRealAgg(year){
 function proyFijarFotoInicial(){
   proyDefaults(); var c=DB.config.proyeccion; var ser=computeProy(c); var serie={};
   ser.forEach(function(r){ serie[r.anio]={patrimonio:r.patrimonio,efectivo:r.efectivo,cartera:r.cartera,invertido:r.invertido,nominaMes:r.nominaMes,dividendoAnual:r.dividendoAnual,ingresosExtra:r.ingresosExtra,ahorroTotal:r.ahorroTotal,aInversion:r.aInversion,aGasto:r.aGasto,aEfectivo:r.aEfectivo,disponibleMes:r.disponibleMes}; });
-  c.fotoInicial={fecha:new Date().toISOString().slice(0,10), serie:serie};
+  c.fotoInicial={fecha:new Date()._isoL(), serie:serie};
   if(typeof showToast==='function')showToast('📸 Foto inicial fijada ('+c.fotoInicial.fecha+')');
   if(typeof scheduleSave==='function')scheduleSave(); renderProy();
 }
@@ -2292,7 +2296,7 @@ function migrarReembolsables(){
 
 function renderAmalia(){
   wireAllSuggests();
-  var fE=$('#amaFecha'); if(fE && !fE.value) fE.value=new Date().toISOString().slice(0,10);
+  var fE=$('#amaFecha'); if(fE && !fE.value) fE.value=new Date()._isoL();
   var movs=reembMovs();
   var tG=0,tR=0; movs.forEach(function(m){ if(_reembEsAdel(m))tG+=num(m.importe); else tR+=num(m.importe); });
   var saldo=tG-tR, settled=Math.abs(saldo)<0.005, n=movs.length;
@@ -2409,7 +2413,7 @@ function guardarFotoAsign(){
   const cs=(DB.asignacion||[]);
   if(!cs.length || cs.reduce((s,c)=>s+num(c.actual),0)<=0){ if(typeof showToast==='function')showToast('Rellena antes el «Actual €» de tus clases de activo en la tabla de arriba.',null,null,3800); return; }
   const total=cs.reduce((s,c)=>s+num(c.actual),0);
-  const fecha=new Date().toISOString().slice(0,10);
+  const fecha=new Date()._isoL();
   DB.asignacionFotos=(DB.asignacionFotos||[]).filter(f=>f.fecha!==fecha); // una foto por día: reemplaza la de hoy
   DB.asignacionFotos.push({ id:'af'+Math.random().toString(36).slice(2,9), fecha:fecha, total:total, clases:cs.map(c=>({nombre:(c.nombre||'—'), actual:num(c.actual)})) });
   if(typeof saveNow==='function')saveNow();
@@ -2452,7 +2456,7 @@ function addMeta(){ DB.metas=DB.metas||[]; DB.metas.push({id:'m'+Math.random().t
 function metaCalc(m){ const now=new Date(); const obj=num(m.objetivo),act=num(m.actual),ap=num(m.aporte); const falta=Math.max(0,obj-act); const prog=obj>0?Math.min(1,act/obj):0;
   let mesesRest=null; if(m.fecha){ const d=new Date(m.fecha+'T00:00:00'); if(!isNaN(d.getTime()))mesesRest=(d.getFullYear()-now.getFullYear())*12+(d.getMonth()-now.getMonth()); }
   const apNec=(mesesRest!=null&&mesesRest>0)?falta/mesesRest:(falta<=0?0:null);
-  let estim=''; if(falta>0&&ap>0){ const mm=Math.ceil(falta/ap); const de=new Date(now); de.setMonth(de.getMonth()+mm); estim=de.toISOString().slice(0,7); }
+  let estim=''; if(falta>0&&ap>0){ const mm=Math.ceil(falta/ap); const de=new Date(now); de.setMonth(de.getMonth()+mm); estim=de._isoL().slice(0,7); }
   return {obj,act,ap,falta,prog,mesesRest,apNec,estim}; }
 function _metaEstado(c){ let etxt='—',ecol='#64748b';
   if(c.falta<=0&&c.obj>0){ etxt='✓ conseguida'; ecol='#16a34a'; }
@@ -2496,7 +2500,7 @@ function renderMetas(){ const el=$('#metasBody'); if(!el)return; const metas=DB.
 function setR4Tipo(t){ var h=$('#r4Tipo'); if(h)h.value=t; $$('#r4TipoSeg button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); }); var rw=$('#r4NetoWrap'); if(rw)rw.style.display=(t==='retirada'?'':'none'); }
 function renderFondoR4(){
   try{ if(typeof r4ExtMontar==='function') r4ExtMontar(); }catch(e){}
-  const fE=$('#r4Fecha'); if(fE && !fE.value) fE.value=new Date().toISOString().slice(0,10);
+  const fE=$('#r4Fecha'); if(fE && !fE.value) fE.value=new Date()._isoL();
   const asc=easySorted();
   const Y=new Date().getFullYear();
   let inv=0, valorAct=null, valorFecha='', netoAnio=0, brutoAnio=0, netoTot=0;

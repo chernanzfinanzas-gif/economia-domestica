@@ -1,3 +1,7 @@
+/* 29-nov-2026 (auditoría · Carlos: «arregla los fallos»): fecha AAAA-MM-DD en hora LOCAL (Madrid). En 106 sitios la app usaba
+   toISOString(), que da la fecha en hora de Londres: entre las 00:00 y la 01:00 (02:00 en verano) proponía la fecha de ayer, y
+   donde partía de la medianoche local (Kanban, Panel…) daba el día anterior TODO el día. Ahora todos usan esta. */
+if(!Date.prototype._isoL){ Object.defineProperty(Date.prototype,'_isoL',{value:function(){ if(isNaN(this.getTime())) throw new RangeError('Invalid time value'); return this.getFullYear()+'-'+String(this.getMonth()+1).padStart(2,'0')+'-'+String(this.getDate()).padStart(2,'0'); },writable:true,configurable:true}); }
 
 "use strict";
 /* ============ Utilidades ============ */
@@ -304,7 +308,7 @@ async function driveMonthlyBackup(){
     if(window.NUEVA_RO) return;
     if(!DB) return;
     if(window._demoOn) return;   /* MODO DEMO: no crear copias */
-    const ym=new Date().toISOString().slice(0,7);           /* YYYY-MM */
+    const ym=new Date()._isoL().slice(0,7);           /* YYYY-MM */
     DB.config=DB.config||{};
     if(DB.config.lastMonthlyBackup===ym) return;            /* ya hecho este mes */
     const meta={name:'datos-economia-backup-'+ym+'.json'};
@@ -322,6 +326,33 @@ async function driveMonthlyBackup(){
       }
     }catch(e){}
     if(typeof scheduleSave==='function') scheduleSave();     /* persiste lastMonthlyBackup */
+  }catch(e){}
+}
+
+/* 29-nov-2026 (Carlos: «vamos a hacer una copia semanal»): además de la mensual, una copia por semana
+   («datos-economia-semanal-AAAA-MM-DD.json», con la fecha del lunes de esa semana), se conservan las 4 últimas.
+   Sin sangría (la mitad de tamaño). Misma regla que la mensual: no en solo lectura ni en demo, y si falla no molesta. */
+async function driveWeeklyBackup(){
+  try{
+    if(window.NUEVA_RO||!DB||window._demoOn) return;
+    const d=new Date(); d.setDate(d.getDate()-((d.getDay()+6)%7)); const lun=d._isoL();
+    DB.config=DB.config||{};
+    if(DB.config.lastWeeklyBackup===lun) return;
+    const meta={name:'datos-economia-semanal-'+lun+'.json'};
+    const b='-----bks'+Date.now();
+    const mp='--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(DB)+'\r\n--'+b+'--';
+    const r=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp});
+    if(!r.ok) return;
+    DB.config.lastWeeklyBackup=lun;
+    try{
+      const q=encodeURIComponent("name contains 'datos-economia-semanal-' and trashed=false");
+      const lr=await gfetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)&pageSize=100');
+      if(lr.ok){ const lj=await lr.json();
+        const files=(lj.files||[]).filter(f=>/^datos-economia-semanal-\d{4}-\d{2}-\d{2}\.json$/.test(f.name)).sort((a,b)=>a.name<b.name?1:-1);
+        for(let i=4;i<files.length;i++){ try{ await gfetch('https://www.googleapis.com/drive/v3/files/'+files[i].id,{method:'DELETE'}); }catch(e){} }
+      }
+    }catch(e){}
+    if(typeof scheduleSave==='function') scheduleSave();
   }catch(e){}
 }
 
@@ -375,7 +406,7 @@ async function startSession(){
   setFileStatus('warn','Cargando…');
   try{
     const data=await driveLoad();
-    if(data){ DB=data; afterLoad(); setFileStatus('ok','Google Drive ✓'); if(typeof driveMonthlyBackup==='function')driveMonthlyBackup(); }
+    if(data){ DB=data; afterLoad(); setFileStatus('ok','Google Drive ✓'); if(typeof driveMonthlyBackup==='function')driveMonthlyBackup().then(function(){ if(typeof driveWeeklyBackup==='function') return driveWeeklyBackup(); }); }
     else { showWelcome('import'); setFileStatus('warn','Sin datos en Drive'); }
   }catch(e){ console.error(e); setFileStatus('warn','Error al cargar'); alert('No se pudieron cargar los datos de Drive: '+e.message); }
 }
@@ -417,9 +448,10 @@ async function sincronizarCotizaciones(){
     const r=await fetch('precios/_ultimos.json',{cache:'no-store'});
     if(!r.ok) return;
     const u=await r.json(); DB.valores=DB.valores||{}; let n=0; let _maxF='';
-    const _now=new Date(); const _trasCierre=(_now.getHours()*60+_now.getMinutes())>=(17*60+30); const _hoy=_now.toISOString().slice(0,10);
+    const _now=new Date(); const _trasCierre=(_now.getHours()*60+_now.getMinutes())>=(17*60+30); const _hoy=_now._isoL();
     const _anaByT={}; (DB.analisis||[]).forEach(a=>{ if(a.ticker)_anaByT[(a.ticker||'').toUpperCase()]=a; });
-    Object.keys(u).forEach(t=>{ const fila=u[t]; if(!fila)return; const fecha=fila[0], close=num(fila[1]); if(fecha&&fecha>_maxF)_maxF=fecha; if(!fecha||!(close>0))return; const v=DB.valores[t]=DB.valores[t]||{}; const pf=v.precioFecha||''; const gana=(!pf)||(fecha>pf)||(fecha===pf&&!v.precioManual&&num(v.precioActual)!==close); if(gana){ v.precioActual=close; v.precioFecha=fecha; v.precioManual=false; v.precioISO=null; const _a=_anaByT[t]; if(_a)_a.cotizacion=close; n++; } });
+    Object.keys(u).forEach(t=>{ const fila=u[t]; if(!fila)return; const fecha=fila[0], close=num(fila[1]); if(fecha&&fecha>_maxF)_maxF=fecha; if(!fecha||!(close>0))return; const v=DB.valores[t]=DB.valores[t]||{}; const pf=v.precioFecha||''; const _redondeo=(fecha===pf&&num(v.precioActual)!==close&&Math.abs(num(v.precioActual)-close)<0.0051);   /* 29-nov (auditoría): el cierre de Google viene con 2 decimales (MAP 4,05 frente a 4,054); si solo difiere en el redondeo, manda el del repo */
+      const gana=(!pf)||(fecha>pf)||(fecha===pf&&!v.precioManual&&num(v.precioActual)!==close)||_redondeo; if(gana){ v.precioActual=close; v.precioFecha=fecha; v.precioManual=false; v.precioISO=null; const _a=_anaByT[t]; if(_a)_a.cotizacion=close; n++; } });
     if(_maxF)window._cotizUltFecha=_maxF;
     if(n){ saveNow(); if(typeof renderAll==='function')renderAll(); if(fichaTicker&&typeof renderFicha==='function')renderFicha(fichaTicker); } else if(typeof renderPanelDash==='function'){ renderPanelDash(); }
   }catch(e){}
@@ -1274,7 +1306,7 @@ function repararFotosPO(){
   if(n||pte){ try{ if(typeof scheduleSave==='function')scheduleSave(); }catch(e){} }
   return {corregidas:n, pendientes:pte};
 }
-function guardarTesisSnap(t,fecha,motivo,origen){ t=(t||'').toUpperCase(); const a=(DB.analisis||[]).find(x=>(x.ticker||'').toUpperCase()===t); if(!a)return; fecha=fecha||new Date().toISOString().slice(0,10);
+function guardarTesisSnap(t,fecha,motivo,origen){ t=(t||'').toUpperCase(); const a=(DB.analisis||[]).find(x=>(x.ticker||'').toUpperCase()===t); if(!a)return; fecha=fecha||new Date()._isoL();
   /* [28-jul-2026] El PO base de la foto sale del campo `poBase` que `importTesis` ya copia del
      dossier a la fila de Analisis. Antes se calculaba como la MEDIA de bear y bull, que no es el
      precio objetivo de nadie: con Santander daba 9,70 EUR cuando el dossier decia 8,30, y siempre
@@ -1764,7 +1796,7 @@ function khEvCargar(){
   });
   return _khEvProm;
 }
-function _khEvIso(x){ if(x==null||x==='') return ''; if(typeof x==='number'){ var d=new Date(x); return isNaN(d)?'':d.toISOString().slice(0,10); } return (''+x).slice(0,10); }
+function _khEvIso(x){ if(x==null||x==='') return ''; if(typeof x==='number'){ var d=new Date(x); return isNaN(d)?'':d._isoL(); } return (''+x).slice(0,10); }
 function _khEvFinPeriodo(p){ p=''+p; if(p.length>=7){ var y=+p.slice(0,4), m=+p.slice(5,7); return p.slice(0,7)+'-'+String(new Date(Date.UTC(y,m,0)).getUTCDate()).padStart(2,'0'); } return p.slice(0,4)+'-12-31'; }
 function _khEvHoy(){ var n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }
 /* Eventos utilizables: [{ex,f,aprox,txt,origen}] ordenados. Uno sin fecha exacta («durante» un año)

@@ -116,7 +116,7 @@ function calibPuenteDe(ticker, dossierFecha){
   return arr[0];
 }
 
-function _calibHoy(){ return new Date().toISOString().slice(0,10); }
+function _calibHoy(){ return new Date()._isoL(); }
 function _calibEsc(x){ return (''+(x==null?'':x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 /* número tolerante: acepta '1.234,56' o '1234.56' o number; '' -> null */
 function _calibN(x){
@@ -1024,7 +1024,7 @@ function _calibV1Filas(){
     const vig=a&&a.dossierFecha?a.dossierFecha:null;
     (CALIB_PUENTE[t]||[]).forEach(f=>{
       if((f.metodo||'')!=='v1'||!f.fecha) return;
-      if(vig){ const lim=new Date(vig+'T00:00:00'); lim.setDate(lim.getDate()-30); if(f.fecha>lim.toISOString().slice(0,10)) return; }
+      if(vig){ const lim=new Date(vig+'T00:00:00'); lim.setDate(lim.getDate()-30); if(f.fecha>lim._isoL()) return; }
       out.push(Object.assign({ticker:t},f));
     });
   });

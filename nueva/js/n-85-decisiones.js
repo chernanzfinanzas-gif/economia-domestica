@@ -20,7 +20,7 @@
     var F=window._diFilt||{}, q=String(window._nDiQ||'').toLowerCase();
     /* --- cifras --- */
     var st=sec.querySelector('.di-stats');
-    if(st&&typeof nKpi==='function'){ var hoy=new Date(), d30=new Date(hoy.getTime()-30*864e5).toISOString().slice(0,10);
+    if(st&&typeof nKpi==='function'){ var hoy=new Date(), d30=new Date(hoy.getTime()-30*864e5)._isoL();
       var vig={}; arr.forEach(function(e){ if((e.estado||'abierta')==='abierta'&&e.ticker) vig[String(e.ticker).toUpperCase()]=1; });
       var INV=(typeof diarioInvalidaciones==='function')?diarioInvalidaciones():{pendientes:[]}, rot=INV.pendientes||[], rotT=[]; rot.forEach(function(x){ var t=String((x.e||x.dec||x).ticker||x.t||'').toUpperCase(); if(t&&rotT.indexOf(t)<0) rotT.push(t); });
       var cer=arr.filter(function(e){ return e.estado==='cerrada'; }), ac=cer.filter(function(e){ return typeof _diVer==='function'&&_diVer(e).acierto===true; }).length;

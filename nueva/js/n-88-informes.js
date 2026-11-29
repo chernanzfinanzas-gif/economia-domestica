@@ -16,7 +16,7 @@
   function eur(x,s){ if(x==null||!isFinite(x)) return '—'; var v=Math.round(x); return (v<0?'−':(s&&v>0?'+':''))+miles(v)+' €'; }
   function pc(x,s,d){ if(x==null||!isFinite(x)) return '—'; d=d==null?1:d; var v=x*100; return (v<0?'−':(s&&v>0?'+':''))+Math.abs(v).toFixed(d).replace('.',',')+' %'; }
   function fx(x,d){ return (+x).toFixed(d==null?1:d).replace('.',','); }
-  function hoyS(){ return new Date().toISOString().slice(0,10); }
+  function hoyS(){ return new Date()._isoL(); }
   function dmy(f){ return f?f.slice(8,10)+'/'+f.slice(5,7)+'/'+f.slice(0,4):'—'; }
   function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function kpi(c,bg,ic,t,v,s,vc){ return '<div class="k" style="border-left-color:'+c+'"><div class="kh"><span class="ki" style="background:'+bg+'">'+ic+'</span>'+t+'</div><div class="kv"'+(vc?' style="color:'+vc+'"':'')+'>'+v+'</div><div class="ks">'+s+'</div></div>'; }

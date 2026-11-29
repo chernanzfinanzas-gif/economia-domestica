@@ -4,7 +4,7 @@
   if(typeof renderCaja!=='function') return;
   window._nCajaOpen=(window._nCajaOpen==null)?true:window._nCajaOpen;
   function cifras(){
-    var cfg=DB.cajaConfig||{}, s=num(cfg.saldoIni||0), tin=0, tout=0, min=Infinity, minF='', hoy=new Date().toISOString().slice(0,10), n=0, prox=null;
+    var cfg=DB.cajaConfig||{}, s=num(cfg.saldoIni||0), tin=0, tout=0, min=Infinity, minF='', hoy=new Date()._isoL(), n=0, prox=null;
     if(cfg.saldoIni!=null&&cfg.saldoIni!==''){ min=s; minF=cfg.fechaIni||''; }
     (typeof cajaMovs==='function'?cajaMovs():[]).forEach(function(mv){ s+=mv.entra-mv.sale; tin+=mv.entra; tout+=mv.sale; n++; if(s<min){ min=s; minF=mv.fecha; } if(mv.fecha>hoy&&(!prox||mv.fecha<prox.fecha)) prox=mv; });
     return {fin:s,tin:tin,tout:tout,min:min,minF:minF,n:n,prox:prox,hoy:(typeof _saldoCajaHoy==='function')?_saldoCajaHoy():null,hasta:cfg.hastaY};

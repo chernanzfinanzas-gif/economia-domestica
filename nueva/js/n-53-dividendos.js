@@ -20,7 +20,7 @@
   function fd(s){ s=(s||'').slice(0,10); var p=s.split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:''; }
   function U(t){ return (''+(t||'')).toUpperCase(); }
   function nowY(){ return new Date().getFullYear(); }
-  function hoyISO(){ return (typeof _divHoyISO==='function')?_divHoyISO():new Date().toISOString().slice(0,10); }
+  function hoyISO(){ return (typeof _divHoyISO==='function')?_divHoyISO():new Date()._isoL(); }
   function held(){ try{ return heldTickerSet(); }catch(e){ return new Set(); } }
 
   /* ================= datos de Cobrado (misma cuenta que renderDividendos) ================= */

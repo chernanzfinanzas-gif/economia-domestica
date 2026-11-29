@@ -23,7 +23,7 @@
   /* Patrimonio total: frente a hace 1 mes, 3 meses, 1 año y el inicio; y una estimación de hoy */
   window.totExtra=function(snaps,last){
     try{ var t=snapTot(last).total;
-      function hace(m){ var d=new Date(last.fecha+'T12:00:00'); d.setMonth(d.getMonth()-m); var f=d.toISOString().slice(0,10), b=null; snaps.forEach(function(s){ if(s.fecha<=f) b=s; }); return b; }
+      function hace(m){ var d=new Date(last.fecha+'T12:00:00'); d.setMonth(d.getMonth()-m); var f=d._isoL(), b=null; snaps.forEach(function(s){ if(s.fecha<=f) b=s; }); return b; }
       var R=[['hace 1 mes',hace(1)],['hace 3 meses',hace(3)],['hace 1 año',hace(12)],['al inicio',snaps[0]]].filter(function(x){ return x[1]&&x[1]!==last; });
       var filas=R.map(function(x){ var v=snapTot(x[1]).total, d=t-v; return '<tr><td>'+x[0]+'<small>'+ddmmyyyy(x[1].fecha)+'</small></td><td>'+e0(v)+'</td><td><b class="'+(d>=0?'n-pos':'n-neg')+'">'+pcT(pc(t,v))+'</b><small>'+(d>=0?'+':'−')+e0(Math.abs(d))+'</small></td></tr>'; }).join('');
       /* hoy: efectivo de los extractos + valor de hoy de cada bróker; lo que no tiene dato de hoy, como en el registro */

@@ -38,7 +38,7 @@
       var saveOrig=window.scheduleSave; window.scheduleSave=function(){};      /* como los anuncios: se guarda con el siguiente guardado normal */
       try{ (D.guias||[]).forEach(function(g){ if(!(+g.anio>cur)) return; var k=clave(g); if(hechas[k]) return;
           var r=''; try{ r=aplicar(g); }catch(e){ console.warn('[guias]',g.ticker,e); }
-          if(r){ hechas[k]={cuando:new Date().toISOString().slice(0,10),r:r}; } if(r==='ok') n++; }); }
+          if(r){ hechas[k]={cuando:new Date()._isoL(),r:r}; } if(r==='ok') n++; }); }
       finally{ window.scheduleSave=saveOrig; }
       window._nGuiasAplicadas=n; return n; }); });
   };

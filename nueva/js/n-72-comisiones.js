@@ -87,7 +87,7 @@
     var s=(document.querySelector('input[name=emdivt]:checked')||{}).value;
     if(s!=='derechos') return oDo.apply(this,arguments);
     t=(t||'').toUpperCase();
-    var fecha=(document.getElementById('emdFecha')||{}).value||new Date().toISOString().slice(0,10);
+    var fecha=(document.getElementById('emdFecha')||{}).value||new Date()._isoL();
     var n=_emNum((document.getElementById('emdDerN')||{}).value), imp=_emNum((document.getElementById('emdDerImp')||{}).value), ret=_emNum((document.getElementById('emdDerRet')||{}).value);
     var br=(document.getElementById('emdDerBr')||{}).value||'';
     if(!(imp>0)){ alert('Indica el importe abonado (> 0).'); return; }
@@ -112,7 +112,7 @@
   var o=rentabilidadEmpresas;
   rentabilidadEmpresas=function(){ var R=o.apply(this,arguments);
     try{ if(R&&R.ok&&R.rows&&(DB.ventaDerechos||[]).length){
-      var hoy=new Date().toISOString().slice(0,10);
+      var hoy=new Date()._isoL();
       R.rows.forEach(function(r){ var d=0; (DB.ventaDerechos||[]).forEach(function(v){ if((v.ticker||'').toUpperCase()===r.t && (v.fecha||'')<=hoy) d+=num(v.importe); });
         if(d>0){ r.derechos=d; r.balance=num(r.balance)+d; r.rentTot=r.coste>0?r.balance/r.coste:r.rentTot; } }); } }catch(e){ console.warn('[derechos] rentabilidad',e); }
     return R; };

@@ -10,7 +10,7 @@ function _diUp(x){ return (x==null?'':(''+x)).toUpperCase(); }
 function _diNum(x){ return (typeof num==='function')?num(x):(isNaN(parseFloat(x))?0:parseFloat(x)); }
 function _diEsc(x){ return (typeof _radEsc==='function')?_radEsc(x):(''+(x==null?'':x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function _diEur(x){ x=_diNum(x); if(typeof fmt==='function')return fmt(x); return Math.round(x)+' €'; }
-function _diHoy(){ return new Date().toISOString().slice(0,10); }
+function _diHoy(){ return new Date()._isoL(); }
 function _diAna(t){ t=_diUp(t); return (DB.analisis||[]).find(function(a){return _diUp(a.ticker)===t;})||null; }
 function _diNombre(t){ t=_diUp(t); var v=(DB.valores||{})[t]||{}; if(v.nombre)return v.nombre; var a=_diAna(t); if(a&&a.nombre)return a.nombre; if(typeof _uniInfo==='function'){var u=_uniInfo(t); if(u&&u.nombre)return u.nombre;} return t; }
 function _diPrecio(t){ t=_diUp(t); var v=(DB.valores||{})[t]||{}; var p=_diNum(v.precioActual); if(p>0)return p; var a=_diAna(t); return a?_diNum(a.cotizacion):0; }

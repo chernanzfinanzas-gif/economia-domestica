@@ -168,7 +168,7 @@ const GROUPS={
 function groupOf(view){ for(const g in GROUPS){ if(GROUPS[g].some(v=>v[0]===view)) return g; } return null; }
 /* Botón flotante «+»: en cada vista lleva directo a donde se añade información */
 const ADD_ACTIONS={
-  movimientos:()=>{ const b=$('#blkMovAdd'); if(b)b.classList.add('open'); const f=$('#movForm'); if(f)f.scrollIntoView({behavior:'smooth',block:'start'}); const d=$('#movFecha'); if(d&&!d.value)d.value=new Date().toISOString().slice(0,10); setTimeout(()=>{ const c=$('#movConcepto'); if(c)c.focus(); },350); },
+  movimientos:()=>{ const b=$('#blkMovAdd'); if(b)b.classList.add('open'); const f=$('#movForm'); if(f)f.scrollIntoView({behavior:'smooth',block:'start'}); const d=$('#movFecha'); if(d&&!d.value)d.value=new Date()._isoL(); setTimeout(()=>{ const c=$('#movConcepto'); if(c)c.focus(); },350); },
   inversiones:()=>{ const b=$('#invAddBtn'); if(b)b.click(); setTimeout(()=>{ const f=$('#invForm'); if(f)f.scrollIntoView({behavior:'smooth',block:'start'}); },60); },
   analisis:()=>{ const b=$('#anaAddBtn'); if(b)b.click(); setTimeout(()=>{ const f=$('#anaForm'); if(f)f.scrollIntoView({behavior:'smooth',block:'start'}); },60); },
   fondor4:()=>{ const b=$('#blkR4Add'); if(b)b.classList.add('open'); const f=$('#r4Form'); if(f)f.scrollIntoView({behavior:'smooth',block:'start'}); },
@@ -374,7 +374,7 @@ if($('#todoDelDone'))$('#todoDelDone').addEventListener('click',()=>{
   if(typeof undoableDelete==='function') undoableDelete('todos_hechos', hechas.length+' tarea'+(hechas.length===1?'':'s')+' completada'+(hechas.length===1?'':'s'), {items:hechas}, _q, ['renderMonitor','renderPanel']);
   else { _q(); renderMonitor(); if(typeof renderPanel==='function')renderPanel(); }
 });
-if($('#view-monitor'))$('#view-monitor').addEventListener('change',e=>{ const c=e.target.closest('[data-todone]'); if(c){ const x=(DB.todos||[]).find(z=>z.id===c.dataset.todone); if(x){ x.hecho=c.checked; x.fechaHecho=c.checked?new Date().toISOString().slice(0,10):''; saveNow(); renderMonitor(); if(typeof renderPanel==='function')renderPanel(); } return; } const r=e.target.closest('[data-mon]'); if(r){ const a=r.dataset.mon.split('|'); DB.monitor[a[0]]=DB.monitor[a[0]]||{}; DB.monitor[a[0]].rol=r.value; saveNow(); return; } });
+if($('#view-monitor'))$('#view-monitor').addEventListener('change',e=>{ const c=e.target.closest('[data-todone]'); if(c){ const x=(DB.todos||[]).find(z=>z.id===c.dataset.todone); if(x){ x.hecho=c.checked; x.fechaHecho=c.checked?new Date()._isoL():''; saveNow(); renderMonitor(); if(typeof renderPanel==='function')renderPanel(); } return; } const r=e.target.closest('[data-mon]'); if(r){ const a=r.dataset.mon.split('|'); DB.monitor[a[0]]=DB.monitor[a[0]]||{}; DB.monitor[a[0]].rol=r.value; saveNow(); return; } });
 /* [26-ago-2026] Era el único borrado de la app con CERO fricción: ni confirm ni deshacer. Ahora pasa
    por la Papelera con su toast, que es menos molesto que un confirm y además recuperable. */
 if($('#view-monitor'))$('#view-monitor').addEventListener('click',e=>{ const d=e.target.closest('[data-tododel]'); if(d){
@@ -387,7 +387,7 @@ if($('#view-monitor'))$('#view-monitor').addEventListener('click',e=>{ const d=e
     else { _q(); renderMonitor(); if(typeof renderPanel==='function')renderPanel(); }
     return; }
   { const h=e.target.closest('#view-monitor .pos-blk-h'); if(h && !e.target.closest('input,select,button,label,[data-ficha]')){ h.parentElement.classList.toggle('open'); return; } }
-  const inf=e.target.closest('[data-moninf]'); if(inf){ const t=inf.dataset.moninf; DB.monitor[t]=DB.monitor[t]||{}; const m=DB.monitor[t]; m.informe=!m.informe; m.informeFecha=m.informe?new Date().toISOString().slice(0,10):''; saveNow(); renderMonitor(); return; } const rv=e.target.closest('[data-monrev]'); if(rv){ const a=rv.dataset.monrev.split('|'); const t=a[0],key=a[1]; DB.monitor[t]=DB.monitor[t]||{}; DB.monitor[t].rev=DB.monitor[t].rev||{}; if(DB.monitor[t].rev[key])delete DB.monitor[t].rev[key]; else DB.monitor[t].rev[key]=true; saveNow(); renderMonitor(); return; } });
+  const inf=e.target.closest('[data-moninf]'); if(inf){ const t=inf.dataset.moninf; DB.monitor[t]=DB.monitor[t]||{}; const m=DB.monitor[t]; m.informe=!m.informe; m.informeFecha=m.informe?new Date()._isoL():''; saveNow(); renderMonitor(); return; } const rv=e.target.closest('[data-monrev]'); if(rv){ const a=rv.dataset.monrev.split('|'); const t=a[0],key=a[1]; DB.monitor[t]=DB.monitor[t]||{}; DB.monitor[t].rev=DB.monitor[t].rev||{}; if(DB.monitor[t].rev[key])delete DB.monitor[t].rev[key]; else DB.monitor[t].rev[key]=true; saveNow(); renderMonitor(); return; } });
 function _loteTk(v){ const m=(v||'').match(/\(([^)]+)\)\s*$/); let tk=m?m[1]:(v||''); tk=tk.trim().toUpperCase(); const all=new Set((DB.analisis||[]).map(a=>(a.ticker||'').toUpperCase())); return all.has(tk)?tk:''; }
 $('#loteTabla').addEventListener('change',e=>{ const dp=e.target.closest('[data-lotedisp]'); if(dp){ DB.planDispFijo=DB.planDispFijo||{}; if(dp.value.trim()==='')delete DB.planDispFijo[dp.dataset.lotedisp]; else DB.planDispFijo[dp.dataset.lotedisp]=num(dp.value); saveNow(); renderPlanLote(); return; } const ag=e.target.closest('[data-asig]'); if(ag){ const [t,y]=ag.dataset.asig.split('|'); DB.planCompras=DB.planCompras||{}; DB.planCompras[t]=DB.planCompras[t]||{}; if(ag.value.trim()==='')delete DB.planCompras[t][y]; else DB.planCompras[t][y]=num(ag.value); saveNow(); renderPlanLote();  if(typeof renderSimulador==='function')renderSimulador(); return; } const yr=e.target.closest('[data-loteyr]'); if(yr){ DB.planLotePeriodo=DB.planLotePeriodo||{}; DB.planLotePeriodo[yr.dataset.loteyr]=num(yr.value); saveNow(); renderPlanLote(); if(typeof renderPlan==='function')renderPlan(); if(typeof renderSimulador==='function')renderSimulador(); return; } const ad=e.target.closest('[data-loteadd]'); if(ad){ const tk=_loteTk(ad.value); if(tk){ DB.planLote=DB.planLote||[]; if(!DB.planLote.includes(tk))DB.planLote.push(tk); } saveNow(); renderPlanLote(); return; } /* [27-ago-2026] Retirado el handler de data-lotechg: ese atributo no lo emite nadie (0 usos en 04-plan.js
      e index.html) y hacía splice de DB.planLote sin limpiar planTipo/planCompras — el mismo fallo que
@@ -468,7 +468,7 @@ $('#movTable').addEventListener('change',e=>{
   const id=(ck||wk).dataset.mid;
   const m=(DB.movimientos||[]).find(x=>x.id===id); if(!m)return;
   if(ck){
-    if(ck.checked){ m.conc=true; m.concF=new Date().toISOString().slice(0,10); delete m.concW; }
+    if(ck.checked){ m.conc=true; m.concF=new Date()._isoL(); delete m.concW; }
     else { delete m.conc; delete m.concF; }
   } else {
     if(wk.checked){ m.concW=true; delete m.conc; delete m.concF; }
@@ -491,7 +491,7 @@ $('#movMarcarVis') && $('#movMarcarVis').addEventListener('click',()=>{
   if(!ids.length){ alert('No hay movimientos pendientes entre los que se están mostrando.'); return; }
   if(!confirm('¿Marcar como comprobados los '+ids.length+' movimientos pendientes que se están mostrando?\n\nLos marcados con ⚠ discrepancia se dejan como están.'))return;
   if(typeof pushSnapshot==='function')pushSnapshot('antes de marcar '+ids.length+' movimientos como comprobados');
-  const hoy=new Date().toISOString().slice(0,10);
+  const hoy=new Date()._isoL();
   ids.forEach(id=>{ const m=DB.movimientos.find(x=>x.id===id); if(m){ m.conc=true; m.concF=hoy; } });
   renderMovs(); scheduleSave();
 });
@@ -601,7 +601,7 @@ if($('#r4List')) $('#r4List').addEventListener('change',e=>{ const inp=e.target.
 $('#amaOrden').addEventListener('change',renderAmalia);
 $('#invForm').addEventListener('submit',e=>{e.preventDefault();invNuevoValor();});
 $('#invCancel').addEventListener('click',()=>{$('#invForm').style.display='none';});
-$('#invAddBtn').addEventListener('click',()=>{const f=$('#invForm'); f.reset(); $('#invExch').value='BME'; $('#invFecha').value=new Date().toISOString().slice(0,10); f.style.display=(f.style.display==='none'||!f.style.display)?'grid':'none';});
+$('#invAddBtn').addEventListener('click',()=>{const f=$('#invForm'); f.reset(); $('#invExch').value='BME'; $('#invFecha').value=new Date()._isoL(); f.style.display=(f.style.display==='none'||!f.style.display)?'grid':'none';});
 $('#invTicker').addEventListener('change',()=>{ if(typeof invPrefillTicker==='function')invPrefillTicker(); });
 $('#invImportBtn').addEventListener('click',()=>$('#invFile').click());
 $('#invTable').addEventListener('click',e=>{const op=e.target.closest('[data-ops-t]'),de=e.target.closest('[data-del-t]');
@@ -665,7 +665,7 @@ document.body.appendChild(r4f);
 const invf=document.createElement('input'); invf.type='file'; invf.accept='.json,application/json'; invf.id='invFile'; invf.style.display='none';
 invf.addEventListener('change',()=>{const f=invf.files[0];if(!f)return; importInv(f); invf.value='';});
 document.body.appendChild(invf);
-function descargarBackup(){ try{ const data=JSON.stringify(DB,null,2); const blob=new Blob([data],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); const d=new Date(); a.href=url; a.download='economia-backup-'+d.toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); setFileStatus&&setFileStatus('ok','Copia descargada ✓'); }catch(e){ alert('No se pudo generar la copia: '+e); } }
+function descargarBackup(){ try{ const data=JSON.stringify(DB,null,2); const blob=new Blob([data],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); const d=new Date(); a.href=url; a.download='economia-backup-'+d._isoL()+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); setFileStatus&&setFileStatus('ok','Copia descargada ✓'); }catch(e){ alert('No se pudo generar la copia: '+e); } }
 function restaurarBackup(file){ file.text().then(txt=>{ let d; try{d=JSON.parse(txt);}catch(e){alert('JSON no válido');return;} if(!d||typeof d!=='object'||Array.isArray(d)){alert('Ese archivo no parece una copia de seguridad válida.');return;} if(!confirm('Vas a REEMPLAZAR todos los datos actuales por los de la copia. Esto no se puede deshacer.\n\n¿Continuar?'))return; if(typeof pushSnapshot==='function')pushSnapshot('antes de restaurar copia'); DB=d; const p=saveNow(); if(p&&p.then){ p.then(()=>{ alert('Copia restaurada correctamente.'); location.reload(); }).catch(()=>{ alert('Restaurada en memoria, pero no se pudo guardar en Drive. Revisa la conexión.'); renderAll(); }); } else { renderAll(); alert('Copia restaurada.'); } }); }
 const bkf=document.createElement('input'); bkf.type='file'; bkf.accept='.json,application/json'; bkf.style.display='none'; bkf.addEventListener('change',e=>{ if(e.target.files[0]) restaurarBackup(e.target.files[0]); e.target.value=''; }); document.body.appendChild(bkf);
 if($('#btnBackup'))$('#btnBackup').addEventListener('click',descargarBackup);

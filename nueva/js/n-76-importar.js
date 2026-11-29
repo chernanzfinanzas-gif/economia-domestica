@@ -17,10 +17,10 @@
   function cargarLib(){ return new Promise(function(ok,ko){ if(window.XLSX) return ok(); var s=document.createElement('script'); s.src=LIB; s.onload=function(){ ok(); }; s.onerror=function(){ ko(new Error('no se pudo cargar el lector de Excel')); }; document.head.appendChild(s); }); }
   function E(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function hoy(){ var d=new Date(); d=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return d.toISOString().slice(0,10); }
-  function addD(f,n){ var d=new Date(f+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+  function addD(f,n){ var d=new Date(f+'T12:00:00'); d.setDate(d.getDate()+n); return d._isoL(); }
   function dias(a,b){ return Math.round(Math.abs(new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5); }
   function nn(x){ if(typeof x==='number') return x; var s=String(x||'').replace(/[^\d,.\-]/g,''); if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,'').replace(',','.'); var v=parseFloat(s); return isNaN(v)?null:v; }
-  function serial(v){ if(typeof v==='number'){ var d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5); return d.toISOString().slice(0,10); }
+  function serial(v){ if(typeof v==='number'){ var d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5); return d._isoL(); }
     var m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(String(v||'').trim()); return m?m[3]+'-'+m[2]+'-'+m[1]:null; }
   function r2(x){ return Math.round(x*100)/100; }
   function sinAc(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
@@ -258,6 +258,11 @@
       /* 26-nov: si ya hay pendiente el mismo dividendo de R4 (mismo día, nombre e importe, p. ej. corregido por repararPendR4), no se duplica */
       if(l.src==='R4'&&DB.movPend.some(function(x){ return x.l&&x.l.src==='R4'&&x.l.f===l.f&&x.l.txt===l.txt&&Math.abs(x.l.imp-l.imp)<0.005; })){ V[l.key]='p'+l.f.replace(/-/g,'').slice(2); return; }
       var pr=proponer(l);
+      /* 29-nov-2026 (Zwift 8,55 € apuntado dos veces): un cargo de tarjeta puede salir en dos extractos con otra fecha o texto
+         (pendiente y luego liquidado). El apunte que ya tienes está atado a la primera línea y no se vuelve a casar, así que la
+         segunda salía como nueva. No se descarta sola (dos cargos iguales pueden ser de verdad): queda sin marcar y con aviso. */
+      try{ var rp=(DB.movimientos||[]).filter(function(m){ return m.bk&&m.bk!==l.key&&(m.cta||'')===l.src&&Math.abs(num(m.importe)-Math.abs(l.imp))<0.005&&((m.tipo==='ingreso')===(l.imp>0))&&dias(m.fecha,l.f)<=6; })[0];
+        if(rp){ pr.marcar=false; pr.nota='⚠ Posible cargo repetido: ya tienes «'+(rp.concepto||rp.detalle||'')+'» de '+r2(num(rp.importe)).toFixed(2).replace('.',',')+' € del '+rp.fecha.slice(8,10)+'/'+rp.fecha.slice(5,7)+'. Si es el mismo, descártalo.'+(pr.nota?' · '+pr.nota:''); } }catch(e){}
       DB.movPend.push({id:'np'+l.key,key:l.key,l:{src:l.src,f:l.f,txt:l.txt,imp:l.imp,saldo:l.saldo,bcat:l.bcat||'',key:l.key},tipo:pr.tipo,nota:pr.nota||l.r4nota||'',origen:pr.origen,dudoso:!pr.marcar,
         parts:pr.parts||[{f:l.f,k:pr.k,co:pr.co||'',d:pr.d||'',c:pr.c,t:pr.t,r:pr.r,imp:r2(Math.abs(l.imp))}]});
       V[l.key]='p'+l.f.replace(/-/g,'').slice(2); ST.nuevas++; });

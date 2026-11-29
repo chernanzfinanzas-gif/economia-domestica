@@ -12,7 +12,7 @@
   function tkOk(t){ t=String(t||'').toUpperCase(); if(!t) return false; if((DB.analisis||[]).some(function(a){ return String(a.ticker||'').toUpperCase()===t; })) return true; var v=(DB.valores||{})[t]; return !!(v&&v.nombre); }
   function pinta(){
     var V=document.getElementById('view-monitor'); if(!V) return;
-    var hoy=new Date().toISOString().slice(0,10), T=(DB.todos||[]).slice(), d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+    var hoy=new Date()._isoL(), T=(DB.todos||[]).slice(), d30=new Date(Date.now()-30*864e5)._isoL();
     var pend=T.filter(function(x){ return !x.hecho; }), venc=pend.filter(function(x){ return x.fecha&&x.fecha<hoy; }),
         sem=pend.filter(function(x){ return x.fecha&&x.fecha>=hoy&&dias(x.fecha,hoy)<=7; }),
         hech=T.filter(function(x){ return x.hecho&&(!x.fechaHecho||String(x.fechaHecho).slice(0,10)>=d30); });

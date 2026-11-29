@@ -51,7 +51,7 @@ _invPositionsCalc=function(){
 
 /* Lotes: lo que queda de cada compra (en cartera) y cada trozo vendido (vendidas), por FIFO */
 posLots=function(){
-  var lots=[], hoy=new Date().toISOString().slice(0,10), F=nFifo(), archT=new Set();
+  var lots=[], hoy=new Date()._isoL(), F=nFifo(), archT=new Set();
   (DB.cerradas||[]).forEach(function(c){
     var t=(c.ticker||'').toUpperCase(); archT.add(t);
     var ops=(c.ops||[]), buys=ops.filter(function(o){return o.tipo!=='venta';}), sells=ops.filter(function(o){return o.tipo==='venta';});

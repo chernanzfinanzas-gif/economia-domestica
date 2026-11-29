@@ -48,7 +48,7 @@
         '<div class="sb-nota">En conjunto: <b style="color:'+(tot>=0?'#15803D':'#B91C1C')+'">'+(tot>=0?'+':'−')+n(Math.abs(tot),2)+' €</b> en '+pz[1]+' con las acciones que tienes hoy (sin dividendos ni compras o ventas del periodo).'+(fal?' Sin histórico de precio: '+fal+'.':'')+'</div>'; }
     if(pz[0]==='1d'){ dibujar(P.filter(function(p){ return p.diaPct!=null; }).map(function(p){ return {t:p.ticker,nombre:p.nombre,pct:p.diaPct,eur:p.diaEur}; })); return; }
     host.innerHTML=top+'<div class="sb-vac">Calculando…</div>';
-    var hoy=new Date(); hoy.setDate(hoy.getDate()-pz[2]); var f=hoy.toISOString().slice(0,10), pid=st.pz+st.ord+st.todo;
+    var hoy=new Date(); hoy.setDate(hoy.getDate()-pz[2]); var f=hoy._isoL(), pid=st.pz+st.ord+st.todo;
     Promise.all(P.map(function(p){ return serie(p.ticker).then(function(S){ var c=cierreEn(S,f); if(!c||!(c[1]>0)||!(p.cot>0)) return null;
         return {t:p.ticker,nombre:p.nombre,pct:(p.cot/c[1]-1)*100,eur:p.acc*(p.cot-c[1])}; }); }))
       .then(function(R){ if(pid!==st.pz+st.ord+st.todo) return; dibujar(R.filter(Boolean)); }); }

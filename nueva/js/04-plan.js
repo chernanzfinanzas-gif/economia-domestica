@@ -691,7 +691,7 @@ function fondoEmergencia(){ const snaps=(typeof patSnaps==='function')?patSnaps(
   const gEs=(typeof gastoEsencialPresu==='function')?gastoEsencialPresu():null; const gastoEsencial=gEs; const mesesEsencial=(gEs!=null&&gEs>0)?efectivo/gEs:null;
   return {efectivo,gastoMes,meses,estado,base,gastoEsencial,mesesEsencial}; }
 // === Saldo de caja disponible HOY (bróker): saldo inicial + movimientos con fecha ≤ hoy ===
-function _saldoCajaHoy(){ const cfg=DB.cajaConfig||{}; if(cfg.saldoIni==null||cfg.saldoIni==='')return null; const hoy=new Date().toISOString().slice(0,10); let q=num(cfg.saldoIni); (typeof cajaMovs==='function'?cajaMovs():[]).forEach(mv=>{ if((mv.fecha||'')<=hoy)q+=num(mv.entra)-num(mv.sale); }); return q; }
+function _saldoCajaHoy(){ const cfg=DB.cajaConfig||{}; if(cfg.saldoIni==null||cfg.saldoIni==='')return null; const hoy=new Date()._isoL(); let q=num(cfg.saldoIni); (typeof cajaMovs==='function'?cajaMovs():[]).forEach(mv=>{ if((mv.fecha||'')<=hoy)q+=num(mv.entra)-num(mv.sale); }); return q; }
 // === Motor "próxima mejor compra": Score × infraponderación vs objetivo × banda de entrada, repartiendo la caja disponible ===
 /* [29-sep-2026 · decisión de Carlos] Las empresas con un bloqueo (MANTENER, señal abierta, trimestre
    en rojo…) SIGUEN siendo candidatas y pueden recibir dinero, pero el motivo se ve bajo el nombre.
@@ -893,8 +893,8 @@ function proxAddPlan(t,all){ if(typeof proximaCompra!=='function')return 0; cons
   if(added>0){ if(typeof saveNow==='function')saveNow(); if(typeof renderAll==='function')renderAll(); }
   return added; }
 function proxAddCaja(t){ if(typeof proximaCompra!=='function')return 0; const M=proximaCompra(); if(!M)return 0; const x=M.cand.find(y=>y.t===(t||'').toUpperCase()); if(!x)return 0; const amt=_proxImporte(x,M); if(amt<=0)return 0;
-  DB.cajaMov=DB.cajaMov||[]; const _hoy=new Date().toISOString().slice(0,10); if(DB.cajaMov.some(m=>m&&m.fecha===_hoy&&num(m.sale)===amt&&(''+(m.concepto||'')).indexOf(x.t)>=0))return -1;  /* ya apuntada hoy: no se duplica */
-  DB.cajaMov.push({id:'c'+Math.random().toString(36).slice(2,9),fecha:new Date().toISOString().slice(0,10),concepto:'Compra '+(x.acc?x.acc+' ':'')+x.t,entra:0,sale:amt});
+  DB.cajaMov=DB.cajaMov||[]; const _hoy=new Date()._isoL(); if(DB.cajaMov.some(m=>m&&m.fecha===_hoy&&num(m.sale)===amt&&(''+(m.concepto||'')).indexOf(x.t)>=0))return -1;  /* ya apuntada hoy: no se duplica */
+  DB.cajaMov.push({id:'c'+Math.random().toString(36).slice(2,9),fecha:new Date()._isoL(),concepto:'Compra '+(x.acc?x.acc+' ':'')+x.t,entra:0,sale:amt});
   if(typeof saveNow==='function')saveNow(); if(typeof renderAll==='function')renderAll(); return amt; }
 // === Presupuesto del Plan por año + reasignación ===
 /* [A10 · 26-jul-2026] Leía DB.planPresupuesto y DB.planCompras, las dos tablas del plan manual,
@@ -1027,7 +1027,7 @@ function renderPanelDash(){
       const _p=[]; if(_dp.faltaCur.length)_p.push('<b>'+_dp.anio+'</b>: '+_lst(_dp.faltaCur));
       if(_dp.faltaSig.length)_p.push('<b>'+(_dp.anio+1)+'</b>: '+_lst(_dp.faltaSig));
       avisos.push({pri:_dp.faltaCur.length?2:3, cls:'a', goto:'divfut', tick:'', tipo:'dividendo',
-        txt:'💰 <b>Dividendos sin actualizar</b> — '+_p.join(' · ')+'. Anótalos en Retorno → Actualizar Dividendos.'});
+        txt:'💰 <b>Dividendos sin actualizar</b> — '+_p.join(' · ')+'. Anótalos en Mi cartera › Dividendos.'});
     }
   }catch(e){}
   /* [B6 · 26-jul-2026] borrador de dividendos anotado y sin volcar: ahora sobrevive a la recarga,
@@ -1110,7 +1110,7 @@ function renderPanelDash(){
      próxima revisión fijada, manda ella; si no, los 12 meses desde el dossier. */
   (DB.analisis||[]).forEach(a=>{ const t=(a.ticker||'').toUpperCase();
     const _pr=(a.proxRev||'').slice(0,10);   /* solo la fecha FIJADA por el usuario; el +12m derivado se trata abajo */
-    const _hoy=new Date().toISOString().slice(0,10);
+    const _hoy=new Date()._isoL();
     const mm=(typeof mesesDesde==='function')?mesesDesde(a.dossierFecha):null;
     if(_pr){ if(_pr<=_hoy) avisos.push({pri:2,cls:'a',goto:'monitor',sig:'S4',tick:t,txt:`📅 <b>${t}</b> — toca revisión (fijada para el ${(typeof ddmmyyyy==='function')?ddmmyyyy(_pr):_pr})${mm!=null?`, dossier de hace ${mm} meses`:''}`}); }
     else if(mm!=null&&mm>12) avisos.push({pri:2,cls:'a',goto:'monitor',sig:'S4',tick:t,txt:`📅 <b>${t}</b> — dossier de hace ${mm} meses, reanalizar`});
@@ -1119,7 +1119,7 @@ function renderPanelDash(){
   /* 📅 Ex-dividendo y pago próximos de la CARTERA: avisa desde 5 días antes (por si hay scrip dividend,
      elección efectivo/acciones u otra medida). Toma las fechas de la agenda (dividendos.json). */
   try{ if(typeof calAgenda==='function'){
-    const _agHoy=(typeof _calHoy==='function')?_calHoy():new Date().toISOString().slice(0,10);
+    const _agHoy=(typeof _calHoy==='function')?_calHoy():new Date()._isoL();
     const _hoyMs=Date.parse(_agHoy+'T00:00:00'); const _diaMs=86400000;
     (calAgenda(_agHoy,{soloCartera:true})||[]).forEach(e=>{
       if(e.tipo!=='exdiv'&&e.tipo!=='pago')return;
@@ -1348,7 +1348,7 @@ function renderPanelDash(){
     const _btnRev=window._revPend.length?`<div style="margin:0 0 8px"><button class="btn sm" data-lanzarrev="1" title="Copia la petición con las señales pendientes; pégala en una tarea nueva del proyecto Análisis Financiero KH&amp;Claude">🧾 Lanzar revisiones extraordinarias (${window._revPend.length})</button></div>`:'';
     if(!window._lanzarRevBound){ window._lanzarRevBound=true; document.addEventListener('click',function(ev){
       const b=ev.target.closest&&ev.target.closest('[data-lanzarrev]'); if(!b)return;
-      const L=window._revPend||[]; const hoy=new Date().toISOString().slice(0,10);
+      const L=window._revPend||[]; const hoy=new Date()._isoL();
       const txt='Lanzar revisiones extraordinarias ('+hoy+').\n\nSeñales pendientes en la app:\n'
         +L.map(x=>'- '+x.t+' · '+x.sig+' · '+x.txt).join('\n')
         +'\n\nPara cada una: prepara la Nota de Revisión Extraordinaria con la skill nota-revision-extraordinaria (diagnóstico, anti-anclaje y decisión propuesta), publícala como página con botón de firma y espera mi firma. Con la firma: cierra la señal en el §10.5, en estado.json y en hallazgos.json, vuelve a sellar el QA y deja la Nota y hallazgos.json en el buzón _publicar.'
@@ -1421,7 +1421,7 @@ function renderPanelDash(){
   if(typeof amaliaSaldo==='function'){ const am=amaliaSaldo(); SEC.hogar+=block('Reembolsables','amalia',[['Pendiente de cobro',fmt(am),am>0.005?'neg':'pos']]); }
   // Tareas pendientes (antes de eventos)
   const _pend=(DB.todos||[]).filter(x=>!x.hecho).sort((a,b)=>(a.fecha||'9999').localeCompare(b.fecha||'9999'));
-  if(_pend.length){ const _hoy=new Date().toISOString().slice(0,10); const _it=_pend.slice(0,8).map(x=>{ const v=x.fecha&&x.fecha<_hoy; return `<div style="font-size:12px;margin:1px 0"><span style="color:${v?'#dc2626':'#64748b'}">${x.fecha?ddmmyyyy(x.fecha):'—'}</span> ${x.desc||''}${x.ticker?' <b>'+x.ticker+'</b>':''}</div>`; }).join(''); SEC.mas+=`<div style="margin-top:16px"><h3 style="cursor:pointer;margin-bottom:6px" data-goto="monitor">Tareas pendientes <span class="muted" style="font-size:12px">›</span></h3>${_it}</div>`; }
+  if(_pend.length){ const _hoy=new Date()._isoL(); const _it=_pend.slice(0,8).map(x=>{ const v=x.fecha&&x.fecha<_hoy; return `<div style="font-size:12px;margin:1px 0"><span style="color:${v?'#dc2626':'#64748b'}">${x.fecha?ddmmyyyy(x.fecha):'—'}</span> ${x.desc||''}${x.ticker?' <b>'+x.ticker+'</b>':''}</div>`; }).join(''); SEC.mas+=`<div style="margin-top:16px"><h3 style="cursor:pointer;margin-bottom:6px" data-goto="monitor">Tareas pendientes <span class="muted" style="font-size:12px">›</span></h3>${_it}</div>`; }
   // Próximos eventos — MOTOR DERIVADO (fechas exactas de dividendos.json + -trim.json vía calAgenda),
   // ya no del calendario manual DB.eventos. Mantiene el layout de 4 columnas (cartera/otras × div/result).
   if(typeof calAgenda==='function'){
@@ -2216,7 +2216,7 @@ function renderCaja(){
     +'</div>';
   const _pre=$('#cajaPlanRef');
   if(_pre) _pre.innerHTML=cajaVsPlanHTML(movs,cfg);
-  const b=$('#cajaAddBtn'); if(b)b.onclick=()=>{ const f=$('#cajaForm'); if(!f)return; const show=f.style.display==='none'; f.style.display=show?'grid':'none'; if(show){ const d=$('#cajaFecha'); if(d&&!d.value)d.value=new Date().toISOString().slice(0,10); cajaTipo=''; const sg=$('#cajaTipoSeg'); if(sg)[...sg.children].forEach(x=>x.classList.remove('on')); } };
+  const b=$('#cajaAddBtn'); if(b)b.onclick=()=>{ const f=$('#cajaForm'); if(!f)return; const show=f.style.display==='none'; f.style.display=show?'grid':'none'; if(show){ const d=$('#cajaFecha'); if(d&&!d.value)d.value=new Date()._isoL(); cajaTipo=''; const sg=$('#cajaTipoSeg'); if(sg)[...sg.children].forEach(x=>x.classList.remove('on')); } };
 }
 /* [26-ago-2026] Retirada `addCajaMov()`: tres prompt() encadenados, sin llamador. La Caja bróker usa
    el formulario real #cajaForm / #cajaAddBtn. */
@@ -2237,7 +2237,7 @@ function _qPub(t,key){ t=(t||'').toUpperCase();
 function mesesDesde(fechaStr){ if(!fechaStr)return null; const d=new Date(fechaStr+'T00:00:00'); if(isNaN(d.getTime()))return null; const now=new Date(); return (now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth()); }
 function renderMonitor(){
   DB.todos=DB.todos||[]; DB.monitor=DB.monitor||{};
-  const hoy=new Date().toISOString().slice(0,10);
+  const hoy=new Date()._isoL();
   /* [27-ago-2026] El campo «Empresa (opcional)» de una tarea era texto libre: se guardaba tal cual y
      luego se pintaba como data-ficha, así que un ticker mal escrito abría una ficha vacía. Se llena
      aquí la lista de sugerencias con el universo, en el mismo formato «Nombre (TICKER)» que ya usa

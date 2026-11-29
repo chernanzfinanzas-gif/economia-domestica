@@ -158,7 +158,7 @@ function renderHechos(){
 
   /* aplicar filtros */
   var winFrom=null;
-  if(_diaWin==='season'){ var f=new Date(hoy.getTime()-_DIA_SEASON_DAYS*86400000); winFrom=f.toISOString().slice(0,10); }
+  if(_diaWin==='season'){ var f=new Date(hoy.getTime()-_DIA_SEASON_DAYS*86400000); winFrom=f._isoL(); }
   var vis=items.filter(function(x){
     if(winFrom && x.fecha && x.fecha<winFrom) return false;
     if(_diaTipo && x.tipo!==_diaTipo) return false;

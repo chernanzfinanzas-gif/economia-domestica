@@ -155,7 +155,7 @@
 
   /* ---------------- 2 · Mi cartera: 5 cifras y franja del dividendo ---------------- */
   function divDatos(){
-    var y=new Date().getFullYear(), hoy=new Date().toISOString().slice(0,10), out={};
+    var y=new Date().getFullYear(), hoy=new Date()._isoL(), out={};
     var pos={}; invPositions().forEach(function(p){ if(p.acciones>0.0001){ var t=p.ticker; var o=pos[t]=pos[t]||{acc:0,coste:0,div:p.divAccion,pa:p.precioActual}; o.acc+=p.acciones; o.coste+=p.acciones*p.precioCompra; } });
     Object.keys(pos).forEach(function(t){ var o=pos[t], cob=0, mc=[], pend=0, prox=null;
       ((DB.dividendos||{})[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(f.slice(0,4)===String(y)&&f<=hoy&&divEsCobrado(d)){ var sh=(typeof _calSharesAt==='function')?_calSharesAt(t,f,true):o.acc; var g=sh*num(d.importe); if(g>0){ cob+=g; mc.push(MES[+f.slice(5,7)-1]); } } });

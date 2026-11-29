@@ -235,7 +235,7 @@ function _protoPonerCierre(dlg, t){
       .catch(function(){});
   }catch(e){}
 }
-function _protoHoy(){ return new Date().toISOString().slice(0,10); }
+function _protoHoy(){ return new Date()._isoL(); }
 function _protoEsc(x){ return (''+(x==null?'':x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function showProtocolo(sig, goto, ticker, nivel){
@@ -290,7 +290,7 @@ function protoApunteForm(sig, ticker, editarId, nivel){
   const dlg=_protoDlg();
   const p=PROTOCOLO_SENALES[sig]||{color:'#334155',icono:'📋',titulo:'Apunte',dias:7};
   const hoy=_protoHoy();
-  const lim=(function(){ const d=new Date(); d.setDate(d.getDate()+(p.dias||7)); return d.toISOString().slice(0,10); })();
+  const lim=(function(){ const d=new Date(); d.setDate(d.getDate()+(p.dias||7)); return d._isoL(); })();
   const empresas=(DB.analisis||[]).slice().sort((a,b)=>(a.ticker||'').localeCompare(b.ticker||''));
   const optT=empresas.map(a=>{ const t=(a.ticker||'').toUpperCase(); return `<option value="${t}"${t===ticker?' selected':''}>${t}${a.nombre?' — '+_protoEsc(a.nombre):''}</option>`; }).join('');
   /* [29-jul-2026] «+ Apunte» abre el formulario SIN señal, y el desplegable se quedaba en la

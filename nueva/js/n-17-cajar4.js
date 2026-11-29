@@ -12,7 +12,7 @@
   var NO_R4={REP:'Repsol',SAN:'Santander'};          /* Carlos 29-oct: Repsol (ING) y Santander cobran y compran fuera de R4; Endesa, en R4 */
   var FIJAS=[{imp:400,txt:'Transferencia desde Santander'},{imp:700,txt:'Transferencia automática desde ING'}], DIA=3;
   var RET=0.19, COMDIV=0.00075*1.21;   /* medido en el extracto de R4 de 2026 (29-oct): retención 19 % (también el scrip de Iberdrola en efectivo) y comisión de cobro 0,075 % del bruto + 21 % de IVA */
-  function iso(d){ return d.toISOString().slice(0,10); }
+  function iso(d){ return d._isoL(); }
   function D(s){ return new Date(s+'T12:00:00'); }
   function dias(a,b){ return Math.round((D(b)-D(a))/864e5); }
   function E(x){ x=+x||0; try{ return x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'; }catch(e){ return fmt(x); } }
@@ -158,6 +158,11 @@
     });
     Object.keys(app).forEach(function(t){ if(app[t]>0.0001&&!visto[t]&&!NO_R4[t]) C.acc.push({nombre:(((DB.valores||{})[t]||{}).nombre)||t,tk:t,r4:0,app:app[t],st:['en la app pero no en R4 (¿otro bróker?)','#B45309']}); });
   }
+  /* 29-nov-2026 (Carlos: «manda la caja del bróker nueva del extracto de Renta 4»): la misma cifra para el Kanban.
+     total = «Disponible hoy» de esta pestaña (efectivo + Foncuenta, con el extracto de R4); y lo que entra en R4 en 30 días. */
+  window.nCajaR4Hoy=function(){ try{ var C=calcular(), PR=C.prev.filter(function(x){ return !x.fuera&&x.imp>0; }), dv=0, ot=0;
+      PR.forEach(function(x){ if(/^Dividendo/.test(x.txt||'')) dv+=x.imp; else ot+=x.imp; });
+      return {total:C.total, ef:C.ef, fondo:C.fondo, fuente:C.fuente||'', fecha:C.lastE||'', div30:dv, otros30:ot}; }catch(e){ return null; } };
   function pintar(){
     var sec=document.getElementById('view-caja'); if(!sec) return; var C=calcular();
     var k=document.getElementById('cajaKpis'); if(!k) return;

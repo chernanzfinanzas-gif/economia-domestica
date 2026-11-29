@@ -34,7 +34,7 @@
   function anterior(f){ var S=(typeof patSnaps==='function'?patSnaps():DB.patrimonio||[]).filter(function(s){ return s.fecha<f; }); return S.length?S[S.length-1]:null; }
 
   /* valor HOY de cada cuenta de valores, con la cotización actual (para la tarjeta Invertido de Patrimonio) */
-  window.nPatInvHoy=function(){ var f=new Date().toISOString().slice(0,10), A=acciones(f), T={}, ms=Date.now();
+  window.nPatInvHoy=function(){ var f=new Date()._isoL(), A=acciones(f), T={}, ms=Date.now();
     Object.keys(A).forEach(function(k){ var p=k.split('|'), n=A[k]; if(Math.abs(n)<0.0001) return;
       var pr=(typeof _precioActualDe==='function'?_precioActualDe(p[1]):0)||((typeof priceAtFB==='function')?priceAtFB(p[1],ms):0); if(!(pr>0)) return; T[p[0]]=(T[p[0]]||0)+n*pr; });
     return T; };

@@ -83,7 +83,7 @@ function renderMazinger(){
 
   var ed=_mzEdit?(DB.combustible||[]).find(function(e){return e.id===_mzEdit;}):null;
   var v=function(x){return x==null?'':x;};
-  var hoy=new Date().toISOString().slice(0,10);
+  var hoy=new Date()._isoL();
   if(ed)ui.add=true;
   var form='<div class="blk mz-blk'+(ui.add?' open':'')+'"><div class="blk-h" data-mzblk="add"><span class="blk-arw">▶</span><span class="blk-ic">➕</span><div><div class="blk-t">'+(ed?'Editar repostaje':'Nuevo repostaje')+'</div><div class="blk-sub">Apunta cada llenado del depósito</div></div></div>'
     +'<div class="blk-b"><div class="mz-addform"><div class="mz-fgrid">'

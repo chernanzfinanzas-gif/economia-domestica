@@ -136,7 +136,7 @@
   function cotPinta(tk){ var el=document.querySelector('.dt-cot[data-nucot="'+tk+'"] .cot-b'); if(!el) return; var j=PC[tk];
     if(!j||!j.data||j.data.length<2){ el.innerHTML='Sin histórico de cotización para '+esc(tk)+'.'; return; }
     var all=j.data, ult=all[all.length-1], d0='0000';
-    if(cotA){ var f=new Date(ult[0]+'T00:00:00'); f.setFullYear(f.getFullYear()-cotA); d0=f.toISOString().slice(0,10); }
+    if(cotA){ var f=new Date(ult[0]+'T00:00:00'); f.setFullYear(f.getFullYear()-cotA); d0=f._isoL(); }
     var D=all.filter(function(x){ return x[0]>=d0&&x[1]!=null; }); if(D.length<2) D=all.slice();
     var paso=Math.max(1,Math.ceil(D.length/420)), Q=D.filter(function(x,i){ return i%paso===0||i===D.length-1; });
     var mn=D[0], mx=D[0]; D.forEach(function(x){ if(x[1]<mn[1]) mn=x; if(x[1]>mx[1]) mx=x; });
@@ -190,7 +190,7 @@
     if(!e.target.closest||!e.target.closest('#view-unin')) return;
     var st=e.target.closest('[data-nustar]'); if(st){ var tk=String(st.getAttribute('data-nustar')||'').toUpperCase(); if(!tk) return;   /* [31-oct-2026 · Fase 3] ★ = cola de análisis (la misma de la app de siempre) */
       if(enCola(tk)){ if(!confirm('¿Quitar '+tk+' de la cola de análisis?')) return; DB.cola=(DB.cola||[]).filter(function(c){ return String(c.t||'').toUpperCase()!==tk; }); }
-      else if(typeof colaAdd==='function') colaAdd(tk); else { DB.cola=DB.cola||[]; DB.cola.push({t:tk,estado:'pendiente',nota:'',alta:new Date().toISOString().slice(0,10)}); }
+      else if(typeof colaAdd==='function') colaAdd(tk); else { DB.cola=DB.cola||[]; DB.cola.push({t:tk,estado:'pendiente',nota:'',alta:new Date()._isoL()}); }
       if(typeof scheduleSave==='function') scheduleSave(); filas(); if(typeof showToast==='function') showToast(enCola(tk)?(tk+' añadida a la cola de análisis'):(tk+' quitada de la cola')); return; }
     var g=e.target.closest('.gs'); if(g){ var k=g.getAttribute('data-nugrp'); F.grp=F.grp===k?'':k; var s=document.querySelector('#view-unin select[data-nuf="grp"]'); if(s) s.value=F.grp; abierto=null; filas(); if(F.grp){ var t=document.getElementById('nuT'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
     var th=e.target.closest('#nuT th.so'); if(th){ var i=[].indexOf.call(th.parentNode.children,th); S.d=(S.c===i)?-S.d:-1; S.c=i; abierto=null; filas(); return; }

@@ -105,7 +105,7 @@
           var ok=false;
           try{ if(a.seguro){ ok=(Y===cur)?aplicarActual(a,Y):aplicarFuturo(a,Y,true); }
                else if(Y>cur){ ok=aplicarFuturo(a,Y,false); } }catch(e){ console.warn('[anuncios]',a.ticker,e); }
-          if(a.seguro||ok){ hechos[k]=new Date().toISOString().slice(0,10); }
+          if(a.seguro||ok){ hechos[k]=new Date()._isoL(); }
           if(ok) n++;
         });
       } finally { window.scheduleSave=saveOrig; }
@@ -139,7 +139,7 @@
   /* lista en Anotar: los anuncios de los últimos 90 días y los que quedan por mirar */
   window.nAnunciosHTML=function(){
     if(!DATA||!(DATA.anuncios||[]).length) return '';
-    var hoy=new Date(), lim=new Date(hoy.getTime()-90*864e5).toISOString().slice(0,10), H=(DB&&DB.divAnunciosHechos)||{};
+    var hoy=new Date(), lim=new Date(hoy.getTime()-90*864e5)._isoL(), H=(DB&&DB.divAnunciosHechos)||{};
     var L=DATA.anuncios.filter(function(a){ return (a.fecha||'')>=lim; }).sort(function(a,b){ return a.fecha<b.fecha?1:-1; });
     if(!L.length) return '';
     var esc=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };

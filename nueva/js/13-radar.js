@@ -61,7 +61,7 @@ function _uniChip(r){ if(r.held)return '<span class="uni-chip h">En cartera</spa
 /* [20-oct-2026] Enlace a la página del universo (universo/, método v3). Antes de abrirla deja la cartera
    en localStorage (mismo origen): la página colorea las filas sin que la cartera salga del navegador. */
 function _uniAbrirInforme(){
-  try{ localStorage.setItem('kh_universo_cartera', JSON.stringify({fecha:new Date().toISOString().slice(0,10), tickers:Array.from(heldTickerSet())})); }catch(e){}
+  try{ localStorage.setItem('kh_universo_cartera', JSON.stringify({fecha:new Date()._isoL(), tickers:Array.from(heldTickerSet())})); }catch(e){}
   window.open('universo/','_blank');
 }
 function _uniBotonInforme(){
@@ -692,7 +692,7 @@ function _cobBind(sec){
   });
 }
 /* ================= CALENDARIO UNIFICADO DE COBERTURA ================= */
-function _cbHoy(){ return new Date().toISOString().slice(0,10); }
+function _cbHoy(){ return new Date()._isoL(); }
 /* normaliza a "YYYY-MM-DD" acepte un Date (como devuelve _cadenciaDe) o una cadena */
 function _cbToStr(d){ if(!d)return null; if(d instanceof Date){ return isNaN(d)?null:(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); } var m=/^(\d{4}-\d{2}-\d{2})/.exec(''+d); return m?m[1]:null; }
 function _cbDias(dateStr,hoy){ dateStr=_cbToStr(dateStr); if(!dateStr)return null; var d=new Date(dateStr+'T00:00:00'); if(isNaN(d))return null; return Math.round((d-hoy)/86400000); }

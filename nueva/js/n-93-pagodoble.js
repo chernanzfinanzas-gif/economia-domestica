@@ -7,7 +7,7 @@
   if(typeof calEventosAnio!=='function'||typeof _calPendNoReg!=='function') return;
   var o=calEventosAnio;
   calEventosAnio=function(year){ var r=o.apply(this,arguments);
-    try{ var hoy=(typeof _calHoy==='function')?_calHoy():new Date().toISOString().slice(0,10), C={};
+    try{ var hoy=(typeof _calHoy==='function')?_calHoy():new Date()._isoL(), C={};
       return (r||[]).filter(function(e){ if(!e||e.tipo!=='pago'||e.cobrado||!(e.fecha>hoy)||e.grp!=='cartera') return true;
         var k=e.t+'|'+e.fecha.slice(0,4); if(!C[k]){ C[k]={}; (_calPendNoReg(e.t,+e.fecha.slice(0,4))||[]).forEach(function(p){ C[k][p.fecha]=1; }); }
         return !!C[k][e.fecha]; });

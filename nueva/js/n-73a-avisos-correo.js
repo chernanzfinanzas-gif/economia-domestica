@@ -56,13 +56,15 @@
     var pv=(_prev&&_prev.vistos)||{}; Object.keys(pv).forEach(function(k){ var x=pv[k]; if(x&&x[0]) V[k]=[x[0],x[1]||x[0]]; });
     ((_prev&&_prev.avisos)||[]).forEach(function(a){ if(a.k&&a.desde&&(!V[a.k]||a.desde<V[a.k][0])) V[a.k]=[a.desde,(V[a.k]&&V[a.k][1])||a.desde]; });
     var av=lista.map(function(a){ var k=clave(a.grupo,a.texto); var desde=V[k]?V[k][0]:d; V[k]=[desde,d]; return {k:k,grupo:a.grupo,estado:a.estado,texto:a.texto,desde:desde}; });
-    var lim=new Date(Date.parse(d+'T12:00:00')-120*864e5).toISOString().slice(0,10);
+    var lim=new Date(Date.parse(d+'T12:00:00')-120*864e5)._isoL();
     Object.keys(V).forEach(function(k){ if(V[k][1]<lim) delete V[k]; });
-    var firma=JSON.stringify(av.map(function(a){ return a.k; }));
+    /* 29-nov-2026: también los errores de la app sin revisar de los dos últimos días (registro n-9j), para el correo */
+    var er=[]; try{ er=(window.nErrores?window.nErrores(2):[]).map(function(x){ return {msg:x.msg,donde:((x.vista?'pantalla '+x.vista:'')+(x.donde?' · '+x.donde:'')),veces:x.n||1,ultimo:x.ultimo,aparato:x.aparato}; }); }catch(e){}
+    var firma=JSON.stringify(av.map(function(a){ return a.k; }))+'|'+JSON.stringify(er.map(function(x){ return x.msg+x.veces; }));
     if(firma===_ult) return;
     var ahora=Date.now(); if(ahora-_ultEsc<60000){ clearTimeout(_t); _t=setTimeout(function(){ guardar(lista); },60000-(ahora-_ultEsc)+50); return; }
     _ult=firma; _ultEsc=ahora;
-    var D={schemaVersion:1, actualizado:new Date().toISOString(), dia:d, n:av.length, avisos:av, vistos:V}; _prev=D;
+    var D={schemaVersion:1, actualizado:new Date().toISOString(), dia:d, n:av.length, avisos:av, vistos:V, errores:er}; _prev=D;
     var body=JSON.stringify(D,null,1);
     if(_fid){ gfetch('https://www.googleapis.com/upload/drive/v3/files/'+_fid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:body}).catch(function(){}); return; }
     var b='-----avc'+Date.now();
@@ -87,5 +89,6 @@
     try{ new MutationObserver(programar).observe(b,{childList:true,subtree:true}); }catch(e){ return false; }
     programar(); return true;
   }
+  window.nAvcProgramar=function(){ _ign=0; programar(); };
   if(!enganchar()){ var n=0, iv=setInterval(function(){ if(enganchar()||++n>240) clearInterval(iv); },500); }
 })();

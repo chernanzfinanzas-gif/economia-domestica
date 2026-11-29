@@ -57,7 +57,7 @@
   function r2(x){ return Math.round((+x||0)*100)/100; }
   function cartera(tk){ try{
     var P=(typeof _mcPosiciones==='function')?_mcPosiciones():[], tot=P.reduce(function(a,p){ return a+(+p.valor||0); },0);
-    var o={fecha:new Date().toISOString().slice(0,10),valor_total:r2(tot),posiciones:P.map(function(p){ return {ticker:p.ticker,nombre:p.nombre,acciones:r2(p.acc),precio_medio:r2(p.pmedio),cotizacion:r2(p.cot),valor:r2(p.valor),coste:r2(p.coste),plusvalia:r2(p.pl),plusvalia_pct:r2(p.plPct),peso_pct:tot?r2(p.valor/tot*100):0,carteras:p.carteras}; })};
+    var o={fecha:new Date()._isoL(),valor_total:r2(tot),posiciones:P.map(function(p){ return {ticker:p.ticker,nombre:p.nombre,acciones:r2(p.acc),precio_medio:r2(p.pmedio),cotizacion:r2(p.cot),valor:r2(p.valor),coste:r2(p.coste),plusvalia:r2(p.pl),plusvalia_pct:r2(p.plPct),peso_pct:tot?r2(p.valor/tot*100):0,carteras:p.carteras}; })};
     if(tk){ tk=String(tk).toUpperCase();
       o.operaciones=(DB.operaciones||[]).filter(function(x){ return String(x.ticker||'').toUpperCase()===tk; }).map(function(x){ return {fecha:x.fecha,tipo:x.tipo,acciones:x.acciones,precio:x.precio,cartera:x.cartera||'Propia',broker:x.broker||x.cuenta||''}; });
       o.dividendos=((DB.dividendos||{})[tk]||[]).slice(-16).map(function(d){ var c={}; ['fecha','fechaPago','exDate','importe','bruto','neto','acciones','tipo','cartera'].forEach(function(k){ if(d[k]!=null) c[k]=d[k]; }); return c; }); }
@@ -92,7 +92,7 @@
     archivo().push(c); ls(KA,c.id); hist=c.mensajes; return c; }
   function salvar(){ try{ if(hayDB()&&typeof scheduleSave==='function') scheduleSave(); }catch(e){} }
   function guardar(){ var c=actual(); if(c){ c.actualizada=new Date().toISOString(); c.coste=Math.round(c.mensajes.reduce(function(a,m){ return a+(+m.coste||0); },0)*10000)/10000; c.n=c.mensajes.filter(function(m){ return m.role==='user'; }).length; } salvar(); }
-  function mes(){ return new Date().toISOString().slice(0,7); }
+  function mes(){ return new Date()._isoL().slice(0,7); }
   function gasto(add){ var g={}; try{ g=JSON.parse(ls(KG)||'{}'); }catch(e){} if(add){ g[mes()]=(g[mes()]||0)+add; ls(KG,JSON.stringify(g)); } return g[mes()]||0; }
   function coste(u){ return ((u.input_tokens||0)*PRECIO.in+(u.output_tokens||0)*PRECIO.out+(u.cache_creation_input_tokens||0)*PRECIO.cw+(u.cache_read_input_tokens||0)*PRECIO.cr)/1e6; }
   function api(body){ var k=ls(KK);
@@ -147,7 +147,7 @@
       else if(a==='archivo'){ verArchivo=!verArchivo; pintar(); }
       else if(a==='abrirc'){ ls(KA,b.getAttribute('data-id')); sincroniza(); verArchivo=false; pintar(); }
       else if(a==='borrarc'){ var c=archivo().filter(function(x){ return x.id===b.getAttribute('data-id'); })[0]; if(c&&confirm('¿Borrar la conversación «'+c.titulo+'»?')){ c.borrada=true; c.mensajes=[]; c.actualizada=new Date().toISOString(); if(ls(KA)===c.id){ ls(KA,null); hist=[]; } salvar(); pintar(); } }
-      else if(a==='guardar'){ var v=P.querySelector('.kc-cfg input').value.trim(), dd=P.querySelector('.kc-cfg select').value; if(v){ ls(KK,v); var f=null; if(/^\d+$/.test(dd)){ f=new Date(Date.now()+(+dd)*86400000).toISOString().slice(0,10); } else if(dd==='fecha'){ f=P.querySelector('.kc-cfg input[type=date]').value||null; } ls(KC,f||null); } cfg(false); pintar(); }
+      else if(a==='guardar'){ var v=P.querySelector('.kc-cfg input').value.trim(), dd=P.querySelector('.kc-cfg select').value; if(v){ ls(KK,v); var f=null; if(/^\d+$/.test(dd)){ f=new Date(Date.now()+(+dd)*86400000)._isoL(); } else if(dd==='fecha'){ f=P.querySelector('.kc-cfg input[type=date]').value||null; } ls(KC,f||null); } cfg(false); pintar(); }
       else if(a==='borrar'){ ls(KK,null); cfg(true); }
       else if(a==='ej'){ P.querySelector('textarea').value=b.textContent; P.querySelector('textarea').focus(); } });
     P.querySelector('form').addEventListener('submit',function(e){ e.preventDefault(); var t=P.querySelector('textarea'), v=t.value.trim(); if(!v) return; if(!ls(KK)){ cfg(true); return; } t.value=''; preguntar(v); });
@@ -185,7 +185,7 @@
     M.scrollTop=M.scrollHeight; }
   function abrir(){ var P=panel(); P.classList.add('open'); pintar(); if(!ls(KK)) cfg(true); setTimeout(function(){ var t=P.querySelector('textarea'); if(t) t.focus(); },50); }
   window.nChatAbrir=abrir;
-  setTimeout(function(){ try{ var d=diasCad(), hoy=new Date().toISOString().slice(0,10); if(d!=null&&d<=7&&ls(KK)&&ls('kh-claude-avisado')!==hoy){ ls('kh-claude-avisado',hoy); var B2=document.getElementById('kcBtn'); if(B2){ B2.textContent='🔑'; B2.title='La clave del chat caduca pronto: pulsa para renovarla'; } } }catch(e){} },3000);
+  setTimeout(function(){ try{ var d=diasCad(), hoy=new Date()._isoL(); if(d!=null&&d<=7&&ls(KK)&&ls('kh-claude-avisado')!==hoy){ ls('kh-claude-avisado',hoy); var B2=document.getElementById('kcBtn'); if(B2){ B2.textContent='🔑'; B2.title='La clave del chat caduca pronto: pulsa para renovarla'; } } }catch(e){} },3000);
   var B=document.createElement('button'); B.id='kcBtn'; B.title='Pregúntale a Claude'; B.textContent='💬'; B.addEventListener('click',abrir); document.body.appendChild(B);
   var st=document.createElement('style'); st.textContent=
    '#kcBtn{position:fixed;right:18px;bottom:18px;z-index:9990;width:52px;height:52px;border-radius:50%;border:0;background:#1F4A9A;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(20,34,49,.3);cursor:pointer}'+

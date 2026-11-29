@@ -27,16 +27,16 @@ function _emSenal(t){ var s=(typeof _senalActiva==='function')?_senalActiva(t):n
   if(s && s.tipo==='po' && typeof _cbSenalRespondida==='function' && _cbSenalRespondida(t,'po')) return null;
   return s; }
 function _emProtoOpen(t){ t=_emUp(t); return ((DB.protocolo||{})[t]||[]).some(function(a){return a.estado==='abierta';}); }
-function _emProtoVenc(t){ t=_emUp(t); var hoy=new Date().toISOString().slice(0,10); return ((DB.protocolo||{})[t]||[]).some(function(a){return a.estado==='abierta'&&a.limite&&a.limite<hoy;}); }
+function _emProtoVenc(t){ t=_emUp(t); var hoy=new Date()._isoL(); return ((DB.protocolo||{})[t]||[]).some(function(a){return a.estado==='abierta'&&a.limite&&a.limite<hoy;}); }
 function _emDsMes(t){ var a=_emAna(t); return (a&&typeof mesesDesde==='function')?mesesDesde(a.dossierFecha):null; }
 /* [C6 · 27-jul-2026] ¿el último trimestre publicado obliga a revisar la tesis? (condición de S2).
    Usa el lector único de 13-radar.js, que mira las dos cachés del -trim.json. */
 function _emTrimRojo(t){ try{ return (typeof khTrimRojo==='function') ? khTrimRojo(t) : false; }catch(e){ return false; } }
 function _emQPend(t){ t=_emUp(t); var c=(DB.cadencia||{})[t]||{}; if(!c.tocaMonitor||!c.nextKey)return false; var m=(DB.monitor||{})[t]||{}; var done=(typeof _revHecha==='function')?_revHecha(m.rev,c.nextKey):!!(m.rev&&m.rev[c.nextKey]); return !done; }
 /* A1 · próxima revisión obligatoria: a.proxRev (editable) o dossierFecha + 12 meses. */
-function _emAddMes(f,n){ if(!f)return null; var d=new Date(f+'T00:00:00'); if(isNaN(d.getTime()))return null; d.setMonth(d.getMonth()+n); return d.toISOString().slice(0,10); }
+function _emAddMes(f,n){ if(!f)return null; var d=new Date(f+'T00:00:00'); if(isNaN(d.getTime()))return null; d.setMonth(d.getMonth()+n); return d._isoL(); }
 function proxRevDe(t){ var a=_emAna(t); if(!a)return null; if(a.proxRev)return a.proxRev; if(a.dossierFecha)return _emAddMes(a.dossierFecha,12); return null; }
-function _emRevVencida(t){ var pr=proxRevDe(t); return !!(pr && pr<=new Date().toISOString().slice(0,10)); }
+function _emRevVencida(t){ var pr=proxRevDe(t); return !!(pr && pr<=new Date()._isoL()); }
 function _emRevDias(t){ var pr=proxRevDe(t); if(!pr)return null; return Math.round((new Date(pr+'T00:00:00').getTime()-Date.now())/86400000); }
 /* € pendientes del plan (todos los años). Versión € del objetivo de Diversificación. */
 function _emPlanPendEur(t){ t=_emUp(t);
@@ -53,7 +53,7 @@ function _emPlanPendEur(t){ t=_emUp(t);
 function _emDivPend(t){ t=_emUp(t);
   if(!_emHeldSet().has(t)) return null;
   if(typeof evoAnioM!=='function') return null;
-  var today=new Date().toISOString().slice(0,10), nowY=new Date().getFullYear(), best=null;
+  var today=new Date()._isoL(), nowY=new Date().getFullYear(), best=null;
   [nowY-1, nowY].forEach(function(y){ var a; try{a=evoAnioM(t,y);}catch(e){a=null;} if(!a||!a.pagos)return;
     a.pagos.forEach(function(p){ var ex=(''+(p.exDiv||'')).slice(0,10); if(!ex||ex>today)return; /* ex-div aún futura → todavía no toca */
       var pago=(''+(p.pago||'')).slice(0,10);
@@ -77,7 +77,7 @@ function _emFichaTieneCobro(t,pago){ var ms=Date.parse(pago+'T00:00:00'); return
 function _emAccEn(t,f){ var sh=0; (DB.operaciones||[]).forEach(function(o){ if(_emUp(o.ticker)===t&&(o.fecha||'')<f) sh+=(o.tipo==='venta'?-1:1)*_emNum(o.acciones); }); return sh; }
 /* «No lo cobré»: se marca como descartado; deja de pedirse aquí y deja de contarse como pendiente en calendario y ficha. */
 function _emDivDescartar(t){ t=_emUp(t); var dp=_emDivPend(t); if(!dp) return; if(!confirm('¿Marcar el dividendo de '+t+' (ex-div '+_emFechaCorta(dp.exDiv)+') como NO cobrado?\n\nDeja de pedirse en el Kanban y de contarse como pendiente en el calendario y la ficha.'))return;
-  DB.divAnotado=DB.divAnotado||{}; DB.divAnotado[dp.key]={tipo:'descartado',fecha:new Date().toISOString().slice(0,10)};
+  DB.divAnotado=DB.divAnotado||{}; DB.divAnotado[dp.key]={tipo:'descartado',fecha:new Date()._isoL()};
   _emModalClose(); if(typeof saveNow==='function')saveNow(); if(typeof renderAll==='function')renderAll(); }
 function _emFechaCorta(f){ if(!f)return ''; var p=(''+f).slice(0,10).split('-'); return p.length===3?(p[2]+'/'+p[1]):(''+f); }
 /* Próximo año con tramo pendiente > 0. */
@@ -730,12 +730,15 @@ function _emRefBlock(r){ if(!_emAnalizada(r.t))return '';
   return _emSemBlock(r)+_emIdxChip(r)+_emPriceBar(r)+_emDivBlock(r)+_emVigBlock(r); }
 /* KPIs de la caja del bróker, encima de «Necesita tu acción». */
 function _emCajaKpis(){
-  var caja=(typeof _saldoCajaHoy==='function')?_saldoCajaHoy():null;
+  /* 29-nov-2026: la caja nueva (extracto de R4) manda, como en el Kanban */
+  var R=(typeof window.nCajaR4Hoy==='function')?window.nCajaR4Hoy():null, nueva=!!(R&&R.total!=null);
+  var caja=nueva?R.total:((typeof _saldoCajaHoy==='function')?_saldoCajaHoy():null);
   var hoy=new Date(); hoy.setHours(0,0,0,0);
-  var hoyS=hoy.toISOString().slice(0,10);
-  var lim=new Date(hoy.getTime()+30*86400000); var limS=lim.toISOString().slice(0,10);
+  var hoyS=hoy._isoL();
+  var lim=new Date(hoy.getTime()+30*86400000); var limS=lim._isoL();
   var div=0,apor=0,otros=0;
   if(typeof cajaMovs==='function'){ try{ cajaMovs().forEach(function(mv){ var f=(mv.fecha||''); if(f>hoyS&&f<=limS){ var e=_emNum(mv.entra); if(mv.div)div+=e; else if(mv.apor)apor+=e; else otros+=e; } }); }catch(e){} }
+  if(nueva){ div=R.div30; apor=R.otros30; otros=0; }
   var ing=div+apor+otros;
   var yr=(new Date()).getFullYear();
   var pi=(typeof _planYearInfo==='function')?_planYearInfo(yr):null; var libre=pi?pi.remaining:null;
@@ -769,7 +772,7 @@ function _emToCaja(t){ t=_emUp(t); var P=_emProxMap(), d=P.by[t]||{}, held=_emHe
   if(!(eur>0)){ alert('No hay importe pendiente para registrar en Caja de '+t+'.'); return; }
   var a=_emAna(t), cot=_emNum(a&&a.cotizacion)||_emNum(d.cot), acc=cot>0?Math.floor(eur/cot):0;
   if(!confirm('¿Registrar compra de '+(acc?acc+' acc. ':'')+t+' por '+_emEur(eur)+' como salida en la Caja bróker (hoy)?'))return;
-  DB.cajaMov=DB.cajaMov||[]; DB.cajaMov.push({id:'c'+Math.random().toString(36).slice(2,9),fecha:new Date().toISOString().slice(0,10),concepto:'Compra '+(acc?acc+' ':'')+t,entra:0,sale:eur});
+  DB.cajaMov=DB.cajaMov||[]; DB.cajaMov.push({id:'c'+Math.random().toString(36).slice(2,9),fecha:new Date()._isoL(),concepto:'Compra '+(acc?acc+' ':'')+t,entra:0,sale:eur});
   if(typeof saveNow==='function')saveNow(); if(typeof renderAll==='function')renderAll(); }
 /* ===== COMPRA desde Kanban (ventana emergente) — fuente única: crea la operación real en
    DB.operaciones (+ salida de caja opcional). La cartera se actualiza sola, el pendiente baja y
@@ -785,7 +788,7 @@ function _emCompraForm(t){ t=_emUp(t);
   var precio=_emNum(v.precioActual)||_emNum(a&&a.cotizacion)||0;
   var P=_emProxMap(), d=(P.by||{})[t]||{}, recEur=_emNum(d.rec!=null?d.rec:d.gap);
   var accPrefill=(precio>0&&recEur>0)?Math.floor(recEur/precio):'';
-  var today=new Date().toISOString().slice(0,10);
+  var today=new Date()._isoL();
   var carts=(typeof invCarteras==='function')?invCarteras():['Propia'];
   if(carts.indexOf('Propia')<0)carts.unshift('Propia');
   var cajaHoy=P.caja;
@@ -821,7 +824,7 @@ function _emCompraCalc(){ var acc=_emNum((document.getElementById('emcAcc')||{})
   var el=document.getElementById('emcTotal'); if(el)el.textContent=_emEur(acc*pr+com); }
 function _emCompraDo(t){ t=_emUp(t);
   var cart=((document.getElementById('emcCart')||{}).value||'Propia');
-  var fecha=(document.getElementById('emcFecha')||{}).value||new Date().toISOString().slice(0,10);
+  var fecha=(document.getElementById('emcFecha')||{}).value||new Date()._isoL();
   var acc=_emNum((document.getElementById('emcAcc')||{}).value), pr=_emNum((document.getElementById('emcPrecio')||{}).value);
   var com=_emNum((document.getElementById('emcCom')||{}).value);
   var descontar=!!((document.getElementById('emcCaja')||{}).checked);
@@ -855,7 +858,7 @@ function _emDivForm(t){ t=_emUp(t);
   var brutoAcc=dp?dp.brutoAcc:0;
   var brutoPre=(brutoAcc>0&&sh>0)?(Math.round(brutoAcc*sh*100)/100):'';
   var netoPre=(brutoPre!=='')?(Math.round(brutoPre*0.81*100)/100):'';
-  var fecha=(dp&&dp.pago)||new Date().toISOString().slice(0,10);
+  var fecha=(dp&&dp.pago)||new Date()._isoL();
   var exInfo=dp?('ex-div '+_emFechaCorta(dp.exDiv)+(dp.tipo?' · '+dp.tipo:'')+(brutoAcc>0?' · '+brutoAcc.toFixed(4)+' €/acc bruto':'')):'sin ex-div pendiente (anotación manual)';
   var html=
     '<div style="padding:14px 16px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:15px">💶 Dividendo · '+t+'</b> <span style="color:#94a3b8;font-size:12px">'+nombre.replace(/</g,'&lt;').slice(0,24)+'</span></div><span data-emmx="1" style="cursor:pointer;color:#94a3b8;font-size:18px;line-height:1">✕</span></div>'+
@@ -907,7 +910,7 @@ function _emDivFichaLineas(t, dp, neto, sh, fecha, pagoF, bruto){
 function _emDivDo(t){ t=_emUp(t);
   var dp=_emDivPend(t);
   var tipo=(document.querySelector('input[name=emdivt]:checked')||{}).value||'efectivo';
-  var fecha=(document.getElementById('emdFecha')||{}).value||new Date().toISOString().slice(0,10);
+  var fecha=(document.getElementById('emdFecha')||{}).value||new Date()._isoL();
   var key=dp?dp.key:(t+'|'+fecha);
   if(tipo==='scrip'){
     var acc=_emNum((document.getElementById('emdAcc')||{}).value), pr=_emNum((document.getElementById('emdPrecio')||{}).value);
@@ -1125,7 +1128,7 @@ function _emBind(sec){
     if(bb){
       var bt=_emUp(bb.getAttribute('data-embanda')), op=bb.getAttribute('data-embandaop');
       DB.bandaManual=DB.bandaManual||{};
-      var hoyISO=new Date().toISOString().slice(0,10);
+      var hoyISO=new Date()._isoL();
       if(op==='quitar'){ delete DB.bandaManual[bt]; }
       else if(op==='suspender'){
         var mot=prompt('¿Por qué suspendes la banda de '+bt+'?\n\nQuedará escrito con la fecha de hoy. '
@@ -1151,7 +1154,7 @@ function _emBind(sec){
     var t=_emUp(m.getAttribute('data-emmov')); var val=m.value;
     DB.embudo=DB.embudo||{};
     if(!val){ if(DB.embudo[t]){ delete DB.embudo[t].etapa; if(!Object.keys(DB.embudo[t]).length)delete DB.embudo[t]; } }
-    else { DB.embudo[t]=DB.embudo[t]||{}; DB.embudo[t].etapa=val; DB.embudo[t].fecha=new Date().toISOString().slice(0,10); }
+    else { DB.embudo[t]=DB.embudo[t]||{}; DB.embudo[t].etapa=val; DB.embudo[t].fecha=new Date()._isoL(); }
     if(typeof scheduleSave==='function')scheduleSave();
     renderEmbudo();
   });

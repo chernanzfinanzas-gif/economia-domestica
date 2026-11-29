@@ -78,6 +78,41 @@
    "que": "La lista de dividendos cobrados de «Mi posición» trae ahora el neto de cada cobro (bruto menos la retención del 19 %) y, arriba, el total bruto, el total neto, lo pagado por las acciones que tienes y cuánto falta para recuperarlo con dividendos, contado con el bruto porque la retención se recupera en la renta.",
    "efecto": "Ejemplo Mapfre: 7.238 € brutos, 5.862,78 € netos; pagaste 19.180 €: faltan 11.942 € (37,7 % recuperado).",
    "donde": "Ficha de la empresa › Mi posición"
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Arreglos de la auditoría del 29-nov",
+   "que": "El extracto de Renta 4 se guarda ahora también en tus datos de Drive, así que lo ven todos los aparatos (antes solo el que lo leyó). Las fechas salen en hora de Madrid en toda la app: un gasto apuntado pasada la medianoche ya no se propone con la fecha de ayer, y el Kanban y el Panel dejan de contar «hoy» como ayer. La etiqueta de cotizaciones dice el día del último cierre. El aviso de dividendos sin anotar manda a Mi cartera › Dividendos. El precio ya no se queda redondeado a céntimos (Mapfre 4,054 €).",
+   "efecto": "Igual en el PC y en el móvil: caja del bróker, fondo de Renta 4 y cotejo de dividendos con el último extracto. La primera vez que abras la app en el PC sube a Drive el extracto que tiene.",
+   "donde": "Toda la app"
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Kanban: la caja del bróker es la del extracto de Renta 4",
+   "que": "El Kanban usaba el cálculo antiguo de la caja (a partir del saldo que pusiste tú). Ahora enseña la misma cifra que la pestaña Caja: efectivo más Foncuenta, con el último extracto de Renta 4. Los ingresos de los próximos 30 días también salen de ahí.",
+   "efecto": "Una sola cifra de caja en toda la app.",
+   "donde": "Kanban"
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Movimientos: aviso de «posible cargo repetido»",
+   "que": "Un cargo de tarjeta puede salir en dos extractos con otra fecha o texto (pendiente y luego liquidado), y entraba dos veces (Zwift 8,55 €). Ahora, si ya tienes un apunte igual de la misma cuenta en los 6 días de alrededor, el pendiente sale sin marcar y con el aviso «⚠ Posible cargo repetido». No se descarta solo, porque dos cargos iguales pueden ser de verdad.",
+   "efecto": "Lo ves al revisar los pendientes de Movimientos.",
+   "donde": "Movimientos › pendientes de revisar"
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Copia de seguridad semanal",
+   "que": "Además de la copia mensual, la app guarda una copia de tus datos cada semana en tu Drive («datos-economia-semanal-» con la fecha del lunes) y conserva las 4 últimas.",
+   "efecto": "Como mucho se pierde una semana si algún día hay que tirar de copia.",
+   "donde": "Tu Google Drive"
+  },
+  {
+   "fecha": "2026-11-29",
+   "titulo": "Registro de errores de la app",
+   "que": "La app apunta sola cada fallo de programa (qué falló, en qué pantalla, en qué aparato, cuántas veces y cuándo). Los repetidos se juntan en una línea y se guardan con tus datos en Drive, así se ven desde el móvil y desde el PC.",
+   "efecto": "Un chip nuevo en el Panel dice «Errores de la app: ninguno» o cuántos hay sin revisar. El correo de la noche los trae si hubo alguno en los dos últimos días. Cuando los mires, «Marcar todos como revisados» los quita del Panel.",
+   "donde": "Sistema › Tareas (arriba) y chip del Panel"
   }
  ]
 }

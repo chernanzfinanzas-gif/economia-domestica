@@ -116,7 +116,7 @@
     cargar().then(function(){ return precios(t); }).then(function(S){ if(popFor!==el) return;
       var I=(INF&&INF[t])||{}, Rr=(RES&&RES[t])||null, nom=I.empresa||(typeof _calNombre==='function'?_calNombre(t):'')||t;
       var cot=(typeof _mcCot==='function'?+_mcCot(t):0)||(S.length?S[S.length-1][1]:I.precio), ant=S.length>1?S[S.length-2][1]:null, vd=(cot&&ant)?(cot/ant-1)*100:null;
-      var hace=new Date(); hace.setFullYear(hace.getFullYear()-1); var h1=hace.toISOString().slice(0,10), U=S.filter(function(x){ return x[0]>=h1; }).map(function(x){ return x[1]; });
+      var hace=new Date(); hace.setFullYear(hace.getFullYear()-1); var h1=hace._isoL(), U=S.filter(function(x){ return x[0]>=h1; }).map(function(x){ return x[1]; });
       var mn=U.length?Math.min.apply(null,U):null, mx=U.length?Math.max.apply(null,U):null, pos=(mn!=null&&mx>mn&&cot)?Math.max(0,Math.min(1,(cot-mn)/(mx-mn))):null;
       var v1=U.length&&cot?(cot/U[0]-1)*100:I.var_1a!=null?I.var_1a*100:null;
       var po=Rr&&Rr.po_base, dc=Rr&&Rr.decision, dcc=DCC[dc]||['#475569','#F1F5F9'], pr=proxRes(t), P=I.puntos||{};

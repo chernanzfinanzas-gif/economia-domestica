@@ -25,7 +25,7 @@ function estChip(st){ return st==='cartera'?'<span class="sv3-st c">cartera</spa
 function db(){ return (typeof DB!=='undefined'&&DB)?DB:{}; }
 function enCola(t){ t=(t||'').toUpperCase(); return (db().cola||[]).some(function(c){ return (c.t||'').toUpperCase()===t && c.estado!=='hecha'; }); }
 function guardar(){ if(typeof scheduleSave==='function')scheduleSave(); }
-function cartera(){ try{ localStorage.setItem('kh_universo_cartera', JSON.stringify({fecha:new Date().toISOString().slice(0,10), tickers:Array.from(held())})); }catch(e){} }
+function cartera(){ try{ localStorage.setItem('kh_universo_cartera', JSON.stringify({fecha:new Date()._isoL(), tickers:Array.from(held())})); }catch(e){} }
 
 function cargarInf(){
   if(SV3.inf && Date.now()-SV3.infT<10*60*1000) return Promise.resolve(SV3.inf);

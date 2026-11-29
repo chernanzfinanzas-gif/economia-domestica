@@ -80,7 +80,7 @@ function precioNetoMedio(ticker){
   return v;
 }
 function posLots(){
-  const lots=[]; const hoy=new Date().toISOString().slice(0,10);
+  const lots=[]; const hoy=new Date()._isoL();
   // tickers actualmente en cartera (posición neta > 0)
   const openT=new Set(invPositions().filter(p=>p.acciones>0.0001).map(p=>p.ticker));
   // --- lotes abiertos (cada compra de un ticker aún en cartera) ---
@@ -412,7 +412,7 @@ function renderInvOps(){
     '<label>Precio actual (€)<input type="number" step="0.0001" data-meta="precioActual" value="'+(v.precioActual||0)+'"></label>'+
     '<label>Dividendo/acción (€)<input type="number" step="0.0001" data-meta="divAccion" value="'+(v.divAccion||0)+'"></label>'+
     '<label>Bróker<input data-meta="broker" value="'+(v.broker||'')+'"></label>';
-  if($('#opFecha') && !$('#opFecha').value) $('#opFecha').value=new Date().toISOString().slice(0,10);
+  if($('#opFecha') && !$('#opFecha').value) $('#opFecha').value=new Date()._isoL();
   const ops=(DB.operaciones||[]).filter(o=>(o.ticker||'').toUpperCase()===t && (o.cartera||'Propia')===car).slice().sort(invByFecha);
   if(!ops.length){ $('#invOpsList').innerHTML='<div class="empty">Sin operaciones para '+t+' en '+car+'.</div>'; return; }
   let acc=0;
@@ -1417,7 +1417,7 @@ async function drawFichaChart(t){
     if(ij===undefined){ try{ const r=await fetch('precios/IBEX.json',{cache:'no-store'}); ij=r.ok?await r.json():null; }catch(e){ ij=null; } _precioCache['__IBEX__']=ij; }
     if(!ij||!ij.data||!ij.data.length){ el.innerHTML='<div class="muted" style="font-size:12px">Sin datos del IBEX (¿precios/IBEX.json en el repo?).</div>'; return; }
     const ibx={}; ij.data.forEach(d=>{ ibx[d[0]]=d[1]; });
-    const pairs=[]; for(let i=0;i<data.length;i++){ const ds=new Date(data[i][0]).toISOString().slice(0,10); const iv=ibx[ds]; if(iv!=null)pairs.push([data[i][0],data[i][1],iv]); }
+    const pairs=[]; for(let i=0;i<data.length;i++){ const ds=new Date(data[i][0])._isoL(); const iv=ibx[ds]; if(iv!=null)pairs.push([data[i][0],data[i][1],iv]); }
     if(pairs.length<2){ el.innerHTML='<div class="muted" style="font-size:12px">No hay solape de fechas con el IBEX en este tramo.</div>'; return; }
     const s0=pairs[0][1], i0=pairs[0][2];
     const sRe=pairs.map(p=>[p[0],p[1]/s0*100]), iRe=pairs.map(p=>[p[0],p[2]/i0*100]);
@@ -1493,10 +1493,10 @@ async function drawFichaChart(t){
       if(h.eL>0&&h.eH>0){ const yT=Y(Math.max(h.eL,h.eH)),yB=Y(Math.min(h.eL,h.eH)); entBand+=`<rect x="${xa.toFixed(1)}" y="${yT.toFixed(1)}" width="${w.toFixed(1)}" height="${(yB-yT).toFixed(1)}" fill="#0ea5e9" opacity="0.22"/>`; }
       if(h.st>0){ const y=Y(h.st); stopL+=`<line x1="${xa.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#dc2626" stroke-width="2" opacity="0.95"/>`+(ult?`<text x="${(W-R-2).toFixed(1)}" y="${(y+10).toFixed(1)}" text-anchor="end" font-size="9" fill="#dc2626">Stop ${h.st.toFixed(2)}</text>`:''); }
       [['bear',h.bear,'#dc2626',2],['base',h.base,'#2563eb',1.4],['bull',h.bull,'#16a34a',2]].forEach(it=>{ const v=it[1]; if(v>0){ const y=Y(v); poL+=`<line x1="${xa.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${it[2]}" stroke-width="${it[3]}" stroke-dasharray="${it[3]>=2?'7 3':'2 3'}" opacity="0.9"/>`+(ult?`<text x="${(W-R-2).toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="end" font-size="9" fill="${it[2]}">PO ${it[0]} ${v.toFixed(2)}</text>`:''); } });
-      if(h.x>=t0&&h.x<=t1){ const x=X(h.x), _cambia=(k===0||_HSv[k-1].d!==h.d); _revMk+=`<line x1="${x.toFixed(1)}" y1="${Tp}" x2="${x.toFixed(1)}" y2="${(Tp+ph).toFixed(1)}" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2 3"/><text x="${(x>W-R-60?x-2:x+2).toFixed(1)}" y="${(Tp+9+(k%2)*10).toFixed(1)}" text-anchor="${x>W-R-60?'end':'start'}" font-size="8.5" font-weight="700" fill="${_dc[h.d]||'#475569'}"><title>Revisión ${new Date(h.x).toISOString().slice(0,10)} · ${h.d} · PO ${h.base||'—'} · banda ${h.eL||'—'}–${h.eH||'—'} · stop ${h.st||'—'}</title>${_cambia?h.d:''}</text>`; }
+      if(h.x>=t0&&h.x<=t1){ const x=X(h.x), _cambia=(k===0||_HSv[k-1].d!==h.d); _revMk+=`<line x1="${x.toFixed(1)}" y1="${Tp}" x2="${x.toFixed(1)}" y2="${(Tp+ph).toFixed(1)}" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2 3"/><text x="${(x>W-R-60?x-2:x+2).toFixed(1)}" y="${(Tp+9+(k%2)*10).toFixed(1)}" text-anchor="${x>W-R-60?'end':'start'}" font-size="8.5" font-weight="700" fill="${_dc[h.d]||'#475569'}"><title>Revisión ${new Date(h.x)._isoL()} · ${h.d} · PO ${h.base||'—'} · banda ${h.eL||'—'}–${h.eH||'—'} · stop ${h.st||'—'}</title>${_cambia?h.d:''}</text>`; }
     });
   }
-  let mk=''; ops.forEach(o=>{ if(!o.p)return; mk+=`<circle cx="${X(o.x).toFixed(1)}" cy="${Y(o.p).toFixed(1)}" r="4" fill="${o.venta?'#dc2626':'#16a34a'}" stroke="#fff" stroke-width="1"><title>${o.venta?'Venta':'Compra'} ${new Date(o.x).toISOString().slice(0,10)} @ ${o.p.toFixed(3)}</title></circle>`; });
+  let mk=''; ops.forEach(o=>{ if(!o.p)return; mk+=`<circle cx="${X(o.x).toFixed(1)}" cy="${Y(o.p).toFixed(1)}" r="4" fill="${o.venta?'#dc2626':'#16a34a'}" stroke="#fff" stroke-width="1"><title>${o.venta?'Venta':'Compra'} ${new Date(o.x)._isoL()} @ ${o.p.toFixed(3)}</title></circle>`; });
   if(solo){ avgL=''; poBand=''; entBand=''; stopL=''; poL=''; mk=''; }   /* modo limpio: solo las dos cotizaciones */
   const mmk=solo?'':`<circle cx="${X(data[maxJ][0]).toFixed(1)}" cy="${Y(maxC).toFixed(1)}" r="3.4" fill="#9333ea"/><text x="${X(data[maxJ][0]).toFixed(1)}" y="${(Y(maxC)-5).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#9333ea">máx ${maxC.toFixed(2)}</text><circle cx="${X(data[minJ][0]).toFixed(1)}" cy="${Y(minC).toFixed(1)}" r="3.4" fill="#ea580c"/><text x="${X(data[minJ][0]).toFixed(1)}" y="${(Y(minC)+11).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#ea580c">mín ${minC.toFixed(2)}</text>`;
   const last=pts[pts.length-1][1];

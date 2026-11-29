@@ -23,7 +23,7 @@
     return out;
   }
   function proxPago(t){
-    var hoy=new Date().toISOString().slice(0,10), y=new Date().getFullYear(), best=null;
+    var hoy=new Date()._isoL(), y=new Date().getFullYear(), best=null;
     [y,y+1].forEach(function(yy){ var a=null; try{ a=evoAnioM(t,yy); }catch(e){} ((a&&a.pagos)||[]).forEach(function(p){ var f=(p.pago||p.exDiv||'').slice(0,10); if(f>hoy&&(!best||f<best)) best=f; }); });
     return best;
   }

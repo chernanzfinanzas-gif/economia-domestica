@@ -3,7 +3,7 @@
    de avisos para recordármelo y desde ahí actualizas fondo y caja bróker».
    Trae: movimientos de efectivo línea a línea (hoja «Saldo en Divisa»), participaciones y valor del Foncuenta («Fondos Inv.»),
    títulos de cada empresa («Bolsa Nac.») y el efectivo anotado y pendiente de anotar («Rdos.»).
-   Solo lectura hasta la fase 3: lo leído se guarda en este navegador (espacio «nueva:»), no en los datos de Drive. */
+   Lo leído se guarda en este navegador y, desde el 29-nov-2026, también en los datos de Drive (DB.r4xls), para todos los aparatos. */
 (function(){
   var KEY='r4xls', LIB='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
   function cargarLib(){ return new Promise(function(ok,ko){ if(window.XLSX) return ok(); var s=document.createElement('script'); s.src=LIB; s.onload=function(){ ok(); }; s.onerror=function(){ ko(new Error('no se pudo cargar el lector de Excel')); }; document.head.appendChild(s); }); }
@@ -16,7 +16,7 @@
     R.forEach(function(r){ var t=String(r[0]||''); var m=/desde (\d{2}\/\d{2}\/\d{4}) hasta (\d{2}\/\d{2}\/\d{4})/.exec(t); if(m){ ini=iso(m[1]); fin=iso(m[2]); }
       if(String(r[1]||'').trim()==='Saldo Anotado') out.anotado=n(r[3]); if(String(r[1]||'').trim()==='Saldo pendiente Anotar') out.pendiente=n(r[3]);
       if(String(r[0]||'').trim()==='Patrimonio Total') out.patrimonio=n(r[3]); });
-    out.desde=ini; var _hoy=new Date().toISOString().slice(0,10); out.fecha=(fin&&fin>_hoy)?_hoy:fin;   /* R4 a veces pone el «hasta» en el futuro */
+    out.desde=ini; var _hoy=new Date()._isoL(); out.fecha=(fin&&fin>_hoy)?_hoy:fin;   /* R4 a veces pone el «hasta» en el futuro */
     /* valor del fondo al principio del periodo (fila «Cartera de Fondos» del resumen) y resultado del fondo (hoja Fondos) */
     var hdr=R.filter(function(r){ return String(r[0]||'').trim()==='PATRIMONIO TOTAL'; })[0], cf=R.filter(function(r){ return String(r[0]||'').trim()==='Cartera de Fondos'; })[0];
     if(hdr&&cf) out.fondoIni={fecha:iso(hdr[2]),valor:n(cf[2])||0};
@@ -31,7 +31,19 @@
     return out;
   }
   /* R4 da un Excel por año: se guardan todos (uno por periodo) y se juntan; el más reciente manda en fondo, acciones y efectivo */
-  function todos(){ try{ var s=localStorage.getItem(KEY); var v=s?JSON.parse(s):[]; return Array.isArray(v)?v:(v?[v]:[]); }catch(e){ return []; } }
+  /* 29-nov-2026 (auditoría): el extracto vivía SOLO en este navegador; como la app apunta en Drive qué ficheros ya leyó, el otro
+     aparato no lo volvía a leer y se quedaba sin extracto (caja bróker, fondo, cotejo de dividendos). Ahora se guarda también en
+     los datos de Drive (DB.r4xls) y se juntan las dos copias: por periodo («desde») manda la que llega más lejos («fecha»). */
+  function local(){ try{ var s=localStorage.getItem(KEY); var v=s?JSON.parse(s):[]; return Array.isArray(v)?v:(v?[v]:[]); }catch(e){ return []; } }
+  function enDrive(){ try{ return (typeof DB!=='undefined'&&DB&&Array.isArray(DB.r4xls))?DB.r4xls:[]; }catch(e){ return []; } }
+  function juntar(A,B){ var m={}; A.concat(B).forEach(function(x){ if(!x||!x.desde) return; var o=m[x.desde]; if(!o||(x.fecha||'')>(o.fecha||'')) m[x.desde]=x; });
+    return Object.keys(m).sort().map(function(k){ return m[k]; }); }
+  function todos(){ return juntar(enDrive(),local()); }
+  function guardarL(L){ try{ localStorage.setItem(KEY,JSON.stringify(L)); }catch(e){}
+    try{ if(typeof DB!=='undefined'&&DB&&JSON.stringify(DB.r4xls||[])!==JSON.stringify(L)){ DB.r4xls=L; if(typeof scheduleSave==='function') scheduleSave(); } }catch(e){} }
+  /* al abrir: si este aparato tiene un extracto que Drive no tiene, se sube; si Drive tiene uno más nuevo, se copia aquí */
+  var _sinc=0, _ivS=setInterval(function(){ try{ if(typeof DB==='undefined'||!DB||!DB.movimientos) { if(++_sinc>240) clearInterval(_ivS); return; } clearInterval(_ivS);
+      var L=todos(); if(L.length) guardarL(L); }catch(e){} },1000);
   window.nR4Xls=function(){
     var L=todos().sort(function(a,b){ return a.desde<b.desde?-1:1; }); if(!L.length) return null;
     var U=L.slice().sort(function(a,b){ return a.fecha<b.fecha?-1:(a.fecha>b.fecha?1:(a.desde<b.desde?1:-1)); }).pop(), P0=L[0], cash=[];
@@ -46,7 +58,7 @@
   window.nR4XlsDesdeImport=function(buf,nombre){
     var x=leer(buf); x.fichero=nombre;
     var L=todos().filter(function(o){ return o.desde!==x.desde&&!(o.desde>=x.desde&&o.fecha<=x.fecha); }).concat([x]);   /* el que queda dentro del nuevo sobra */
-    try{ localStorage.setItem(KEY,JSON.stringify(L)); }catch(e){}
+    guardarL(L);
     window._nR4XUlt=window.nR4Xls();
     try{ if(typeof renderCaja==='function') renderCaja(); if(typeof renderFondoR4==='function') renderFondoR4(); }catch(e){}
     return x; };
@@ -55,7 +67,7 @@
     i.onchange=function(){ var fs=[].slice.call(i.files||[]); i.remove(); if(!fs.length) return; var msg=document.getElementById('nR4XMsg'); if(msg) msg.textContent='Leyendo '+fs.length+' fichero(s)…';
       cargarLib().then(function(){ return Promise.all(fs.map(function(f){ return f.arrayBuffer().then(function(b){ var x=leer(b); x.fichero=f.name; return x; }); })); }).then(function(XS){
         var L=todos().filter(function(o){ return !XS.some(function(x){ return x.desde===o.desde; }); }).concat(XS);   /* el mismo periodo subido otra vez sustituye al anterior */
-        try{ localStorage.setItem(KEY,JSON.stringify(L)); }catch(e){} var X=window.nR4Xls(); window._nR4XUlt=X;
+        guardarL(L); var X=window.nR4Xls(); window._nR4XUlt=X;
         if(typeof renderCaja==='function') renderCaja(); if(typeof renderFondoR4==='function') renderFondoR4(); var m2=document.getElementById('nR4XMsg'); if(m2) m2.textContent='✓ '+XS.length+' extracto(s) leído(s). Tienes de '+X.fichero+', hasta el '+X.fecha.split('-').reverse().join('/')+': '+X.cash.length+' movimientos.'; })
       .catch(function(e){ var m3=document.getElementById('nR4XMsg'); if(m3) m3.textContent='✗ '+e.message; }); };
     i.click();
@@ -87,7 +99,7 @@
   window.nR4XlsAviso=function(){
     var X=window.nR4Xls(), hoy=new Date(), d=X?Math.round((hoy-new Date(X.fecha+'T12:00:00'))/864e5):null;
     if(X&&d<=31) return null;
-    return {key:'r4xls-'+hoy.toISOString().slice(0,7),cls:'a',tipo:'hogar',goto:'caja',
+    return {key:'r4xls-'+hoy._isoL().slice(0,7),cls:'a',tipo:'hogar',goto:'caja',
       txt:'🏦 <b>Renta 4</b> — '+(X?'hace '+d+' días que no subes el extracto de patrimonio (el último, del '+X.fecha.split('-').reverse().join('/')+')':'sube el extracto de patrimonio de Renta 4')+'. Pon al día el Fondo R4 y la caja del bróker desde Caja bróker → «Subir extracto de R4».'};
   };
 })();
