@@ -1,23 +1,45 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-29T19:45",
+ "generado": "2026-11-29T23:45",
  "origen": "metodo-v3",
- "revisiones_pendientes": [],
- "n_pendientes": 0,
+ "revisiones_pendientes": [
+  {
+   "carpeta": "AZK señales 2026-11-29",
+   "ticker": "AZK",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-11-29T22:18",
+   "semaforo": null,
+   "frase": "EXT · REAFIRMAR propuesta. El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "revisión de alertas 29-11-2026: La CNMV autoriza el 25-nov-2026 la OPA de Ohmnia Electronics sobre el 100 % de Azkoyen a 10,00 € en efectivo, sin mejora de precio; plazo de aceptación del 27-nov al 11-dic-2026 (CNMV OIR 43834 y 43846). Es la señal única de la tesis mientras viva la OPA.",
+     "desde": "2026-11-29",
+     "origen": "revisión de alertas 29-11-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "REAFIRMAR",
+     "motivo": "El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra posible ni dato nuevo que mueva el PO. Se reafirma MANTENER/ESPERAR para dinero nuevo; acudir o no a la OPA antes del 11-dic es una decisión aparte de Carlos. Propuesta de revisión de alertas 29-11-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: MANTENER",
+    "Cotización 10,30 € · PO bear 8,51 € · PO 10,90 € · PO bull 13,25 € · -5,5 % sobre el PO",
+    "Banda de entrada 8,51–9,48 € · stop 7,78 €",
+    "Semáforo de empresa: ROJO · revisado hasta 2026-S1",
+    "Tesis escrita el 2026-10-27 · valoración generada el 2026-11-20"
+   ]
+  }
+ ],
+ "n_pendientes": 1,
  "ultima_subida": {
-  "cuando": "2026-11-29T19:45",
+  "cuando": "2026-11-29T23:45",
   "ficheros": [
-   "dossiers/ELE.html",
-   "dossiers/ELE.json",
-   "dossiers/LOG.html",
-   "dossiers/LOG.json",
-   "dossiers/trimestral/ELE-trim.json",
-   "dossiers/trimestral/LOG-trim.json",
-   "dossiers/v3/ELE.html",
-   "dossiers/v3/LOG.html",
-   "fichas/ELE.json",
-   "fichas/LOG.json",
-   "fichas/_resumen.json"
+   "hallazgos.json"
   ]
  },
  "rechazos": [],

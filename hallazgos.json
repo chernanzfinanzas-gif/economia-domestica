@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-11-23",
+  "generadoEl": "2026-11-29",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
@@ -292,16 +292,16 @@
           "tipo": "opa",
           "naturaleza": "situacion",
           "severidad": "alta",
-          "origen": "alertas.json (migrado)",
-          "fecha": "2026-07-24",
-          "fuente": "https://theobjective.com/economia/banca/2026-07-24/clerbil-bbk-kutkabank-gobierno-vasco-opa-azkoyen/",
+          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
+          "fecha": "2026-11-25",
+          "fuente": "CNMV OIR 43834 (25-nov-2026) y OIR 43846 (27-nov-2026)",
           "exigeAccion": false,
           "ultimaNovedad": {
-            "fecha": "2026-09-25",
-            "texto": "OPA de Ohmnia Electronics sobre Azkoyen a 10,00 €/acción (~244,5 M€), condicionada a más del 50 % de aceptación. Presentada en la CNMV el 24-ago y todavía sin autorizar ni plazo de aceptación. Novedad: la CNMC autorizó la concentración sin condiciones el 25-sep (según prensa; comunicado por Ohmnia a la CNMV el 28-sep)."
+            "fecha": "2026-11-25",
+            "texto": "La CNMV AUTORIZA el 25-nov-2026 la OPA voluntaria de Ohmnia Electronics sobre el 100 % de Azkoyen (24.450.000 acciones) a 10,00 €/acción en efectivo; precio fijado libremente, no sometido a la CNMV como precio equitativo. Plazo de aceptación: del 27-nov al 11-dic-2026, ambos incluidos."
           },
           "precioIntervenido": "opa-sobre-la-empresa",
-          "precioIntervenidoPorque": "OPA de Ohmnia/Clerbil SOBRE Azkoyen a 10 EUR/accion en efectivo, anunciada el 24-jul-2026 y viva: la oferta pone techo a la cotizacion, que deja de ser precio de mercado libre. Decision del operador, 29-ago-2026.",
+          "precioIntervenidoPorque": "OPA de Ohmnia SOBRE Azkoyen a 10,00 € en efectivo, autorizada por la CNMV el 25-nov-2026, con plazo de aceptación abierto hasta el 11-dic-2026: la oferta fija el precio.",
           "precioIntervenidoDesde": "2026-07-24"
         },
         {
@@ -345,9 +345,9 @@
         {
           "id": "soc-otro-2026-10-28",
           "abiertoEl": "2026-11-02",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "caducada",
+          "resueltoEl": "2026-11-29",
+          "desenlace": "Caducado: hecho puntual sin continuacion (>30 dias).",
           "resumen": "Nueva política de remuneración: pay-out del 42 % del beneficio de 2026 y del 50 % del de 2027 (antes 33 %). Positivo; obliga a actualizar la proyección del dividendo.",
           "tipo": "otro",
           "naturaleza": "hecho",
@@ -1844,9 +1844,9 @@
         {
           "id": "soc-otro-2026-10-30",
           "abiertoEl": "2026-11-02",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "caducada",
+          "resueltoEl": "2026-11-29",
+          "desenlace": "Caducado: hecho puntual sin continuacion (>30 dias).",
           "resumen": "Arteche firma una financiación sindicada por un importe máximo de 200 M€ (comunicado a la CNMV el 30-oct). Es capacidad de deuda, no deuda dispuesta; no se conocen plazo, bancos ni destino. Relevante para el escenario C (deuda neta >1,5x EBITDA) si se usa para compras.",
           "tipo": "otro",
           "naturaleza": "hecho",
@@ -2092,13 +2092,17 @@
           "tipo": "opa",
           "naturaleza": "situacion",
           "severidad": "alta",
-          "origen": "repaso universo 2026-11-02 (tandas de la nube)",
-          "fecha": "2026-10-30",
-          "fuente": "https://www.idealista.com/news/inmobiliario/empresas/2026/10/30/921619-neinor-lanza-una-opa-sobre-aedas-a-24-euros-por-accion-para-excluirla-de-bolsa",
+          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
+          "fecha": "2026-11-25",
+          "fuente": "CNMV OIR 43831 (25-nov-2026)",
           "exigeAccion": false,
           "precioIntervenido": "opa-sobre-la-empresa",
-          "precioIntervenidoPorque": "OPA de exclusión de Neinor SOBRE AEDAS a 24 € en efectivo (30-oct-2026): la oferta fija el precio y la cotización deja de ser libre.",
-          "precioIntervenidoDesde": "2026-10-30"
+          "precioIntervenidoPorque": "OPA de exclusión de Neinor SOBRE AEDAS a 24 € en efectivo (30-oct-2026), admitida a trámite por la CNMV el 25-nov-2026: la oferta fija el precio y la cotización deja de ser libre.",
+          "precioIntervenidoDesde": "2026-10-30",
+          "ultimaNovedad": {
+            "fecha": "2026-11-25",
+            "texto": "La CNMV ADMITE A TRÁMITE el 25-nov-2026 la solicitud de autorización de la OPA de EXCLUSIÓN de AEDAS presentada por Neinor DMP BidCo el 17-nov (documentación complementaria del 19-nov). La admisión no prejuzga la autorización. Pendiente: autorización y plazo de aceptación."
+          }
         }
       ]
     },
@@ -2785,7 +2789,26 @@
         "universo": "2026-11-15",
         "semanal": "2026-11-23"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-sancion-investigacion-ce",
+          "abiertoEl": "2026-11-29",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "La Comisión Europea ha abierto una investigación formal de competencia sobre «ciertas prácticas» de Coca-Cola Europacific Partners (comunicado de la empresa del 23-nov-2026). Es un expediente abierto, no una sanción: sin importe ni plazo conocidos. Prácticas investigadas y posible multa: Pte. Revisión.",
+          "tipo": "sancion",
+          "naturaleza": "situacion",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
+          "fecha": "2026-11-23",
+          "fuente": "CNMV OIR 43787 (23-nov-2026; comunicado de CCEP «European Commission Announcement»)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
+        }
+      ]
     },
     "CLNX": {
       "empresa": "CLNX",
@@ -3179,10 +3202,14 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "media",
-          "origen": "repaso universo 2026-11-02 (tandas de la nube)",
-          "fecha": "2026-07-10",
-          "fuente": "https://forbes.es/ultima-hora/977420/indexa-capital-preve-completar-el-proceso-para-saltar-al-mercado-continuo-antes-de-finales-de-ano/",
-          "exigeAccion": false
+          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
+          "fecha": "2026-11-23",
+          "fuente": "BME Growth 121154 (23-nov-2026)",
+          "exigeAccion": false,
+          "ultimaNovedad": {
+            "fecha": "2026-11-23",
+            "texto": "La Junta Extraordinaria del 20-nov-2026 aprobó pedir la exclusión de BME Growth y la admisión simultánea en las Bolsas (SIBE, Mercado Continuo). En consecuencia, el consejo retira las previsiones publicadas (30 M€ de ingresos recurrentes en 2030 y margen neto superior al 40 %), por ser práctica habitual en el Continuo no dar previsiones. Fecha de cotización en el Continuo: Pte. Revisión."
+          }
         }
       ]
     },
@@ -3315,6 +3342,24 @@
           "fecha": "2026-10-14",
           "fuente": "CNMV OIR 43161 (14-oct-2026)",
           "exigeAccion": false
+        },
+        {
+          "id": "soc-otro-presidencia",
+          "abiertoEl": "2026-11-29",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Fallece D. Sabino García Vallina, accionista mayoritario y presidente del consejo. La vicepresidenta, D.ª Beatriz García Rico, asume provisionalmente la presidencia; Nombramientos ordenará la sucesión. La gestión ordinaria sigue con el consejero delegado. A quién pasa la participación mayoritaria: Pte. Revisión.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
+          "fecha": "2026-11-27",
+          "fuente": "CNMV OIR 43859 (27-nov-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ]
     },
@@ -3330,16 +3375,16 @@
     "empresasConHallazgo": 51,
     "hallazgosActivos": 66,
     "porTipo": {
-      "sancion": 3,
+      "sancion": 4,
       "coyuntura": 28,
-      "otro": 28,
+      "otro": 27,
       "opa": 4,
       "litigio": 3
     },
     "exigenAccion": 0,
     "conPlazoVencido": 0,
-    "situacionesAbiertas": 34,
-    "hechosCaducadosHoy": 1
+    "situacionesAbiertas": 36,
+    "hechosCaducadosHoy": 2
   },
   "reproyectadoEl": "2026-09-26"
 }
