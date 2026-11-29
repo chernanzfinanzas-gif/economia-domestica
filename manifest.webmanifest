@@ -27,6 +27,13 @@
   ],
   "shortcuts": [
     {
+      "name": "Calculadora",
+      "short_name": "Calculadora",
+      "description": "Abrir la calculadora (científica y financiera) a pantalla completa",
+      "url": "./calculadora/",
+      "icons": [{ "src": "calculadora/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "Panel",
       "short_name": "Panel",
       "description": "Abrir directamente el panel de control",
