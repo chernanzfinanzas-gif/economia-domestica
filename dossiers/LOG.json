@@ -5,7 +5,7 @@
  "ticker": "LOG",
  "empresa": "Logista Integral, S.A.",
  "fecha": "2026-11-18",
- "revisadoEl": "2026-11-06",
+ "revisadoEl": "2026-11-29",
  "rating": "AA",
  "score": 86.9,
  "decision": "ESPERAR",
@@ -15,7 +15,7 @@
  "poBull": 42.51,
  "entMin": 31.31,
  "entMax": 33.41,
- "stop": 27.91,
+ "stop": 27.96,
  "dpaPrevisto": 2.17,
  "moat": "78,5 sobre 100 · MOAT ANCHO. Transporte sin moat y plan de Francia a la baja",
  "catalizadores": [
@@ -37,7 +37,7 @@
  ],
  "bull": "42,51 € — escenario optimista: La diversificación (transporte, farma) sustituye el volumen de tabaco que se pierde y el grupo sigue comprando con la caja que genera.",
  "bear": "31,31 € — escenario pesimista: El volumen de tabaco en Europa cae de forma estructural y el precio deja de compensarlo; los intereses del crédito a Imperial se encogen con la bajada de tipos. Sin crecimiento real ni terminal.",
- "resumen": "Buena empresa a precio justo, sin margen. Con la cotización del 6-nov (36,60 €) queda un 4,5 % por debajo del precio objetivo (38,33 €): no llega para MANTENER con holgura y COMPRAR exige el 15 %, así que ESPERAR; la banda de compra está entre 31,24 y 33,33 €. Las otras condiciones se cumplen (rating AA, moat 78,5) y desde el techo de la banda el bear resta un 6,3 %. Stop de tesis 27,76 €. Frente a octubre (ESPERAR, PO 36,25 €), el PO sube con los datos de 2026 y, el 9-nov, con la corrección del alquiler contado dos veces en el DCF; las hipótesis no cambian. Los dos catalizadores de 2026 se cumplieron (guidance y subida del dividendo). Corregido el 6-nov por la tarde: la primera versión no restaba el circulante de 2026 y daba MANTENER con PO 38,49 €.",
+ "resumen": "ESPERAR con la cotización de 39,06 € (2026-11-27): precio objetivo 38,42 € (bear 31,31 · bull 42,51), margen −1,6 %. Banda de entrada 31,31–33,41 €, stop de tesis 27,96 €.",
  "dividendSafety": {
   "score": 56,
   "banda": "Vigilar",
@@ -57,7 +57,7 @@
   "motivos": [
    "Vigilar: cobertura OE 1.50x · payout 102 % · 1 recorte(s) del DPA · señales: DN/EBITDA al alza, recompras recortadas"
   ],
-  "calculadoEl": "2026-11-18",
+  "calculadoEl": "2026-11-29",
   "origen": "metodo-v3",
   "shareholderYield": 6.28
  },
@@ -98,16 +98,16 @@
   "flags": [],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-18",
+  "calculadoEl": "2026-11-29",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": -1.48,
+  "gImplicito": -0.58,
   "gIntrinseco": 5.71,
   "veredicto": "PLAUSIBLE",
   "motivo": "PLAUSIBLE (el precio no exige ni el crecimiento terminal del 2 %)",
-  "calculadoEl": "2026-11-18",
+  "calculadoEl": "2026-11-29",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 323.9606,
@@ -117,10 +117,10 @@
    "acciones": 132.75,
    "deudaNeta": 227.578,
    "modo": "EV",
-   "precioBase": 36.6,
-   "gBase": -1.48,
-   "fechaBase": "2026-11-06",
-   "congeladoEl": "2026-11-18",
+   "precioBase": 39.06,
+   "gBase": -0.58,
+   "fechaBase": "2026-11-27",
+   "congeladoEl": "2026-11-29",
    "validado": true,
    "desviacion": -0.0
   }

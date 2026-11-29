@@ -1,15 +1,23 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-28T19:45",
+ "generado": "2026-11-29T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-11-28T15:18",
+  "cuando": "2026-11-29T19:45",
   "ficheros": [
-   "recogida/publicaciones/IZER.json",
-   "recogida/publicaciones/TSK.json",
-   "recogida/publicaciones/dias/2026-11.json"
+   "dossiers/ELE.html",
+   "dossiers/ELE.json",
+   "dossiers/LOG.html",
+   "dossiers/LOG.json",
+   "dossiers/trimestral/ELE-trim.json",
+   "dossiers/trimestral/LOG-trim.json",
+   "dossiers/v3/ELE.html",
+   "dossiers/v3/LOG.html",
+   "fichas/ELE.json",
+   "fichas/LOG.json",
+   "fichas/_resumen.json"
   ]
  },
  "rechazos": [],
@@ -1133,9 +1141,9 @@
    "ticker": "ELE",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (27/11/2026 21:17)",
    "detalle": "nº 43869: Programa de recompra de acciones Sexto Tramo",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-29T19:05",
+   "como": "29-nov: ya en la Biblioteca (ELE, 2026-11-27 43869 Programa de recompra de acciones Sexto Tramo.pdf)",
    "comprobado": null
   },
   {
@@ -1145,9 +1153,9 @@
    "ticker": "PUIG",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (27/11/2026 20:06)",
    "detalle": "nº 3437: Presentación - Puig suscribe acuerdos con la intención de adquirir el 75% del capital social del Grupo Artessence",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-29T19:05",
+   "como": "29-nov: ya en la Biblioteca (PUIG, 2026-11-27 3437 Presentación…pdf); leída en el pase del 28-nov 18:55",
    "comprobado": null
   },
   {
@@ -1157,9 +1165,9 @@
    "ticker": "PUIG",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (27/11/2026 20:03)",
    "detalle": "nº 3436: Puig suscribe acuerdos con la intención de adquirir el 75% del capital social del Grupo Artessence.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-29T19:05",
+   "como": "29-nov: ya en la Biblioteca (PUIG, 2026-11-27 3436 Puig suscribe acuerdos…pdf); leída en el pase del 28-nov 18:55",
    "comprobado": null
   },
   {

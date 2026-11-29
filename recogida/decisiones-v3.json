@@ -328,6 +328,16 @@
     "motivo": "Cotiza a 43,19 €, un 63,9 % sobre el PO (26,35 €) y sobre el PO bull (37,89 €). Verde en el 9M-2026: ingresos +9,0 %, EBITDA +8,4 % y beneficio +14,7 %. Los resultados acompañan; ESPERAR: no comprar más y mantener. Propuesta del pase de señales del método v3. Confirmada por Carlos en la app el 29-10-2026.",
     "revision": "ELE señales 2026-10-28",
     "origen": "metodo-v3"
+   },
+   {
+    "fecha": "29-nov-2026",
+    "fechaIso": "2026-11-29",
+    "senal": "EXT",
+    "cot": 43.74,
+    "decision": "REAFIRMAR",
+    "motivo": "El negocio acompaña (9M-2026 en verde: ingresos +9,0 %, EBITDA +8,4 %, beneficio +14,7 %), así que no hay deterioro que obligue a vender. Se propone seguir como el 29-oct: ESPERAR, mantener sin ampliar. Con la cotización al doble del PO, el método considera razonable una venta parcial: si la prefieres, elige VENDE en vez de REAFIRMAR. Propuesta de Revisión del panel 29-11-2026 (método v3). Confirmada por Carlos en el chat el 29-11-2026.",
+    "revision": "ELE señales 2026-11-29",
+    "origen": "metodo-v3"
    }
   ],
   "GEST": [
@@ -410,6 +420,16 @@
     "decision": "REAFIRMAR",
     "motivo": "Cotiza a 36,30 €, prácticamente en el PO (36,25 €, +0,1 %) y lejos del PO bull (40,27 €). Verde en el 9M-2026 con EBIT ajustado +3,1 %. Nada que hacer: ESPERAR y mantener. Propuesta del pase de señales del método v3. Confirmada por Carlos en la app el 29-10-2026.",
     "revision": "LOG señales 2026-10-28",
+    "origen": "metodo-v3"
+   },
+   {
+    "fecha": "29-nov-2026",
+    "fechaIso": "2026-11-29",
+    "senal": "EXT",
+    "cot": 39.06,
+    "decision": "REAFIRMAR",
+    "motivo": "Es el mercado acercándose al precio justo, no un cambio en la empresa: el ejercicio 2026 salió en verde (ventas económicas +1,7 %, EBIT ajustado +3,4 %, margen 21,2 %). Sigue en ESPERAR: mantener sin ampliar. Por encima del PO bull (42,51 €) se volvería a revisar. Propuesta de Revisión del panel 29-11-2026 (método v3). Confirmada por Carlos en el chat el 29-11-2026.",
+    "revision": "LOG señales 2026-11-29",
     "origen": "metodo-v3"
    }
   ],
@@ -689,5 +709,5 @@
    }
   ]
  },
- "actualizado": "2026-11-23"
+ "actualizado": "2026-11-29"
 }
