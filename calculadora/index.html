@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base href="../">
+<script>/* CALCULADORA como app propia del móvil (29-nov-2026, Carlos: «tener la calculadora de la app como una app
+   independiente en el móvil»). Es la MISMA calculadora de la app (nueva/js/n-9g-calcsci.js): cualquier mejora
+   que se le haga allí llega aquí sola. Con <base href="../"> los ficheros que lee (macro.json, divisa/, el manual)
+   se encuentran igual que desde la app.
+   Memorias A–Z, historial y Ans: se guardan con el mismo prefijo que la app nueva («nueva:»), así que las dos
+   comparten memorias. Solo se tocan las claves de la calculadora (kh_calc_…). */
+(function(){
+  var S = Storage.prototype, g = S.getItem, s = S.setItem, r = S.removeItem;
+  function k(x){ x = String(x); return x.indexOf('kh_calc_') === 0 ? 'nueva:' + x : x; }
+  S.getItem = function(x){ return g.call(this, k(x)); };
+  S.setItem = function(x, v){ return s.call(this, k(x), v); };
+  S.removeItem = function(x){ return r.call(this, k(x)); };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calculadora">
+<title>Calculadora</title>
+<link rel="manifest" href="calculadora/manifest.webmanifest">
+<link rel="icon" href="calculadora/icon-192.png">
+<link rel="apple-touch-icon" href="calculadora/icon-192.png">
+<style>
+  :root{--line:#e2e8f0;--muted:#64748b;--ink:#0f172a}
+  html,body{margin:0;height:100%;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:14px;overscroll-behavior:none}
+  /* a pantalla completa: sin arrastrar, sin ✕ */
+  #calcPanel{background:#fff;overflow:hidden;user-select:none}
+  #calcPanel .calc-head{display:flex;align-items:center;gap:8px;padding:9px 12px;padding-top:max(9px,env(safe-area-inset-top));background:#0f172a;color:#fff;font-size:14px;font-weight:700}
+  #calcPanel .calc-head .sp{flex:1}
+  #calcPanel .calc-close{display:none !important}
+  #calcPanel.kc,#calcPanel.kc.fin{position:fixed !important;left:0 !important;right:0 !important;top:0 !important;bottom:0 !important;width:auto !important;max-width:none !important;max-height:none !important;border:0;border-radius:0;box-shadow:none}
+  @media (min-width:601px){#calcPanel.kc,#calcPanel.kc.fin{left:50% !important;right:auto !important;width:520px !important;transform:translateX(-50%)}}
+  #calcPanel.kc .kc-body{padding-bottom:env(safe-area-inset-bottom)}
+  /* teclas grandes: en el móvil el teclado se estira hasta el final de la pantalla (como una calculadora de verdad) */
+  @media (max-width:600px){
+    #calcPanel.kc .kc-body>div:first-child{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
+    #calcPanel.kc .kc-keys{flex:1 1 auto;grid-auto-rows:1fr;align-content:stretch}
+    #calcPanel.kc .kc-scr{height:calc(18vh + 40px) !important}
+  }
+</style>
+</head>
+<body>
+<div id="calcPanel">
+  <div class="calc-head" id="calcHead">🧮 Calculadora<span class="sp"></span><span class="calc-close" id="calcClose">✕</span></div>
+</div>
+<script src="nueva/js/n-9g-calcsci.js"></script>
+<script>
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('calculadora/sw.js', {scope:'calculadora/'}).then(function(reg){
+      /* que se guarde en el aparato lo necesario para abrir sin cobertura */
+      var lista = ['calculadora/', 'calculadora/manifest.webmanifest', 'calculadora/icon-192.png', 'calculadora/icon-512.png',
+                   'nueva/js/n-9g-calcsci.js', 'nueva/manual-calculadora.html', 'macro.json', 'macro-mercado.json', 'divisa/ejemplos.json'];
+      var manda = function(sw){ if(sw) sw.postMessage({guardar: lista.map(function(u){ return new URL(u, document.baseURI).href; })}); };
+      if(reg.active) manda(reg.active);
+      navigator.serviceWorker.ready.then(function(r){ manda(r.active); });
+    }).catch(function(){});
+  }
+</script>
+</body>
+</html>
