@@ -113,6 +113,13 @@
    "que": "La app apunta sola cada fallo de programa (qué falló, en qué pantalla, en qué aparato, cuántas veces y cuándo). Los repetidos se juntan en una línea y se guardan con tus datos en Drive, así se ven desde el móvil y desde el PC.",
    "efecto": "Un chip nuevo en el Panel dice «Errores de la app: ninguno» o cuántos hay sin revisar. El correo de la noche los trae si hubo alguno en los dos últimos días. Cuando los mires, «Marcar todos como revisados» los quita del Panel.",
    "donde": "Sistema › Tareas (arriba) y chip del Panel"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Salud del sistema: ArcelorMittal sin aviso y fuera los controles de escritorio",
+   "que": "El comprobador de las fichas ya conoce el dato «moneda» que lleva ArcelorMittal (publica en dólares). Se quita el recuadro «Controles de escritorio», que venía del método del Excel y no se actualizaba desde el 13-oct.",
+   "efecto": "La Salud del sistema deja de marcar «1 aviso de esquema» por ArcelorMittal y ya no enseña el linter y la caché de fórmulas antiguos.",
+   "donde": "Sistema › Salud del sistema"
   }
  ]
 }

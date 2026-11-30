@@ -1,6 +1,6 @@
 {
 "schemaVersion": 1,
-"actualizado": "2026-07-17",
+"actualizado": "2026-11-30",
 "years": [
 2011,
 2012,
@@ -23864,8 +23864,8 @@
 ]
 },
 "2026": {
-"dpaBruto": 2.09,
-"dpaNeto": 1.6929,
+"dpaBruto": 2.11,
+"dpaNeto": 1.7091,
 "nPagos": 2,
 "deltaPct": 0.0,
 "racha": 12,
@@ -23886,8 +23886,8 @@
 {
 "exDiv": "2026-08-25",
 "pago": "2026-08-27",
-"bruto": 0.56,
-"neto": 0.4536,
+"bruto": 0.58,
+"neto": 0.4698,
 "tipo": null,
 "ejercicio": "2026",
 "clase": "ordinario"
@@ -31850,7 +31850,7 @@
 },
 "2026": {
 "dpaBruto": 0.95,
-"dpaNeto": 0.4941,
+"dpaNeto": 0.7695,
 "nPagos": 2,
 "deltaPct": 0.0,
 "racha": 6,
@@ -31872,7 +31872,7 @@
 "exDiv": "2026-10-29",
 "pago": "2026-11-05",
 "bruto": 0.7,
-"neto": 0.2916,
+"neto": 0.567,
 "tipo": "I",
 "ejercicio": "2026",
 "clase": "ordinario"
@@ -39281,8 +39281,8 @@
 ]
 },
 "2026": {
-"dpaBruto": 1.751,
-"dpaNeto": 1.4179,
+"dpaBruto": 1.7005,
+"dpaNeto": 1.377358,
 "nPagos": 2,
 "deltaPct": 0.132674,
 "racha": 16,
@@ -39303,8 +39303,8 @@
 {
 "exDiv": "2026-07-13",
 "pago": "2026-07-15",
-"bruto": 0.5187,
-"neto": 0.4201,
+"bruto": 0.4687,
+"neto": 0.3796,
 "tipo": null,
 "ejercicio": "2025",
 "clase": "ordinario"
@@ -39837,8 +39837,8 @@
 ]
 },
 "2026": {
-"dpaBruto": 3.199,
-"dpaNeto": 2.6584,
+"dpaBruto": 3.233,
+"dpaNeto": 2.61874,
 "nPagos": 3,
 "deltaPct": 0.04,
 "racha": 16,
@@ -39866,10 +39866,10 @@
 "clase": "recurrente"
 },
 {
-"exDiv": "2026-11-20",
+"exDiv": "2026-11-25",
 "pago": "2026-12-17",
-"bruto": 1.4,
-"neto": 1.2012,
+"bruto": 1.434,
+"neto": 1.16154,
 "tipo": null,
 "ejercicio": "2026",
 "clase": "ordinario"
