@@ -127,6 +127,13 @@
    "que": "Al abrir, la app pedía actualizar también el «service worker» de la dirección antigua de HistoKHB, que comparte dominio y ya no existe; eso fallaba y quedaba apuntado como error. Ahora solo actualiza el suyo.",
    "efecto": "Deja de salir en Errores de la app el fallo «Failed to update a ServiceWorker… histokhb… 404».",
    "donde": "Sistema › Tareas › Registro de errores"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Marcador del método: cada análisis en la columna de su método",
+   "que": "Las fotos de partida de los análisis hechos con el v3 después del salto (27 empresas en noviembre) se contaban como «antiguo». Ahora toda foto desde el 26-oct-2026 cuenta como v3.",
+   "efecto": "El Marcador pasa de «antiguo 62 · v3 35» a «antiguo 35 · v3 62», y las cifras de cada columna se calculan con sus empresas. No se cambia ningún dato guardado.",
+   "donde": "Sistema › Estado del método › Marcador del método"
   }
  ]
 }

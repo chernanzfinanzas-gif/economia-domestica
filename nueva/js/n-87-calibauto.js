@@ -23,8 +23,15 @@
   function filas(){
     var M={v1:[],v2:[],v3:[]};
     try{ (_calibV1Filas()||[]).forEach(function(f){ if(f.fecha&&N(f.cot0)) M.v1.push({t:f.ticker,fecha:f.fecha,b:base(f)}); }); }catch(e){}
-    Object.keys(DB.calibracion||{}).forEach(function(t){ var z=(DB.calibracion[t]||{}).t0; if(z&&z.fecha&&N(z.cot0)) M.v2.push({t:t.toUpperCase(),fecha:z.fecha,b:base(z)}); });
+    /* [30-nov-2026, lo vio Carlos: «dice 62 con el v2 y 35 con el v3»] La app guarda en DB.calibracion la foto de partida de
+       CADA análisis importado, también los hechos con el v3 después del salto (27 en noviembre). Toda foto desde el día del
+       salto (26-oct-2026) es del v3: va a su columna, salvo que la empresa ya esté en la foto congelada del 26-oct. */
+    var SALTO_V3='2026-10-26';
     Object.keys(T0V3||{}).forEach(function(t){ var z=T0V3[t]; if(z&&(z.cot0Fecha||z.fecha)&&N(z.cot0)) M.v3.push({t:t.toUpperCase(),fecha:z.cot0Fecha||z.fecha,b:base(z)}); });
+    var enV3={}; M.v3.forEach(function(f){ enV3[f.t]=1; });
+    Object.keys(DB.calibracion||{}).forEach(function(t){ var z=(DB.calibracion[t]||{}).t0, T=t.toUpperCase(); if(!(z&&z.fecha&&N(z.cot0))) return;
+      if(String(z.fecha).slice(0,10)>=SALTO_V3){ if(!enV3[T]){ M.v3.push({t:T,fecha:z.fecha,b:base(z)}); enV3[T]=1; } return; }
+      M.v2.push({t:T,fecha:z.fecha,b:base(z)}); });
     return M; }
   /* stop: primer toque y cotización 6 meses después (misma base de acciones que la t0) */
   function stopJ(t,b,f0,hasta){ var pj=(typeof _precioCache!=='undefined'&&_precioCache)?_precioCache[t]:null; if(!pj||!pj.data||!_calibIsN(b.stop)) return null;
