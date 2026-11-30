@@ -142,7 +142,7 @@
     if(/renta 4/.test(t)) return 'Aportación a Renta 4';
     if(/cargo mensual tarjeta/.test(t)) return 'Cargo mensual de la tarjeta (sus compras vienen una a una en el extracto de la tarjeta)';
     if(/retirada de efectivo|cajero/.test(t)){ if(deSusana(l.txt)) return null; return 'Retirada de efectivo con tu tarjeta (pasa a Efectivo casa; apuntas tú lo que gastas)'; }
-    if(/^(transferencia|traspaso)/.test(t)&&/hernanz blazquez carlos/.test(t)) return 'Traspaso entre tus cuentas';
+    if(/^(transferencia|traspaso)/.test(t)&&/hernanz blazquez carlos|carlos hernanz blazquez/.test(t)) return 'Traspaso entre tus cuentas';   /* 30-nov-2026: ING pone «Transferencia emitida a CARLOS HERNANZ BLAZQUEZ» (nombre delante) */
     if(/traspaso entre cuentas/.test(sinAc(l.bcat))||/^traspaso (emitido|recibido)/.test(t)) return 'Traspaso entre tus cuentas';
     return null; }
 

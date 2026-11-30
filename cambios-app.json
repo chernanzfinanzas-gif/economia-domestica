@@ -148,6 +148,13 @@
    "que": "Si subías dos extractos de Renta 4 el mismo día, la app se quedaba con el saldo del primero. Hoy la transferencia de 2.500 € venía en el segundo y no se sumaba.",
    "efecto": "Ahora cuenta el último extracto que subes. «Disponible hoy» pasa de 3.840,29 € a 6.340,29 €, y el Kanban también.",
    "donde": "Caja del bróker (Disponible hoy) y Kanban"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Movimientos: tus transferencias de ING a Renta 4 salen como traspaso",
+   "que": "ING escribe «Transferencia emitida a CARLOS HERNANZ BLAZQUEZ», con el nombre delante, y la app no lo reconocía: lo proponía como gasto y había que darle a «no apuntar».",
+   "efecto": "Ahora va sola a «Traspasos», no se apunta como gasto. En la caja del bróker, la de 2.500 € del 30/11 sale como transferencia puntual: cubre 673,70 € pendientes de traspasar y 1.826,30 € van para ahorro.",
+   "donde": "Movimientos › Importar y Caja del bróker"
   }
  ]
 }
