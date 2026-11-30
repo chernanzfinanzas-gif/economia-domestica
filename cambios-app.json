@@ -141,6 +141,13 @@
    "que": "Cada transferencia que llega a Renta 4 aparte de las fijas del mes (400 y 700 €) se reparte sola al leer el extracto: primero cancela lo pendiente de traspasar (dividendos y ventas cobrados fuera de R4), de lo más antiguo a lo más nuevo, y lo que sobra cuenta como ahorro que va al Foncuenta.",
    "efecto": "El cuadro «Pendiente de traspasar» baja con cada transferencia y enseña debajo «Traspasado para ahorro». En la tabla, la transferencia dice cuánto cubre de pendiente y cuánto es ahorro. Caso del 30-nov: 2.500 € = 673,70 del dividendo de Santander + 1.826,30 de ahorro (se verá al subir el extracto de R4).",
    "donde": "Caja bróker"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Caja del bróker: manda el último extracto de R4 que subes",
+   "que": "Si subías dos extractos de Renta 4 el mismo día, la app se quedaba con el saldo del primero. Hoy la transferencia de 2.500 € venía en el segundo y no se sumaba.",
+   "efecto": "Ahora cuenta el último extracto que subes. «Disponible hoy» pasa de 3.840,29 € a 6.340,29 €, y el Kanban también.",
+   "donde": "Caja del bróker (Disponible hoy) y Kanban"
   }
  ]
 }

@@ -46,7 +46,7 @@
       var L=todos(); if(L.length) guardarL(L); }catch(e){} },1000);
   window.nR4Xls=function(){
     var L=todos().sort(function(a,b){ return a.desde<b.desde?-1:1; }); if(!L.length) return null;
-    var U=L.slice().sort(function(a,b){ return a.fecha<b.fecha?-1:(a.fecha>b.fecha?1:(a.desde<b.desde?1:-1)); }).pop(), P0=L[0], cash=[];
+    var U=L.slice().sort(function(a,b){ return a.fecha<b.fecha?-1:(a.fecha>b.fecha?1:((a.leido||'')<(b.leido||'')?-1:((a.leido||'')>(b.leido||'')?1:(a.desde<b.desde?1:-1)))); }).pop(), P0=L[0], cash=[];   /* 30-nov-2026 (Carlos: «no ha sumado los 2500»): dos extractos del mismo día → manda el último que subiste (leido), no el de periodo más largo */
     /* 1-nov: extractos que se solapan traen las mismas líneas: cada línea cuenta una vez (si un día tiene dos iguales de verdad, se respetan las dos) */
     var mx={}, ej={}; L.forEach(function(x){ var c={}; (x.cash||[]).forEach(function(l){ var k=l.fecha+'|'+l.concepto+'|'+l.imp; c[k]=(c[k]||0)+1; if(!ej[k]) ej[k]=l; }); Object.keys(c).forEach(function(k){ mx[k]=Math.max(mx[k]||0,c[k]); }); });
     Object.keys(mx).forEach(function(k){ for(var i=0;i<mx[k];i++) cash.push(ej[k]); });
