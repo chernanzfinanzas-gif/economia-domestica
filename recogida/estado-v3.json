@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-30T18:39",
+ "generado": "2026-11-30T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -1242,6 +1242,18 @@
    "estado": "resuelto",
    "resuelto": "2026-11-30T09:40",
    "como": "30-nov: ya en la Biblioteca (MRL, 2026-11-28 43870 Operaciones vinculadas Santander 2026.pdf), bajada por la recogida de las 8:30.",
+   "comprobado": null
+  },
+  {
+   "id": "P0b269f94",
+   "creado": "2026-11-30T18:57",
+   "origen": "cruce con la nube",
+   "ticker": "IAG",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (30/11/2026 18:41)",
+   "detalle": "nº 43887: La Sociedad remite información sobre las operaciones efectuadas al amparo de su programa de recompra de acciones",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
    "comprobado": null
   }
  ],
