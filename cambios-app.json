@@ -120,6 +120,13 @@
    "que": "El comprobador de las fichas ya conoce el dato «moneda» que lleva ArcelorMittal (publica en dólares). Se quita el recuadro «Controles de escritorio», que venía del método del Excel y no se actualizaba desde el 13-oct.",
    "efecto": "La Salud del sistema deja de marcar «1 aviso de esquema» por ArcelorMittal y ya no enseña el linter y la caché de fórmulas antiguos.",
    "donde": "Sistema › Salud del sistema"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Registro de errores: fuera el falso error de la app de Historia",
+   "que": "Al abrir, la app pedía actualizar también el «service worker» de la dirección antigua de HistoKHB, que comparte dominio y ya no existe; eso fallaba y quedaba apuntado como error. Ahora solo actualiza el suyo.",
+   "efecto": "Deja de salir en Errores de la app el fallo «Failed to update a ServiceWorker… histokhb… 404».",
+   "donde": "Sistema › Tareas › Registro de errores"
   }
  ]
 }
