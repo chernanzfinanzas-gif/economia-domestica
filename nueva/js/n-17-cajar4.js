@@ -146,6 +146,22 @@
     });
     C.sueltos=[]; C.sueltosR4=H.map(function(h,i){ return {h:h,i:i}; }).filter(function(o){ return !usado[o.i]; }).map(function(o){ return o.h; });
     if(X.pendiente&&!pendUsado) C.sueltosR4.push({fecha:X.fecha,tipo:'pendiente',imp:X.pendiente,txt:'Pendiente de anotar en R4 (p. ej. venta de derechos)'});
+    /* [30-nov-2026 · Carlos: «las transferencias que vengan aparte de las fijas cada mes, podemos usarlas para cancelar lo pendiente
+       de traspasar y lo metido para ahorrar»] Cada «TRANSF. RECIBIDA» del extracto que no es una de las fijas (400 y 700 del día 3)
+       cancela primero lo pendiente de traspasar con fecha hasta la suya, de lo más antiguo a lo más nuevo, y el resto es ahorro que
+       va al Foncuenta. Caso que lo pidió: 2.500 € = 673,70 del dividendo de Santander del 1-nov + 1.826,30 de ahorro. */
+    try{
+      var esFija=function(h){ if(!FIJAS.some(function(x){ return Math.abs(x.imp-h.imp)<0.01; })) return false; var d=D(h.fecha), f3=iso(hab(new Date(d.getFullYear(),d.getMonth(),DIA,12))); return Math.abs(dias(f3,h.fecha))<=4; };
+      var punt=C.sueltosR4.filter(function(h){ return h.tipo==='puntual'&&h.imp>0&&!esFija(h); }).sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
+      if(punt.length){
+        var cola=(C.pend||[]).map(function(p){ return {p:p,resta:p.imp}; }).sort(function(a,b){ return a.p.fecha<b.p.fecha?-1:1; }), ahorro=0, ahL=[];
+        punt.forEach(function(h){ var q=h.imp, cub=0;
+          cola.forEach(function(o){ if(q<=0.005||o.resta<=0.005||o.p.fecha>h.fecha) return; var c=Math.min(q,o.resta); o.resta-=c; q-=c; cub+=c; });
+          h.aplicado={pend:cub,ahorro:q>0.005?q:0}; if(q>0.005){ ahorro+=q; ahL.push({fecha:h.fecha,imp:q}); } });
+        C.pend=cola.filter(function(o){ return o.resta>0.005; }).map(function(o){ var c={}; for(var k in o.p) c[k]=o.p[k]; c.imp=o.resta; return c; });
+        C.pendT=C.pend.reduce(function(t,x){ return t+x.imp; },0); C.ahorro=ahorro; C.ahorroL=ahL;
+      }
+    }catch(e){}
     /* acciones: lo que dice R4 frente a la cartera Propia de la app */
     var nom=function(s){ return String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/)[0]; };
     var app={}, fut={}; (DB.operaciones||[]).forEach(function(o){ if((o.cartera||'Propia')!=='Propia') return; var t=(o.ticker||'').toUpperCase(), q=(o.tipo==='venta'?-1:1)*num(o.acciones);
@@ -172,7 +188,7 @@
     k.innerHTML='<div class="n-ctrl">'+
       nKpi({c:'#1F4A9A',bg:'#EAF1FD',ic:'💶',t:'Disponible hoy',v:C.total!=null?E(C.total):'—',s:'efectivo <b>'+E(C.ef)+'</b> + Foncuenta <b>'+(C.fondo!=null?E(C.fondo):'—')+'</b>'+(C.transito?' + en camino al fondo <b>'+E(C.transito)+'</b>':''),p:C.fuente==='R4'?('exacto a '+fd(C.lastE)+' según el extracto de R4'+(C.lastE<C.hoy?'; desde entonces, estimado':'')):(C.lastE?('fondo estimado desde el extracto del '+fd(C.lastE)):'sin extracto del fondo')})+
       nKpi({c:'#16A34A',bg:'#DCFCE7',ic:'🌱',t:'Intereses del fondo',v:C.interes!=null?((C.interes>=0?'+':'')+E(C.interes)):'—',vCls:'n-pos',s:'desde el 28/10'+(anual!=null?' · al '+anual.toFixed(2).replace('.',',')+' % anual':'')})+
-      nKpi({c:'#D97706',bg:'#FEF3C7',ic:'⏳',t:'Pendiente de traspasar',v:E(C.pendT),s:C.pend.length?C.pend.map(function(x){ return x.tk+' '+E(x.imp); }).join(' · '):'dividendos y ventas cobrados fuera de R4 (otros brókers y la Compartida) desde el 28/10'})+
+      nKpi({c:'#D97706',bg:'#FEF3C7',ic:'⏳',t:'Pendiente de traspasar',v:E(C.pendT),s:(C.pend.length?C.pend.map(function(x){ return x.tk+' '+E(x.imp); }).join(' · '):'dividendos y ventas cobrados fuera de R4 (otros brókers y la Compartida) desde el 28/10')+(C.ahorro?'<br>💰 Traspasado para ahorro: <b>'+E(C.ahorro)+'</b> ('+C.ahorroL.map(function(a){ return fd(a.fecha); }).join(', ')+')':'')})+
       nKpi({c:'#7C3AED',bg:'#EDE9FE',ic:'📅',t:'Próximos 30 días',v:(pe>=0?'+':'')+E(pe),vCls:pe>=0?'n-pos':'n-neg',s:'entra <b>'+E(pin)+'</b> · sale <b>'+E(-pout)+'</b>'})+'</div>';
     var b=document.getElementById('nCajaR4'); if(!b){ b=document.createElement('div'); b.id='nCajaR4'; b.className='pos-blk n-blk open'; k.insertAdjacentElement('afterend',b); }
     var row=function(f,txt,imp,st,col,org){ return '<tr><td>'+fd(f)+'</td><td>'+txt+(org?' <span class="n-org">'+org+'</span>':'')+'</td><td class="num '+(imp>=0?'n-pos':'n-neg')+'">'+(imp>=0?'+':'')+E(imp)+'</td><td style="color:'+col+'">'+st+'</td></tr>'; };
@@ -184,7 +200,7 @@
       C.filas.map(function(r){ return [r.x.fecha,row(r.x.fecha,r.x.txt,r.x.imp,r.st[0],r.st[1],r.x.origen==='regla'?'por regla':'')]; })
        .concat(C.sueltos.map(function(o){ var m=o.m, imp=m.tipo==='suscripcion'?m.bruto:-m.efectivo; return [m.fecha,row(m.fecha,(m.tipo==='suscripcion'?'Entra en el fondo':'Sale del fondo')+' sin apunte en la app',imp,'falta el apunte (¿transferencia puntual?)','#B91C1C','')]; }))
        .sort(function(a,b){ return a[0]<b[0]?-1:(a[0]>b[0]?1:0); }).map(function(x){ return x[1]; }).join('')+
-      ((C.sueltosR4||[]).map(function(h){ return row(h.fecha,h.txt+(h.tipo==='puntual'?' (¿transferencia puntual?)':''),h.imp,h.tipo==='retfondo'?'en R4 · coste fiscal, se recupera':(h.tipo==='gastoampl'?'✓ en R4 · gasto de la ampliación, no hace falta apuntarlo':(h.tipo==='pendiente'?'en R4 · pendiente de anotar':'en R4, falta en la app')),h.tipo==='retfondo'||h.tipo==='pendiente'?'#64748B':(h.tipo==='gastoampl'?'#15803D':'#B91C1C'),''); }).join(''))+
+      ((C.sueltosR4||[]).map(function(h){ return (h.aplicado?row(h.fecha,'Transferencia puntual',h.imp,'✓ en R4 · '+(h.aplicado.pend>0.005?'cubre '+E(h.aplicado.pend)+' pendiente de traspasar':'')+(h.aplicado.pend>0.005&&h.aplicado.ahorro?' + ':'')+(h.aplicado.ahorro?E(h.aplicado.ahorro)+' para ahorro':''),'#15803D',''):row(h.fecha,h.txt+(h.tipo==='puntual'?' (¿transferencia puntual?)':''),h.imp,h.tipo==='retfondo'?'en R4 · coste fiscal, se recupera':(h.tipo==='gastoampl'?'✓ en R4 · gasto de la ampliación, no hace falta apuntarlo':(h.tipo==='pendiente'?'en R4 · pendiente de anotar':'en R4, falta en la app')),h.tipo==='retfondo'||h.tipo==='pendiente'?'#64748B':(h.tipo==='gastoampl'?'#15803D':'#B91C1C'),'')); }).join(''))+
       (C.interes!=null?row(C.hoy,'Intereses del fondo hasta hoy'+(C.lastE&&C.lastE<C.hoy?' (estimado desde el '+fd(C.lastE)+')':''),C.interes,'','#475569',''):'')+
       '</tbody></table>'+
       (C.transito?'<div class="n-r4note" style="margin-top:8px">⏳ <b>En camino al Foncuenta: '+E(C.transito)+'</b>. R4 lo sacó del efectivo el '+C.transL.map(function(l){ return fd(l.fecha); }).join(' y el ')+' con una orden de compra de fondo («traspaso interno en vuelo» en la web de R4), pero el extracto aún no lo muestra dentro del Plan Easy. Sigue siendo tuyo y ya está sumado en «Disponible hoy»; con el próximo extracto aparecerá en el Foncuenta y esta línea desaparece sola.</div>':'')+

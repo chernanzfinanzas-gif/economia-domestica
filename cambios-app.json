@@ -134,6 +134,13 @@
    "que": "Las fotos de partida de los análisis hechos con el v3 después del salto (27 empresas en noviembre) se contaban como «antiguo». Ahora toda foto desde el 26-oct-2026 cuenta como v3.",
    "efecto": "El Marcador pasa de «antiguo 62 · v3 35» a «antiguo 35 · v3 62», y las cifras de cada columna se calculan con sus empresas. No se cambia ningún dato guardado.",
    "donde": "Sistema › Estado del método › Marcador del método"
+  },
+  {
+   "fecha": "2026-11-30",
+   "titulo": "Caja bróker: las transferencias puntuales cancelan lo pendiente y el resto es ahorro",
+   "que": "Cada transferencia que llega a Renta 4 aparte de las fijas del mes (400 y 700 €) se reparte sola al leer el extracto: primero cancela lo pendiente de traspasar (dividendos y ventas cobrados fuera de R4), de lo más antiguo a lo más nuevo, y lo que sobra cuenta como ahorro que va al Foncuenta.",
+   "efecto": "El cuadro «Pendiente de traspasar» baja con cada transferencia y enseña debajo «Traspasado para ahorro». En la tabla, la transferencia dice cuánto cubre de pendiente y cuánto es ahorro. Caso del 30-nov: 2.500 € = 673,70 del dividendo de Santander + 1.826,30 de ahorro (se verá al subir el extracto de R4).",
+   "donde": "Caja bróker"
   }
  ]
 }
