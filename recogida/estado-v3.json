@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-30T08:45",
+ "generado": "2026-11-30T09:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -1002,9 +1002,9 @@
    "ticker": "",
    "que": "La recogida de la nube se ha saltado 9 números de registro de la CNMV (otra-informacion-relevante: 43636-43644)",
    "detalle": "Lo que haya en esos números no se ha cruzado con la recogida del PC.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-30T09:40",
+   "como": "30-nov: los 9 números (43636-43644, 12-nov) están en la Biblioteca: MRL ×2, PRS ×2, ANA, ANE, TRE, AMP, NYE. Cruzado por número de registro.",
    "comprobado": null
   },
   {
@@ -1014,9 +1014,9 @@
    "ticker": "",
    "que": "La recogida de la nube se ha saltado 2 números de registro de la CNMV (informacion-privilegiada: 3421-3422)",
    "detalle": "Lo que haya en esos números no se ha cruzado con la recogida del PC.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-30T09:40",
+   "como": "30-nov: los 2 números (3421 TLGO y 3422 ANE, 12-nov) están en la Biblioteca. Cruzado por número de registro.",
    "comprobado": null
   },
   {
@@ -1230,9 +1230,9 @@
    "ticker": "MRL",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (28/11/2026 18:00)",
    "detalle": "nº 43870: MERLIN - Operaciones vinculadas Santander 2026",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-11-30T09:40",
+   "como": "30-nov: ya en la Biblioteca (MRL, 2026-11-28 43870 Operaciones vinculadas Santander 2026.pdf), bajada por la recogida de las 8:30.",
    "comprobado": null
   }
  ],
