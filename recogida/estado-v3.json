@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-29T23:45",
+ "generado": "2026-11-30T08:43",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -33,13 +33,51 @@
     "Semáforo de empresa: ROJO · revisado hasta 2026-S1",
     "Tesis escrita el 2026-10-27 · valoración generada el 2026-11-20"
    ]
+  },
+  {
+   "carpeta": "PUIG señales 2026-11-30",
+   "ticker": "PUIG",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-11-30T03:49",
+   "semaforo": null,
+   "frase": "EXT · REAFIRMAR propuesta. Puig está en ESPERAR, sin posición, con PO base 18,85 € (bear 15,48 €, bull 22,84 €) y cotiza a 21,02 € (27-nov), un 12 % por encima del PO y lejos de su zona de compra (15,48-16,39 €); el último semáforo (9M-2026",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "informe semanal 30-11-2026: Se cumple la señal del riesgo 7 («compra de más de 1.000 M€»): Puig acuerda adquirir el 75 % de Grupo Artessence (Parfums de Marly e Initio) por unos 1.200 M€ en efectivo, con deuda nueva y caja; EV 1.900 M$ al 100 % y EBITDA previsto 2026-27 de 180-190 M$; cierre en el 2T-2027 con junta (CNMV IP 3436 y 3437, 27-nov-2026)",
+     "desde": "2026-11-30",
+     "origen": "informe semanal 30-11-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "REAFIRMAR",
+     "motivo": "Puig está en ESPERAR, sin posición, con PO base 18,85 € (bear 15,48 €, bull 22,84 €) y cotiza a 21,02 € (27-nov), un 12 % por encima del PO y lejos de su zona de compra (15,48-16,39 €); el último semáforo (9M-2026) es verde. La señal del escenario C (apalancamiento por encima de 2x) no se cumple: Puig prevé seguir dentro de 2x al cierre de 2027 contando ISDIN. La compra no cambia la decisión hoy; el efecto en el PO (riesgo 7: descuento del 3 al 8 %) se mide con las cuentas tras el cierre. Propuesta de informe semanal 30-11-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: ESPERAR",
+    "Cotización 19,69 € · PO bear 15,48 € · PO 18,85 € · PO bull 22,84 € · 4,5 % sobre el PO",
+    "Banda de entrada 15,48–16,39 € · stop 13,51 €",
+    "Semáforo de empresa: VERDE · revisado hasta 2026-9M",
+    "Tesis escrita el 2026-11-21 · valoración generada el 2026-11-21"
+   ]
   }
  ],
- "n_pendientes": 1,
+ "n_pendientes": 2,
  "ultima_subida": {
-  "cuando": "2026-11-29T23:45",
+  "cuando": "2026-11-30T08:43",
   "ficheros": [
-   "hallazgos.json"
+   "hallazgos.json",
+   "informes-semanales/Informe Semanal de Cartera - 2026-11-30.pdf",
+   "macro.json",
+   "recogida/publicaciones/ART.json",
+   "recogida/publicaciones/MRL.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-11.json",
+   "_indice.json"
   ]
  },
  "rechazos": [],
@@ -60,7 +98,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 8
+   "dias": 10
   }
  ],
  "pendientes_sistema": [
