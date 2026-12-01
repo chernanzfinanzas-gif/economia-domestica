@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-11-30T19:45",
+ "generado": "2026-12-01T08:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -68,18 +68,16 @@
  ],
  "n_pendientes": 2,
  "ultima_subida": {
-  "cuando": "2026-11-30T18:39",
+  "cuando": "2026-12-01T08:45",
   "ficheros": [
-   "recogida/publicaciones/BBVA.json",
-   "recogida/publicaciones/CIRSA.json",
-   "recogida/publicaciones/EDR.json",
-   "recogida/publicaciones/INDXA.json",
-   "recogida/publicaciones/IZER.json",
-   "recogida/publicaciones/MAKS.json",
-   "recogida/publicaciones/VID.json",
-   "recogida/publicaciones/VIS.json",
+   "recogida/publicaciones/AI.json",
+   "recogida/publicaciones/ATRY.json",
+   "recogida/publicaciones/DESA.json",
+   "recogida/publicaciones/GGR.json",
+   "recogida/publicaciones/IAG.json",
    "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-11.json"
+   "recogida/publicaciones/dias/2026-11.json",
+   "recogida/publicaciones/dias/2026-12.json"
   ]
  },
  "rechazos": [],
@@ -100,7 +98,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 10
+   "dias": 11
   }
  ],
  "pendientes_sistema": [
