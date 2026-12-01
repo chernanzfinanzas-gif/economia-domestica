@@ -1,83 +1,19 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-01T08:45",
+ "generado": "2026-12-01T09:45",
  "origen": "metodo-v3",
- "revisiones_pendientes": [
-  {
-   "carpeta": "AZK señales 2026-11-29",
-   "ticker": "AZK",
-   "periodos": [],
-   "tipo": "senales",
-   "creada": "2026-11-29T22:18",
-   "semaforo": null,
-   "frase": "EXT · REAFIRMAR propuesta. El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra",
-   "senales": [
-    {
-     "senal": "EXT",
-     "motivo": "revisión de alertas 29-11-2026: La CNMV autoriza el 25-nov-2026 la OPA de Ohmnia Electronics sobre el 100 % de Azkoyen a 10,00 € en efectivo, sin mejora de precio; plazo de aceptación del 27-nov al 11-dic-2026 (CNMV OIR 43834 y 43846). Es la señal única de la tesis mientras viva la OPA.",
-     "desde": "2026-11-29",
-     "origen": "revisión de alertas 29-11-2026"
-    }
-   ],
-   "propuesta": [
-    {
-     "senal": "EXT",
-     "decision": "REAFIRMAR",
-     "motivo": "El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra posible ni dato nuevo que mueva el PO. Se reafirma MANTENER/ESPERAR para dinero nuevo; acudir o no a la OPA antes del 11-dic es una decisión aparte de Carlos. Propuesta de revisión de alertas 29-11-2026 (método v3)."
-    }
-   ],
-   "datos": [
-    "Decisión vigente de la tesis: MANTENER",
-    "Cotización 10,30 € · PO bear 8,51 € · PO 10,90 € · PO bull 13,25 € · -5,5 % sobre el PO",
-    "Banda de entrada 8,51–9,48 € · stop 7,78 €",
-    "Semáforo de empresa: ROJO · revisado hasta 2026-S1",
-    "Tesis escrita el 2026-10-27 · valoración generada el 2026-11-20"
-   ]
-  },
-  {
-   "carpeta": "PUIG señales 2026-11-30",
-   "ticker": "PUIG",
-   "periodos": [],
-   "tipo": "senales",
-   "creada": "2026-11-30T03:49",
-   "semaforo": null,
-   "frase": "EXT · REAFIRMAR propuesta. Puig está en ESPERAR, sin posición, con PO base 18,85 € (bear 15,48 €, bull 22,84 €) y cotiza a 21,02 € (27-nov), un 12 % por encima del PO y lejos de su zona de compra (15,48-16,39 €); el último semáforo (9M-2026",
-   "senales": [
-    {
-     "senal": "EXT",
-     "motivo": "informe semanal 30-11-2026: Se cumple la señal del riesgo 7 («compra de más de 1.000 M€»): Puig acuerda adquirir el 75 % de Grupo Artessence (Parfums de Marly e Initio) por unos 1.200 M€ en efectivo, con deuda nueva y caja; EV 1.900 M$ al 100 % y EBITDA previsto 2026-27 de 180-190 M$; cierre en el 2T-2027 con junta (CNMV IP 3436 y 3437, 27-nov-2026)",
-     "desde": "2026-11-30",
-     "origen": "informe semanal 30-11-2026"
-    }
-   ],
-   "propuesta": [
-    {
-     "senal": "EXT",
-     "decision": "REAFIRMAR",
-     "motivo": "Puig está en ESPERAR, sin posición, con PO base 18,85 € (bear 15,48 €, bull 22,84 €) y cotiza a 21,02 € (27-nov), un 12 % por encima del PO y lejos de su zona de compra (15,48-16,39 €); el último semáforo (9M-2026) es verde. La señal del escenario C (apalancamiento por encima de 2x) no se cumple: Puig prevé seguir dentro de 2x al cierre de 2027 contando ISDIN. La compra no cambia la decisión hoy; el efecto en el PO (riesgo 7: descuento del 3 al 8 %) se mide con las cuentas tras el cierre. Propuesta de informe semanal 30-11-2026 (método v3)."
-    }
-   ],
-   "datos": [
-    "Decisión vigente de la tesis: ESPERAR",
-    "Cotización 19,69 € · PO bear 15,48 € · PO 18,85 € · PO bull 22,84 € · 4,5 % sobre el PO",
-    "Banda de entrada 15,48–16,39 € · stop 13,51 €",
-    "Semáforo de empresa: VERDE · revisado hasta 2026-9M",
-    "Tesis escrita el 2026-11-21 · valoración generada el 2026-11-21"
-   ]
-  }
- ],
- "n_pendientes": 2,
+ "revisiones_pendientes": [],
+ "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-01T08:45",
+  "cuando": "2026-12-01T09:45",
   "ficheros": [
-   "recogida/publicaciones/AI.json",
-   "recogida/publicaciones/ATRY.json",
-   "recogida/publicaciones/DESA.json",
-   "recogida/publicaciones/GGR.json",
-   "recogida/publicaciones/IAG.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-11.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "dossiers/AZK.html",
+   "dossiers/AZK.json",
+   "dossiers/trimestral/AZK-trim.json",
+   "dossiers/v3/AZK.html",
+   "fichas/AZK.json",
+   "fichas/_resumen.json",
+   "fichas/_evolucion.json"
   ]
  },
  "rechazos": [],
@@ -1249,6 +1185,18 @@
    "ticker": "IAG",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (30/11/2026 18:41)",
    "detalle": "nº 43887: La Sociedad remite información sobre las operaciones efectuadas al amparo de su programa de recompra de acciones",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "Pae8690b5",
+   "creado": "2026-12-01T09:18",
+   "origen": "pase de novedades 01-12 08:55",
+   "ticker": "PUIG",
+   "que": "La ficha de Puig no se ha podido rehacer tras aprobar su decisión en la app: el cálculo tarda más de lo que deja el turno",
+   "detalle": "Decisión EXT REAFIRMAR aplicada y aprobada (Revisión/Aprobadas/PUIG señales 2026-11-30 - aprobada 2026-12-01). datos_listos.py PUIG llega hasta el paso 3j (historico_bloques.py) y se corta a los 172 s; historico_bloques.py PUIG solo tampoco acaba en 172 s (5 s de CPU: espera de disco). PUIG sigue en Revisión/_fichas_por_rehacer.json. Faltan 3j, paso 4 (precios), 5 (vista) y exportar_app. En la ficha además salen avisos del juicio: cita precio_per 2025 = 18,752 y el cálculo da 21,143; cita precio_po 2025 = -4,285 y el cálculo da -15,107.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,

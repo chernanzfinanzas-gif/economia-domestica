@@ -188,6 +188,17 @@
     "motivo": "Rojo del S1-2026 real (margen EBITDA 13,6 %, bajo la alarma del 15 %; vending en pérdidas): tesis tocada. Pero el precio está intervenido por la OPA de Ohmnia a 10,00 € en efectivo (CNMC autorizada el 25-sep; folleto aún sin autorizar), y el PO del v3 (10,49 €) es casi el de la oferta. Decisión de Carlos: REAFIRMAR ESPERAR hasta que se defina la OPA. Método v3.",
     "revision": "AZK decisión OPA",
     "origen": "metodo-v3"
+   },
+   {
+    "fecha": "1-dic-2026",
+    "fechaIso": "2026-12-01",
+    "senal": "EXT",
+    "cot": 10.3,
+    "decision": "REAFIRMAR",
+    "motivo": "El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra posible ni dato nuevo que mueva el PO. Se reafirma MANTENER/ESPERAR para dinero nuevo; acudir o no a la OPA antes del 11-dic es una decisión aparte de Carlos. Propuesta de revisión de alertas 29-11-2026 (método v3). Confirmada por Carlos en la app el 01-12-2026. Decidido sin posición en cartera.",
+    "revision": "AZK señales 2026-11-29",
+    "origen": "metodo-v3",
+    "sinPosicion": true
    }
   ],
   "A3M": [
@@ -707,7 +718,20 @@
     "revision": "CCEP señales 2026-11-23",
     "origen": "metodo-v3"
    }
+  ],
+  "PUIG": [
+   {
+    "fecha": "1-dic-2026",
+    "fechaIso": "2026-12-01",
+    "senal": "EXT",
+    "cot": 19.69,
+    "decision": "REAFIRMAR",
+    "motivo": "Puig está en ESPERAR, sin posición, con PO base 18,85 € (bear 15,48 €, bull 22,84 €) y cotiza a 21,02 € (27-nov), un 12 % por encima del PO y lejos de su zona de compra (15,48-16,39 €); el último semáforo (9M-2026) es verde. La señal del escenario C (apalancamiento por encima de 2x) no se cumple: Puig prevé seguir dentro de 2x al cierre de 2027 contando ISDIN. La compra no cambia la decisión hoy; el efecto en el PO (riesgo 7: descuento del 3 al 8 %) se mide con las cuentas tras el cierre. Propuesta de informe semanal 30-11-2026 (método v3). Confirmada por Carlos en la app el 01-12-2026. Decidido sin posición en cartera.",
+    "revision": "PUIG señales 2026-11-30",
+    "origen": "metodo-v3",
+    "sinPosicion": true
+   }
   ]
  },
- "actualizado": "2026-11-29"
+ "actualizado": "2026-12-01"
 }
