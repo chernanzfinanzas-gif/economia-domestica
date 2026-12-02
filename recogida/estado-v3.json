@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T09:45",
+ "generado": "2026-12-02T10:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -17,9 +17,14 @@
  ],
  "n_pendientes": 1,
  "ultima_subida": {
-  "cuando": "2026-12-02T09:45",
+  "cuando": "2026-12-02T10:45",
   "ficheros": [
-   "fichas/_evolucion.json"
+   "dossiers/PUIG.html",
+   "dossiers/PUIG.json",
+   "dossiers/trimestral/PUIG-trim.json",
+   "dossiers/v3/PUIG.html",
+   "fichas/PUIG.json",
+   "fichas/_resumen.json"
   ]
  },
  "rechazos": [],
@@ -1203,9 +1208,9 @@
    "ticker": "PUIG",
    "que": "La ficha de Puig no se ha podido rehacer tras aprobar su decisión en la app: el cálculo tarda más de lo que deja el turno",
    "detalle": "Decisión EXT REAFIRMAR aplicada y aprobada (Revisión/Aprobadas/PUIG señales 2026-11-30 - aprobada 2026-12-01). datos_listos.py PUIG llega hasta el paso 3j (historico_bloques.py) y se corta a los 172 s; historico_bloques.py PUIG solo tampoco acaba en 172 s (5 s de CPU: espera de disco). PUIG sigue en Revisión/_fichas_por_rehacer.json. Faltan 3j, paso 4 (precios), 5 (vista) y exportar_app. En la ficha además salen avisos del juicio: cita precio_per 2025 = 18,752 y el cálculo da 21,143; cita precio_po 2025 = -4,285 y el cálculo da -15,107.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-02T10:34",
+   "como": "02-dic (chat): no era el disco sino un bucle sin fin en historico_bloques.py (PUIG empieza en 2021 y buscaba 2016-2020 una y otra vez). Arreglado (si una vuelta no avanza, para). Ficha rehecha en 16 s en copia local y puesta en datos/PUIG (12 ficheros; ESPERAR, PO 18,85, A, sin cambios); vista y _salida_repo hechas; copia de seguridad previa en _copias_fichas/PUIG.",
    "comprobado": null
   },
   {

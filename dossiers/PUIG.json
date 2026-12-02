@@ -5,7 +5,7 @@
  "ticker": "PUIG",
  "empresa": "Puig Brands, S.A.",
  "fecha": "2026-11-21",
- "revisadoEl": "2026-11-21",
+ "revisadoEl": "2026-12-01",
  "rating": "A",
  "score": 73.8,
  "decision": "ESPERAR",
@@ -15,7 +15,7 @@
  "poBull": 22.84,
  "entMin": 15.48,
  "entMax": 16.39,
- "stop": 13.51,
+ "stop": 13.5,
  "dpaPrevisto": 0.4216,
  "moat": "80,2 sobre 100 · MOAT ANCHO. Sin ajuste: marcas propias de lujo y ROIC por encima del coste del capital todos los años",
  "catalizadores": [
@@ -34,7 +34,7 @@
  ],
  "bull": "22,84 € — escenario optimista: cumple Vision 2032: más de 8.000 M€ de ventas (≈ +7 % al año) y margen EBITDA ajustado por encima del 22,5 %",
  "bear": "15,48 € — escenario pesimista: el mercado de belleza premium se frena y Puig crece por debajo del 3 % comparable",
- "resumen": "ESPERAR. Es de las mejores empresas del universo (rating A con 73,8, moat de 80), pero a 19,69 € cotiza un 4 % por encima del PO (18,85 €) y lejos del 15 % de margen que pide el método para comprar. La tesis: marcas de prestigio con tres de las diez fragancias más vendidas del mundo, ROIC muy por encima del coste del capital, poca deuda y un dividendo del 40 % del beneficio. El plan Vision 2032 (más de 8.000 M€ de ventas y un margen ajustado de más del 22,5 %) llevaría el valor a 22,84 € (bull) o más; hoy crece al 4,8 % comparable. Zona de compra: 15,48-16,39 €; stop de tesis en 13,51 €.",
+ "resumen": "ESPERAR con la cotización de 22,38 € (2026-12-01): precio objetivo 18,85 € (bear 15,48 · bull 22,84), margen −15,8 %. Banda de entrada 15,48–16,39 €, stop de tesis 13,50 €.",
  "dividendSafety": {
   "score": 91,
   "banda": "Muy seguro",
@@ -54,7 +54,7 @@
   "motivos": [
    "Muy seguro: cobertura OE 2.44x · payout 40 % · 0 recorte(s) del DPA · señales: recompras recortadas"
   ],
-  "calculadoEl": "2026-11-21",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3",
   "shareholderYield": 2.84
  },
@@ -95,16 +95,16 @@
   "flags": [],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-21",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": 5.51,
+  "gImplicito": 7.19,
   "gIntrinseco": null,
   "veredicto": "HEROICO",
   "motivo": "IMPROBABLE (más de 1,4 veces lo que la empresa se puede autofinanciar)",
-  "calculadoEl": "2026-11-21",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 488.7083,
@@ -114,10 +114,10 @@
    "acciones": 565.4248,
    "deudaNeta": 1303.816,
    "modo": "EV",
-   "precioBase": 19.69,
-   "gBase": 5.51,
-   "fechaBase": "2026-11-20",
-   "congeladoEl": "2026-11-21",
+   "precioBase": 22.38,
+   "gBase": 7.19,
+   "fechaBase": "2026-12-01",
+   "congeladoEl": "2026-12-02",
    "validado": true,
    "desviacion": 0.0
   }
