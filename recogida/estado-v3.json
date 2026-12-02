@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T08:41",
+ "generado": "2026-12-02T08:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1197,6 +1197,18 @@
    "ticker": "PUIG",
    "que": "La ficha de Puig no se ha podido rehacer tras aprobar su decisión en la app: el cálculo tarda más de lo que deja el turno",
    "detalle": "Decisión EXT REAFIRMAR aplicada y aprobada (Revisión/Aprobadas/PUIG señales 2026-11-30 - aprobada 2026-12-01). datos_listos.py PUIG llega hasta el paso 3j (historico_bloques.py) y se corta a los 172 s; historico_bloques.py PUIG solo tampoco acaba en 172 s (5 s de CPU: espera de disco). PUIG sigue en Revisión/_fichas_por_rehacer.json. Faltan 3j, paso 4 (precios), 5 (vista) y exportar_app. En la ficha además salen avisos del juicio: cita precio_per 2025 = 18,752 y el cálculo da 21,143; cita precio_po 2025 = -4,285 y el cálculo da -15,107.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P4bf64d48",
+   "creado": "2026-12-02T08:42",
+   "origen": "pase de novedades",
+   "ticker": "",
+   "que": "Error en el pase de novedades",
+   "detalle": "ITX trimestral: SystemExit: on\\decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Unterminated string starting at: line 330 column 24 (char 8120)\n\n\n3e · Bloque 7 Comparativa y moat (antes del scoring: le pasa moat y visibilidad): falló\n",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
