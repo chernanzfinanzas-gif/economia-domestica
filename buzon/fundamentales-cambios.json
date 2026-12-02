@@ -1,104 +1,84 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-11-01T13:51:52+01:00",
+  "generadoEl": "2026-12-02T02:30:57+01:00",
   "generadoPor": "fundamentales_cambios.py (GitHub Actions) — comparación mensual de fundamentales.json",
   "zona": "Europe/Madrid",
-  "fechaReferencia": "2026-11-01",
-  "fechaAnterior": "2026-10-01",
-  "periodoTexto": "desde 2026-10-01 (~31 días)",
-  "resumenTexto": "Radar (desde 2026-10-01 (~31 días)): 88 empresas con cambios, 51 con señal accionable. Señales: BANCO BILBAO VIZCAYA ARGENTARIA — 🟢 Más barata que hace un mes, 💰 RPD cruzó el 5%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 3.1x el año anterior); FERROVIAL N.V. — 🟢 Más barata que hace un mes, 📊 BPA revisado ▲ (¿resultados nuevos?), ✂️ Dividendo 12m a la baja; PHARMA MAR, S.A. — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas, 📊 BPA revisado ▲ (¿resultados nuevos?); ALANTRA PARTNERS, S.A. — 🟢 Más barata que hace un mes, 📊 BPA revisado ▲ (¿resultados nuevos?), 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 3.3x el año anterior); ENAGAS,S.A. — 🟢 Más barata que hace un mes, 📊 BPA revisado ▲ (¿resultados nuevos?), 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.5x el año anterior); BANCO DE SABADELL — 🟢 Más barata que hace un mes, 📊 BPA revisado ▲ (¿resultados nuevos?), 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.9x el año anterior); SOLARIA ENERGIA Y MEDIO AMBIENT — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas, 📊 BPA revisado ▲ (¿resultados nuevos?); GRUPO EMPRESARIAL SAN JOSE, S.A — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas, 📊 BPA revisado ▲ (¿resultados nuevos?). Nuevas en el universo: 28 (ATRY, ATSI, CASH, CBAV, CLR, CMO, DESA, DOM, EAT, EBROM).",
+  "fechaReferencia": "2026-12-02",
+  "fechaAnterior": "2026-11-01",
+  "periodoTexto": "desde 2026-11-01 (~31 días)",
+  "resumenTexto": "Radar (desde 2026-11-01 (~31 días)): 108 empresas con cambios, 56 con señal accionable. Señales: RENTA 4 BANCO, S.A. — 🟢 Más barata que hace un mes, 💰 RPD cruzó el 4%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior); APERAM — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas, 📊 BPA revisado ▲ (¿resultados nuevos?); PROSEGUR — ⚠️ Payout por encima del 80%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.1x el año anterior); ADOLFO DOMINGUEZ, S.A. — 🟢 Más barata que hace un mes, 📊 BPA revisado ▼ (¿resultados nuevos?); AEDAS HOMES, S.A — 🟢 Más barata que hace un mes, 📊 BPA revisado ▲ (¿resultados nuevos?); FERROVIAL N.V. — ⚠️ Payout por encima del 80%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.8x el año anterior); LINEA DIRECTA ASEGURADORA, S.A. — 💰 RPD cruzó el 4%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior); NATURHOUSE HEALTH, S.A — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas. Nuevas en el universo: 3 (ALQ, APG, BYTE).",
   "cambios": [
     {
-      "ticker": "BBVA",
-      "nombre": "BANCO BILBAO VIZCAYA ARGENTARIA",
+      "ticker": "R4",
+      "nombre": "RENTA 4 BANCO, S.A.",
       "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 13.0,
-          "ahora": 10.7,
-          "delta": -2.3,
-          "deltaPct": -17.7,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 10.6,
-          "ahora": 9.0,
-          "delta": -1.6,
-          "deltaPct": -15.1,
-          "dir": "down",
-          "unidad": ""
-        },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 2.41,
-          "ahora": 2.0,
-          "delta": -0.41,
-          "deltaPct": -17.0,
+          "antes": 5.13,
+          "ahora": 4.07,
+          "delta": -1.06,
+          "deltaPct": -20.7,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "rpd",
           "label": "RPD",
-          "antes": 3.74,
-          "ahora": 6.13,
-          "delta": 2.39,
-          "deltaPct": 63.9,
+          "antes": 3.21,
+          "ahora": 4.48,
+          "delta": 1.27,
+          "deltaPct": 39.6,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 90.0,
-          "ahora": 47.0,
-          "delta": -43.0,
-          "deltaPct": -47.8,
+          "antes": 85.0,
+          "ahora": 58.0,
+          "delta": -27.0,
+          "deltaPct": -31.8,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 48.7,
-          "ahora": 65.8,
-          "delta": 17.1,
-          "deltaPct": 35.1,
+          "antes": 53.0,
+          "ahora": 72.0,
+          "delta": 19.0,
+          "deltaPct": 35.8,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "crecBpa",
           "label": "Crec. BPA",
-          "antes": 15.2,
-          "ahora": 23.8,
-          "delta": 8.6,
-          "deltaPct": 56.6,
-          "dir": "up",
+          "antes": 76.4,
+          "ahora": 29.9,
+          "delta": -46.5,
+          "deltaPct": -60.9,
+          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 20.2,
-          "ahora": 15.6,
-          "delta": -4.6,
-          "deltaPct": -22.8,
+          "antes": 25.1,
+          "ahora": 10.7,
+          "delta": -14.4,
+          "deltaPct": -57.4,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "div12m",
           "label": "Div. 12m",
-          "antes": 0.92,
-          "ahora": 1.29,
-          "delta": 0.37,
-          "deltaPct": 40.2,
+          "antes": 0.7,
+          "ahora": 0.95,
+          "delta": 0.25,
+          "deltaPct": 35.7,
           "dir": "up",
           "unidad": ""
         }
@@ -110,195 +90,75 @@
         },
         {
           "tipo": "rpd",
-          "txt": "💰 RPD cruzó el 5%"
+          "txt": "💰 RPD cruzó el 4%"
         },
         {
           "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 3.1x el año anterior)"
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior)"
         }
       ]
     },
     {
-      "ticker": "FER",
-      "nombre": "FERROVIAL N.V.",
+      "ticker": "APAM",
+      "nombre": "APERAM",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 55.6,
-          "ahora": 32.5,
-          "delta": -23.1,
-          "deltaPct": -41.5,
+          "antes": 19.6,
+          "ahora": 15.3,
+          "delta": -4.3,
+          "deltaPct": -21.9,
           "dir": "down",
           "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 40.7,
-          "ahora": 44.1,
-          "delta": 3.4,
-          "deltaPct": 8.4,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 5.88,
-          "ahora": 6.39,
-          "delta": 0.51,
-          "deltaPct": 8.7,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 2.38,
-          "ahora": 1.25,
-          "delta": -1.13,
-          "deltaPct": -47.5,
-          "dir": "down",
-          "unidad": "%"
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 3.0,
-          "ahora": 38.0,
-          "delta": 35.0,
-          "deltaPct": 1166.7,
-          "dir": "up",
+          "antes": 22.0,
+          "ahora": 8.0,
+          "delta": -14.0,
+          "deltaPct": -63.6,
+          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 132.3,
-          "ahora": 40.7,
-          "delta": -91.6,
-          "deltaPct": -69.2,
+          "antes": 114.3,
+          "ahora": 93.5,
+          "delta": -20.8,
+          "deltaPct": -18.2,
           "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.84,
-          "ahora": 1.56,
-          "delta": 0.72,
-          "deltaPct": 85.7,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "div12m",
-          "label": "Div. 12m",
-          "antes": 1.112,
-          "ahora": 0.635,
-          "delta": -0.477,
-          "deltaPct": -42.9,
-          "dir": "down",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        },
-        {
-          "tipo": "divcut",
-          "txt": "✂️ Dividendo 12m a la baja"
-        }
-      ]
-    },
-    {
-      "ticker": "PHM",
-      "nombre": "PHARMA MAR, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 22.5,
-          "ahora": 18.2,
-          "delta": -4.3,
-          "deltaPct": -19.1,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 11.0,
-          "ahora": 13.7,
-          "delta": 2.7,
-          "deltaPct": 24.5,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 20.0,
-          "ahora": 8.0,
-          "delta": -12.0,
-          "deltaPct": -60.0,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": 24.8,
-          "ahora": 31.5,
-          "delta": 6.7,
-          "deltaPct": 27.0,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": 25.7,
-          "ahora": 28.8,
-          "delta": 3.1,
-          "deltaPct": 12.1,
-          "dir": "up",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": -2.74,
-          "ahora": -1.88,
-          "delta": 0.86,
-          "deltaPct": 31.4,
+          "antes": 3.47,
+          "ahora": 4.41,
+          "delta": 0.94,
+          "deltaPct": 27.1,
           "dir": "up",
           "unidad": "x"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": -12.0,
-          "ahora": 52.6,
-          "delta": 64.6,
-          "deltaPct": 538.3,
+          "antes": 2.1,
+          "ahora": 7.1,
+          "delta": 5.0,
+          "deltaPct": 238.1,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 3.22,
-          "ahora": 3.71,
-          "delta": 0.49,
-          "deltaPct": 15.2,
+          "antes": 1.75,
+          "ahora": 2.14,
+          "delta": 0.39,
+          "deltaPct": 22.3,
           "dir": "up",
           "unidad": ""
         }
@@ -319,146 +179,278 @@
       ]
     },
     {
-      "ticker": "ALNT",
-      "nombre": "ALANTRA PARTNERS, S.A.",
+      "ticker": "PSG",
+      "nombre": "PROSEGUR",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 16.2,
-          "ahora": 13.6,
-          "delta": -2.6,
-          "deltaPct": -16.0,
+          "antes": 12.9,
+          "ahora": 14.0,
+          "delta": 1.1,
+          "deltaPct": 8.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.01,
+          "ahora": 0.87,
+          "delta": -1.14,
+          "deltaPct": -56.7,
           "dir": "down",
           "unidad": ""
         },
         {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 5.37,
+          "ahora": 10.57,
+          "delta": 5.2,
+          "deltaPct": 96.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 36.0,
-          "ahora": 25.0,
-          "delta": -11.0,
-          "deltaPct": -30.6,
-          "dir": "down",
+          "antes": 58.0,
+          "ahora": 69.0,
+          "delta": 11.0,
+          "deltaPct": 19.0,
+          "dir": "up",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 89.3,
-          "ahora": 78.1,
-          "delta": -11.2,
-          "deltaPct": -12.5,
-          "dir": "down",
+          "antes": 69.3,
+          "ahora": 147.5,
+          "delta": 78.2,
+          "deltaPct": 112.8,
+          "dir": "up",
           "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 3.62,
+          "ahora": 3.23,
+          "delta": -0.39,
+          "deltaPct": -10.8,
+          "dir": "down",
+          "unidad": "x"
         },
         {
           "k": "crecBpa",
           "label": "Crec. BPA",
-          "antes": 19.9,
-          "ahora": 0.2,
-          "delta": -19.7,
-          "deltaPct": -99.0,
+          "antes": 4.1,
+          "ahora": -28.6,
+          "delta": -32.7,
+          "deltaPct": -797.6,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 8.0,
-          "ahora": -5.6,
-          "delta": -13.6,
-          "deltaPct": -170.0,
-          "dir": "down",
+          "antes": 8.9,
+          "ahora": 12.2,
+          "delta": 3.3,
+          "deltaPct": 37.1,
+          "dir": "up",
           "unidad": "%"
         },
         {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.56,
-          "ahora": 0.64,
-          "delta": 0.08,
-          "deltaPct": 14.3,
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.159,
+          "ahora": 0.324,
+          "delta": 0.165,
+          "deltaPct": 103.6,
           "dir": "up",
           "unidad": ""
         }
       ],
       "senales": [
         {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
+          "tipo": "payout",
+          "txt": "⚠️ Payout por encima del 80%"
         },
         {
           "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 3.3x el año anterior)"
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.1x el año anterior)"
         }
       ]
     },
     {
-      "ticker": "ENG",
-      "nombre": "ENAGAS,S.A.",
+      "ticker": "ADZ",
+      "nombre": "ADOLFO DOMINGUEZ, S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
+          "antes": 39.2,
+          "ahora": 150.0,
+          "delta": 110.8,
+          "deltaPct": 282.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
           "antes": 15.0,
-          "ahora": 13.0,
-          "delta": -2.0,
-          "deltaPct": -13.3,
+          "ahora": 12.5,
+          "delta": -2.5,
+          "deltaPct": -16.7,
           "dir": "down",
           "unidad": ""
         },
         {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 6.06,
-          "ahora": 5.66,
-          "delta": -0.4,
-          "deltaPct": -6.6,
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 3.25,
+          "ahora": 2.81,
+          "delta": -0.44,
+          "deltaPct": -13.5,
           "dir": "down",
-          "unidad": "%"
+          "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 71.0,
-          "ahora": 95.0,
-          "delta": 24.0,
-          "deltaPct": 33.8,
-          "dir": "up",
+          "antes": 94.0,
+          "ahora": 53.0,
+          "delta": -41.0,
+          "deltaPct": -43.6,
+          "dir": "down",
           "unidad": "%"
         },
         {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 90.9,
-          "ahora": 73.5,
-          "delta": -17.4,
-          "deltaPct": -19.1,
+          "k": "roe",
+          "label": "ROE",
+          "antes": 9.0,
+          "ahora": 2.2,
+          "delta": -6.8,
+          "deltaPct": -75.6,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": 5.27,
-          "ahora": 6.15,
-          "delta": 0.88,
-          "deltaPct": 16.7,
+          "antes": 5.85,
+          "ahora": 6.24,
+          "delta": 0.39,
+          "deltaPct": 6.7,
           "dir": "up",
           "unidad": "x"
         },
         {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -1.1,
+          "ahora": -11.4,
+          "delta": -10.3,
+          "deltaPct": -936.4,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
           "k": "bpa",
           "label": "BPA",
-          "antes": 1.1,
-          "ahora": 1.36,
-          "delta": 0.26,
-          "deltaPct": 23.6,
+          "antes": 0.18,
+          "ahora": 0.04,
+          "delta": -0.14,
+          "deltaPct": -77.8,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "AEDAS",
+      "nombre": "AEDAS HOMES, S.A",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 17.1,
+          "ahora": 12.8,
+          "delta": -4.3,
+          "deltaPct": -25.1,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 6.5,
+          "ahora": 9.1,
+          "delta": 2.6,
+          "deltaPct": 40.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": 7.0,
+          "ahora": 9.3,
+          "delta": 2.3,
+          "deltaPct": 32.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 2.51,
+          "ahora": 1.79,
+          "delta": -0.72,
+          "deltaPct": -28.7,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -68.4,
+          "ahora": 100.4,
+          "delta": 168.8,
+          "deltaPct": 246.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -38.6,
+          "ahora": 2.4,
+          "delta": 41.0,
+          "deltaPct": 106.2,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 1.39,
+          "ahora": 1.86,
+          "delta": 0.47,
+          "deltaPct": 33.8,
           "dir": "up",
           "unidad": ""
         }
@@ -471,60 +463,248 @@
         {
           "tipo": "bpa",
           "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        },
-        {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.5x el año anterior)"
         }
       ]
     },
     {
-      "ticker": "SAB",
-      "nombre": "BANCO DE SABADELL",
+      "ticker": "FER",
+      "nombre": "FERROVIAL N.V.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 17.9,
-          "ahora": 13.7,
-          "delta": -4.2,
-          "deltaPct": -23.5,
-          "dir": "down",
+          "antes": 32.5,
+          "ahora": 35.9,
+          "delta": 3.4,
+          "deltaPct": 10.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 44.1,
+          "ahora": 48.3,
+          "delta": 4.2,
+          "deltaPct": 9.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 6.39,
+          "ahora": 7.07,
+          "delta": 0.68,
+          "deltaPct": 10.6,
+          "dir": "up",
           "unidad": ""
         },
         {
           "k": "rpd",
           "label": "RPD",
-          "antes": 15.94,
-          "ahora": 16.59,
-          "delta": 0.65,
-          "deltaPct": 4.1,
+          "antes": 1.25,
+          "ahora": 2.62,
+          "delta": 1.37,
+          "deltaPct": 109.6,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 80.0,
-          "ahora": 66.0,
-          "delta": -14.0,
-          "deltaPct": -17.5,
+          "antes": 38.0,
+          "ahora": 64.0,
+          "delta": 26.0,
+          "deltaPct": 68.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 40.7,
+          "ahora": 94.2,
+          "delta": 53.5,
+          "deltaPct": 131.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.635,
+          "ahora": 1.47,
+          "delta": 0.835,
+          "deltaPct": 131.5,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "payout",
+          "txt": "⚠️ Payout por encima del 80%"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.8x el año anterior)"
+        }
+      ]
+    },
+    {
+      "ticker": "LDA",
+      "nombre": "LINEA DIRECTA ASEGURADORA, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 13.2,
+          "ahora": 14.4,
+          "delta": 1.2,
+          "deltaPct": 9.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 11.3,
+          "ahora": 12.4,
+          "delta": 1.1,
+          "deltaPct": 9.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 3.7,
+          "ahora": 4.95,
+          "delta": 1.25,
+          "deltaPct": 33.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 43.0,
+          "ahora": 80.0,
+          "delta": 37.0,
+          "deltaPct": 86.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 49.0,
+          "ahora": 71.6,
+          "delta": 22.6,
+          "deltaPct": 46.1,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 2.45,
+          "ahora": -0.54,
+          "delta": -2.99,
+          "deltaPct": -122.0,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.044,
+          "ahora": 0.064,
+          "delta": 0.02,
+          "deltaPct": 46.0,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "rpd",
+          "txt": "💰 RPD cruzó el 4%"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior)"
+        }
+      ]
+    },
+    {
+      "ticker": "NTH",
+      "nombre": "NATURHOUSE HEALTH, S.A",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 15.1,
+          "ahora": 13.5,
+          "delta": -1.6,
+          "deltaPct": -10.6,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 13.4,
+          "ahora": 11.9,
+          "delta": -1.5,
+          "deltaPct": -11.2,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 8.9,
+          "ahora": 7.96,
+          "delta": -0.94,
+          "deltaPct": -10.6,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 8.81,
+          "ahora": 12.32,
+          "delta": 3.51,
+          "deltaPct": 39.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 43.0,
+          "ahora": 7.0,
+          "delta": -36.0,
+          "deltaPct": -83.7,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 285.0,
-          "ahora": 228.0,
-          "delta": -57.0,
-          "deltaPct": -20.0,
-          "dir": "down",
+          "antes": 133.3,
+          "ahora": 166.7,
+          "delta": 33.4,
+          "deltaPct": 25.1,
+          "dir": "up",
           "unidad": "%"
         },
         {
-          "k": "bpa",
-          "label": "BPA",
+          "k": "div12m",
+          "label": "Div. 12m",
           "antes": 0.2,
           "ahora": 0.25,
           "delta": 0.05,
@@ -539,326 +719,72 @@
           "txt": "🟢 Más barata que hace un mes"
         },
         {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        },
-        {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.9x el año anterior)"
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
         }
       ]
     },
     {
-      "ticker": "SLR",
-      "nombre": "SOLARIA ENERGIA Y MEDIO AMBIENT",
+      "ticker": "EBROM",
+      "nombre": "EBRO MOTORS GROUP EV, S.A.",
       "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 11.8,
-          "ahora": 7.8,
-          "delta": -4.0,
-          "deltaPct": -33.9,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 9.7,
-          "ahora": 8.6,
-          "delta": -1.1,
-          "deltaPct": -11.3,
-          "dir": "down",
-          "unidad": ""
-        },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 2.61,
-          "ahora": 1.77,
-          "delta": -0.84,
-          "deltaPct": -32.2,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 32.0,
-          "ahora": 8.0,
-          "delta": -24.0,
-          "deltaPct": -75.0,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 1.39,
-          "ahora": 1.87,
-          "delta": 0.48,
-          "deltaPct": 34.5,
+          "antes": 10.52,
+          "ahora": 11.9,
+          "delta": 1.38,
+          "deltaPct": 13.1,
           "dir": "up",
           "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "GSJ",
-      "nombre": "GRUPO EMPRESARIAL SAN JOSE, S.A",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 10.6,
-          "ahora": 8.0,
-          "delta": -2.6,
-          "deltaPct": -24.5,
-          "dir": "down",
-          "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 29.0,
-          "ahora": 6.0,
-          "delta": -23.0,
-          "deltaPct": -79.3,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 25.7,
-          "ahora": 20.7,
-          "delta": -5.0,
-          "deltaPct": -19.5,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.7,
-          "ahora": 0.87,
-          "delta": 0.17,
-          "deltaPct": 24.3,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "GEST",
-      "nombre": "GESTAMP AUTOMOCION, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 9.1,
-          "ahora": 7.5,
-          "delta": -1.6,
-          "deltaPct": -17.6,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 36.0,
-          "ahora": 11.0,
-          "delta": -25.0,
-          "deltaPct": -69.4,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.33,
-          "ahora": 0.38,
-          "delta": 0.05,
-          "deltaPct": 15.2,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "RLIA",
-      "nombre": "REALIA BUSINESS, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 19.4,
-          "ahora": 13.1,
-          "delta": -6.3,
-          "deltaPct": -32.5,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 23.0,
-          "ahora": 13.0,
+          "antes": 30.0,
+          "ahora": 20.0,
           "delta": -10.0,
-          "deltaPct": -43.5,
+          "deltaPct": -33.3,
           "dir": "down",
           "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.05,
-          "ahora": 0.07,
-          "delta": 0.02,
-          "deltaPct": 40.0,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "REP",
-      "nombre": "REPSOL,  S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 9.6,
-          "ahora": 5.5,
-          "delta": -4.1,
-          "deltaPct": -42.7,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 7.8,
-          "ahora": 6.7,
-          "delta": -1.1,
-          "deltaPct": -14.1,
-          "dir": "down",
-          "unidad": ""
         },
         {
           "k": "roe",
           "label": "ROE",
-          "antes": 13.3,
-          "ahora": 21.1,
-          "delta": 7.8,
-          "deltaPct": 58.6,
+          "antes": -17.8,
+          "ahora": -3.5,
+          "delta": 14.3,
+          "deltaPct": 80.3,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "margenNeto",
           "label": "Margen neto",
-          "antes": 6.4,
-          "ahora": 9.4,
+          "antes": -4.1,
+          "ahora": -1.1,
           "delta": 3.0,
-          "deltaPct": 46.9,
+          "deltaPct": 73.2,
           "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 34.1,
-          "ahora": 18.7,
-          "delta": -15.4,
-          "deltaPct": -45.2,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 494.5,
-          "ahora": 422.4,
-          "delta": -72.1,
-          "deltaPct": -14.6,
-          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 35.5,
-          "ahora": 51.8,
-          "delta": 16.3,
-          "deltaPct": 45.9,
-          "dir": "up",
+          "antes": 870.8,
+          "ahora": 194.2,
+          "delta": -676.6,
+          "deltaPct": -77.7,
+          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 3.08,
-          "ahora": 5.63,
-          "delta": 2.55,
-          "deltaPct": 82.8,
+          "antes": -0.34,
+          "ahora": -0.13,
+          "delta": 0.21,
+          "deltaPct": 61.8,
           "dir": "up",
           "unidad": ""
         }
@@ -875,78 +801,134 @@
       ]
     },
     {
-      "ticker": "ACX",
-      "nombre": "ACERINOX, S.A.",
+      "ticker": "GRF",
+      "nombre": "GRIFOLS S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 78.3,
-          "ahora": 50.2,
-          "delta": -28.1,
-          "deltaPct": -35.9,
+          "antes": 16.6,
+          "ahora": 15.2,
+          "delta": -1.4,
+          "deltaPct": -8.4,
           "dir": "down",
           "unidad": ""
         },
         {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 2.03,
-          "ahora": 1.8,
-          "delta": -0.23,
-          "deltaPct": -11.3,
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 0.75,
+          "ahora": 2.15,
+          "delta": 1.4,
+          "deltaPct": 186.7,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 12.5,
+          "ahora": 32.7,
+          "delta": 20.2,
+          "deltaPct": 161.6,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 5.36,
+          "ahora": 5.04,
+          "delta": -0.32,
+          "deltaPct": -6.0,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -0.9,
+          "ahora": 9.4,
+          "delta": 10.3,
+          "deltaPct": 1144.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.082,
+          "ahora": 0.232,
+          "delta": 0.15,
+          "deltaPct": 182.0,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.5x el año anterior)"
+        }
+      ]
+    },
+    {
+      "ticker": "ACS",
+      "nombre": "ACS,ACTIVIDADES DE CONSTRUCCION",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 19.8,
+          "ahora": 17.7,
+          "delta": -2.1,
+          "deltaPct": -10.6,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 82.0,
-          "ahora": 67.0,
+          "antes": 28.0,
+          "ahora": 13.0,
           "delta": -15.0,
-          "deltaPct": -18.3,
+          "deltaPct": -53.6,
           "dir": "down",
           "unidad": "%"
         },
         {
-          "k": "roe",
-          "label": "ROE",
-          "antes": 1.5,
-          "ahora": 4.5,
-          "delta": 3.0,
-          "deltaPct": 200.0,
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 0.2,
+          "ahora": 1.02,
+          "delta": 0.82,
+          "deltaPct": 410.0,
           "dir": "up",
-          "unidad": "%"
+          "unidad": "x"
         },
         {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 281.8,
-          "ahora": 193.8,
-          "delta": -88.0,
-          "deltaPct": -31.2,
-          "dir": "down",
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": 5.0,
+          "ahora": 35.5,
+          "delta": 30.5,
+          "deltaPct": 610.0,
+          "dir": "up",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 5.2,
-          "ahora": 12.4,
+          "antes": 12.2,
+          "ahora": 19.4,
           "delta": 7.2,
-          "deltaPct": 138.5,
+          "deltaPct": 59.0,
           "dir": "up",
           "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.22,
-          "ahora": 0.32,
-          "delta": 0.1,
-          "deltaPct": 45.5,
-          "dir": "up",
-          "unidad": ""
         }
       ],
       "senales": [
@@ -955,84 +937,64 @@
           "txt": "🟢 Más barata que hace un mes"
         },
         {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
         }
       ]
     },
     {
-      "ticker": "BKT",
-      "nombre": "BANKINTER, S.A.",
+      "ticker": "CIRSA",
+      "nombre": "CIRSA ENTERPRISES, S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 13.1,
-          "ahora": 11.0,
-          "delta": -2.1,
-          "deltaPct": -16.0,
+          "antes": 25.4,
+          "ahora": 21.2,
+          "delta": -4.2,
+          "deltaPct": -16.5,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 11.0,
-          "ahora": 9.6,
-          "delta": -1.4,
-          "deltaPct": -12.7,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 2.15,
-          "ahora": 1.87,
-          "delta": -0.28,
-          "deltaPct": -13.0,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 3.84,
-          "ahora": 4.43,
-          "delta": 0.59,
-          "deltaPct": 15.4,
+          "antes": 9.5,
+          "ahora": 10.4,
+          "delta": 0.9,
+          "deltaPct": 9.5,
           "dir": "up",
-          "unidad": "%"
+          "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 80.0,
-          "ahora": 29.0,
-          "delta": -51.0,
-          "deltaPct": -63.7,
+          "antes": 78.0,
+          "ahora": 89.0,
+          "delta": 11.0,
+          "deltaPct": 14.1,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 62.5,
+          "ahora": 48.9,
+          "delta": -13.6,
+          "deltaPct": -21.8,
           "dir": "down",
           "unidad": "%"
         },
         {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 13.8,
-          "ahora": 10.0,
-          "delta": -3.8,
-          "deltaPct": -27.5,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 9.4,
-          "ahora": 5.5,
-          "delta": -3.9,
-          "deltaPct": -41.5,
-          "dir": "down",
-          "unidad": "%"
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.72,
+          "ahora": 0.92,
+          "delta": 0.2,
+          "deltaPct": 27.8,
+          "dir": "up",
+          "unidad": ""
         }
       ],
       "senales": [
@@ -1041,62 +1003,62 @@
           "txt": "🟢 Más barata que hace un mes"
         },
         {
-          "tipo": "rpd",
-          "txt": "💰 RPD cruzó el 4%"
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
         }
       ]
     },
     {
-      "ticker": "MVC",
-      "nombre": "METROVACESA, S.A.",
+      "ticker": "MTS",
+      "nombre": "ARCELORMITTAL SA",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 17.2,
-          "ahora": 27.8,
-          "delta": 10.6,
-          "deltaPct": 61.6,
+          "antes": 26.4,
+          "ahora": 47.7,
+          "delta": 21.3,
+          "deltaPct": 80.7,
           "dir": "up",
           "unidad": ""
         },
         {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 19.57,
-          "ahora": 18.63,
-          "delta": -0.94,
-          "deltaPct": -4.8,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 32.0,
-          "ahora": 43.0,
-          "delta": 11.0,
-          "deltaPct": 34.4,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
           "k": "payout",
           "label": "Payout",
-          "antes": 336.7,
-          "ahora": 517.9,
-          "delta": 181.2,
-          "deltaPct": 53.8,
+          "antes": 32.0,
+          "ahora": 46.8,
+          "delta": 14.8,
+          "deltaPct": 46.2,
           "dir": "up",
           "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 1.76,
+          "ahora": 2.08,
+          "delta": 0.32,
+          "deltaPct": 18.2,
+          "dir": "up",
+          "unidad": "x"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 0.6,
-          "ahora": 0.39,
-          "delta": -0.21,
-          "deltaPct": -35.0,
+          "antes": 2.03,
+          "ahora": 1.18,
+          "delta": -0.85,
+          "deltaPct": -41.9,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.649,
+          "ahora": 0.553,
+          "delta": -0.097,
+          "deltaPct": -14.9,
           "dir": "down",
           "unidad": ""
         }
@@ -1107,52 +1069,52 @@
           "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
         },
         {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.6x el año anterior)"
+          "tipo": "divcut",
+          "txt": "✂️ Dividendo 12m a la baja"
         }
       ]
     },
     {
-      "ticker": "AENA",
-      "nombre": "AENA, S.M.E., S.A.",
+      "ticker": "ACX",
+      "nombre": "ACERINOX, S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 17.2,
-          "ahora": 13.5,
-          "delta": -3.7,
-          "deltaPct": -21.5,
+          "antes": 50.2,
+          "ahora": 28.3,
+          "delta": -21.9,
+          "deltaPct": -43.6,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 53.0,
-          "ahora": 74.0,
-          "delta": 21.0,
-          "deltaPct": 39.6,
-          "dir": "up",
+          "antes": 67.0,
+          "ahora": 50.0,
+          "delta": -17.0,
+          "deltaPct": -25.4,
+          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 73.2,
-          "ahora": 54.2,
-          "delta": -19.0,
-          "deltaPct": -26.0,
+          "antes": 193.8,
+          "ahora": 117.0,
+          "delta": -76.8,
+          "deltaPct": -39.6,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 1.49,
-          "ahora": 2.01,
-          "delta": 0.52,
-          "deltaPct": 34.9,
+          "antes": 0.32,
+          "ahora": 0.53,
+          "delta": 0.21,
+          "deltaPct": 65.6,
           "dir": "up",
           "unidad": ""
         }
@@ -1169,104 +1131,48 @@
       ]
     },
     {
-      "ticker": "ALM",
-      "nombre": "ALMIRALL S.A.",
+      "ticker": "DESA",
+      "nombre": "DESARROLLOS ESPECIALES DE SISTE",
       "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 36.9,
-          "ahora": 32.1,
-          "delta": -4.8,
-          "deltaPct": -13.0,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 8.0,
-          "ahora": 19.0,
-          "delta": 11.0,
-          "deltaPct": 137.5,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 66.8,
-          "ahora": 56.7,
-          "delta": -10.1,
-          "deltaPct": -15.1,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.28,
-          "ahora": 0.33,
-          "delta": 0.05,
-          "deltaPct": 17.9,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "APAM",
-      "nombre": "APERAM",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 24.7,
-          "ahora": 19.6,
-          "delta": -5.1,
-          "deltaPct": -20.6,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 0.96,
-          "ahora": 0.76,
-          "delta": -0.2,
-          "deltaPct": -20.8,
-          "dir": "down",
-          "unidad": ""
-        },
         {
           "k": "rpd",
           "label": "RPD",
-          "antes": 4.62,
-          "ahora": 5.83,
-          "delta": 1.21,
-          "deltaPct": 26.2,
+          "antes": 4.97,
+          "ahora": 6.63,
+          "delta": 1.66,
+          "deltaPct": 33.4,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 58.0,
-          "ahora": 22.0,
-          "delta": -36.0,
-          "deltaPct": -62.1,
+          "antes": 52.0,
+          "ahora": 39.0,
+          "delta": -13.0,
+          "deltaPct": -25.0,
           "dir": "down",
           "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 49.1,
+          "ahora": 61.3,
+          "delta": 12.2,
+          "deltaPct": 24.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 1.124,
+          "ahora": 1.405,
+          "delta": 0.281,
+          "deltaPct": 25.0,
+          "dir": "up",
+          "unidad": ""
         }
       ],
       "senales": [
@@ -1281,48 +1187,104 @@
       ]
     },
     {
-      "ticker": "ART",
-      "nombre": "ARTECHE LANTEGI  ELKARTEA, S.A.",
+      "ticker": "EAT",
+      "nombre": "AMREST HOLDINGS, S.E.",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.26,
+          "ahora": 1.13,
+          "delta": -0.13,
+          "deltaPct": -10.3,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 3.23,
+          "ahora": 3.68,
+          "delta": 0.45,
+          "deltaPct": 13.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 1.5,
+          "ahora": -3.1,
+          "delta": -4.6,
+          "deltaPct": -306.7,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.02,
+          "ahora": -0.06,
+          "delta": -0.08,
+          "deltaPct": -400.0,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: BPA<=0 (payout/PER no fiables)"
+        }
+      ]
+    },
+    {
+      "ticker": "OHLA",
+      "nombre": "OBRASCON HUARTE LAIN, S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 45.6,
-          "ahora": 38.3,
-          "delta": -7.3,
-          "deltaPct": -16.0,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 25.4,
-          "ahora": 21.3,
-          "delta": -4.1,
-          "deltaPct": -16.1,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 13.18,
-          "ahora": 11.05,
-          "delta": -2.13,
-          "deltaPct": -16.2,
+          "antes": 34.9,
+          "ahora": 8.9,
+          "delta": -26.0,
+          "deltaPct": -74.5,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 67.0,
-          "ahora": 46.0,
-          "delta": -21.0,
-          "deltaPct": -31.3,
-          "dir": "down",
+          "antes": 12.0,
+          "ahora": 21.0,
+          "delta": 9.0,
+          "deltaPct": 75.0,
+          "dir": "up",
           "unidad": "%"
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 7.2,
+          "ahora": 10.0,
+          "delta": 2.8,
+          "deltaPct": 38.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.01,
+          "ahora": 0.04,
+          "delta": 0.03,
+          "deltaPct": 300.0,
+          "dir": "up",
+          "unidad": ""
         }
       ],
       "senales": [
@@ -1331,52 +1293,108 @@
           "txt": "🟢 Más barata que hace un mes"
         },
         {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.4x el año anterior)"
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
         }
       ]
     },
     {
-      "ticker": "COXG",
-      "nombre": "COX ABG GROUP, S.A.",
+      "ticker": "ROVI",
+      "nombre": "LABORATORIOS FARMACEUTICOS ROVI",
       "campos": [
         {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 7.1,
-          "ahora": 6.2,
-          "delta": -0.9,
-          "deltaPct": -12.7,
+          "k": "per",
+          "label": "PER",
+          "antes": 17.3,
+          "ahora": 15.6,
+          "delta": -1.7,
+          "deltaPct": -9.8,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 5.14,
-          "ahora": 4.55,
-          "delta": -0.59,
-          "deltaPct": -11.5,
+          "antes": 4.57,
+          "ahora": 4.18,
+          "delta": -0.39,
+          "deltaPct": -8.5,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 20.0,
+          "ahora": 26.4,
+          "delta": 6.4,
+          "deltaPct": 32.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 3.62,
+          "ahora": 4.08,
+          "delta": 0.46,
+          "deltaPct": 12.7,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "SNG",
+      "nombre": "SINGULAR PEOPLE S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 15.2,
+          "ahora": 12.3,
+          "delta": -2.9,
+          "deltaPct": -19.1,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.73,
+          "ahora": 1.5,
+          "delta": -0.23,
+          "deltaPct": -13.3,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 54.0,
-          "ahora": 31.0,
-          "delta": -23.0,
-          "deltaPct": -42.6,
-          "dir": "down",
+          "antes": 5.0,
+          "ahora": 17.0,
+          "delta": 12.0,
+          "deltaPct": 240.0,
+          "dir": "up",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": -0.69,
-          "ahora": -0.61,
-          "delta": 0.08,
-          "deltaPct": 11.6,
+          "antes": 0.11,
+          "ahora": 0.12,
+          "delta": 0.01,
+          "deltaPct": 9.1,
           "dir": "up",
           "unidad": ""
         }
@@ -1397,124 +1415,22 @@
       "nombre": "IBERPAPEL GESTION,S.A.",
       "campos": [
         {
-          "k": "per",
-          "label": "PER",
-          "antes": 1710.0,
-          "ahora": 810.0,
-          "delta": -900.0,
-          "deltaPct": -52.6,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
+          "k": "pos52sem",
+          "label": "Pos. 52s",
           "antes": 0.0,
-          "ahora": -2.6,
-          "delta": -2.6,
+          "ahora": 15.0,
+          "delta": 15.0,
           "deltaPct": null,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 8600.0,
-          "ahora": 4300.0,
-          "delta": -4300.0,
-          "deltaPct": -50.0,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.01,
-          "ahora": 0.02,
-          "delta": 0.01,
-          "deltaPct": 100.0,
           "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "ACS",
-      "nombre": "ACS,ACTIVIDADES DE CONSTRUCCION",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 24.0,
-          "ahora": 19.8,
-          "delta": -4.2,
-          "deltaPct": -17.5,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 61.0,
-          "ahora": 50.7,
-          "delta": -10.3,
-          "deltaPct": -16.9,
-          "dir": "down",
           "unidad": "%"
         },
         {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 3.81,
-          "ahora": 4.58,
-          "delta": 0.77,
-          "deltaPct": 20.2,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "ADX",
-      "nombre": "AUDAX RENOVABLES, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 55.8,
-          "ahora": 34.3,
-          "delta": -21.5,
-          "deltaPct": -38.5,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 168.5,
-          "ahora": 112.3,
-          "delta": -56.2,
-          "deltaPct": -33.4,
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 20.6,
+          "ahora": 14.4,
+          "delta": -6.2,
+          "deltaPct": -30.1,
           "dir": "down",
           "unidad": "%"
         },
@@ -1522,147 +1438,9 @@
           "k": "bpa",
           "label": "BPA",
           "antes": 0.02,
-          "ahora": 0.03,
-          "delta": 0.01,
-          "deltaPct": 50.0,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "ANE",
-      "nombre": "CORPORACI...N ACCIONA ENERG...A",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 44.3,
-          "ahora": 36.8,
-          "delta": -7.5,
-          "deltaPct": -16.9,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 49.0,
-          "ahora": 31.0,
-          "delta": -18.0,
-          "deltaPct": -36.7,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.5,
-          "ahora": 0.57,
-          "delta": 0.07,
-          "deltaPct": 14.0,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "ARM",
-      "nombre": "ARIMA REAL ESTATE SOCIMI, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 12.1,
-          "ahora": 10.6,
-          "delta": -1.5,
-          "deltaPct": -12.4,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 76.9,
-          "ahora": 66.5,
-          "delta": -10.4,
-          "deltaPct": -13.5,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 1.09,
-          "ahora": 1.26,
-          "delta": 0.17,
-          "deltaPct": 15.6,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "MCM",
-      "nombre": "MIQUEL Y COSTAS & MIQUEL, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 0.0,
-          "ahora": 13.0,
-          "delta": 13.0,
-          "deltaPct": null,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 1.05,
-          "ahora": 0.87,
-          "delta": -0.18,
-          "deltaPct": -17.1,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "div12m",
-          "label": "Div. 12m",
-          "antes": 0.496,
-          "ahora": 0.414,
-          "delta": -0.081,
-          "deltaPct": -16.4,
+          "ahora": -0.52,
+          "delta": -0.54,
+          "deltaPct": -2700.0,
           "dir": "down",
           "unidad": ""
         }
@@ -1673,42 +1451,78 @@
           "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
         },
         {
-          "tipo": "divcut",
-          "txt": "✂️ Dividendo 12m a la baja"
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: BPA<=0 (payout/PER no fiables)"
         }
       ]
     },
     {
-      "ticker": "TUB",
-      "nombre": "TUBACEX, S.A.",
+      "ticker": "IDR",
+      "nombre": "INDRA SISTEMAS S.A., SERIE A",
       "campos": [
         {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 13.2,
-          "ahora": 11.4,
-          "delta": -1.8,
-          "deltaPct": -13.6,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.21,
-          "ahora": 1.1,
-          "delta": -0.11,
-          "deltaPct": -9.1,
+          "k": "per",
+          "label": "PER",
+          "antes": 21.7,
+          "ahora": 18.3,
+          "delta": -3.4,
+          "deltaPct": -15.7,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 35.0,
-          "ahora": 15.0,
-          "delta": -20.0,
-          "deltaPct": -57.1,
+          "antes": 90.0,
+          "ahora": 73.0,
+          "delta": -17.0,
+          "deltaPct": -18.9,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 2.95,
+          "ahora": 3.28,
+          "delta": 0.33,
+          "deltaPct": 11.2,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "ANA",
+      "nombre": "ACCIONA, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 19.4,
+          "ahora": 16.7,
+          "delta": -2.7,
+          "deltaPct": -13.9,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 32.0,
+          "ahora": 16.0,
+          "delta": -16.0,
+          "deltaPct": -50.0,
           "dir": "down",
           "unidad": "%"
         }
@@ -1725,596 +1539,445 @@
       ]
     },
     {
+      "ticker": "ATRY",
+      "nombre": "ATRYS HEALTH, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 17.0,
+          "ahora": 18.8,
+          "delta": 1.8,
+          "deltaPct": 10.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 29.0,
+          "ahora": 9.0,
+          "delta": -20.0,
+          "deltaPct": -69.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
+        }
+      ]
+    },
+    {
+      "ticker": "GAM",
+      "nombre": "GENERAL DE ALQUILER DE MAQUINAR",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 9.6,
+          "ahora": 8.7,
+          "delta": -0.9,
+          "deltaPct": -9.4,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 20.0,
+          "ahora": 5.0,
+          "delta": -15.0,
+          "deltaPct": -75.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
+        }
+      ]
+    },
+    {
+      "ticker": "CLR",
+      "nombre": "CLERHP ESTRUCTURAS, S.A.",
+      "campos": [
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.15,
+          "ahora": -0.07,
+          "delta": -0.22,
+          "deltaPct": -146.7,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: BPA<=0 (payout/PER no fiables)"
+        }
+      ]
+    },
+    {
+      "ticker": "LGT",
+      "nombre": "LINGOTES ESPECIALES, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 35.0,
+          "ahora": 14.0,
+          "delta": -21.0,
+          "deltaPct": -60.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
+        }
+      ]
+    },
+    {
+      "ticker": "VIS",
+      "nombre": "VISCOFAN, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 26.0,
+          "ahora": 16.0,
+          "delta": -10.0,
+          "deltaPct": -38.5,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        },
+        {
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
+        }
+      ]
+    },
+    {
+      "ticker": "TRG",
+      "nombre": "TUBOS REUNIDOS S.A.",
+      "campos": [],
+      "senales": [
+        {
+          "tipo": "min52",
+          "txt": "📉 Entró en mínimos de 52 semanas"
+        },
+        {
+          "tipo": "flag",
+          "txt": "🚩 Nueva alerta: BPA<=0 (payout/PER no fiables)"
+        }
+      ]
+    },
+    {
+      "ticker": "EDR",
+      "nombre": "EDREAMS ODIGEO, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 13.9,
+          "ahora": 19.2,
+          "delta": 5.3,
+          "deltaPct": 38.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 16.8,
+          "ahora": 14.1,
+          "delta": -2.7,
+          "deltaPct": -16.1,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.99,
+          "ahora": 1.77,
+          "delta": -0.22,
+          "deltaPct": -11.1,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 15.5,
+          "ahora": 9.8,
+          "delta": -5.7,
+          "deltaPct": -36.8,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": 5.9,
+          "ahora": 3.7,
+          "delta": -2.2,
+          "deltaPct": -37.3,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 3.85,
+          "ahora": 4.76,
+          "delta": 0.91,
+          "deltaPct": 23.6,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -98.1,
+          "ahora": -81.7,
+          "delta": 16.4,
+          "deltaPct": 16.7,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -4.1,
+          "ahora": 4.8,
+          "delta": 8.9,
+          "deltaPct": 217.1,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.34,
+          "ahora": 0.22,
+          "delta": -0.12,
+          "deltaPct": -35.3,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
       "ticker": "IAG",
       "nombre": "INTL CONSOLIDATED AIRLINES GROU",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 8.0,
-          "ahora": 7.3,
-          "delta": -0.7,
-          "deltaPct": -8.8,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 68.0,
-          "ahora": 53.0,
-          "delta": -15.0,
-          "deltaPct": -22.1,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        },
-        {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior)"
-        }
-      ]
-    },
-    {
-      "ticker": "CABK",
-      "nombre": "CAIXABANK, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 14.7,
-          "ahora": 13.0,
-          "delta": -1.7,
-          "deltaPct": -11.6,
-          "dir": "down",
+          "antes": 7.3,
+          "ahora": 8.3,
+          "delta": 1.0,
+          "deltaPct": 13.7,
+          "dir": "up",
           "unidad": ""
         },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 11.3,
-          "ahora": 10.3,
-          "delta": -1.0,
-          "deltaPct": -8.8,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 2.23,
-          "ahora": 2.01,
-          "delta": -0.22,
-          "deltaPct": -9.9,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 4.04,
-          "ahora": 4.46,
-          "delta": 0.42,
-          "deltaPct": 10.4,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 76.0,
-          "ahora": 49.0,
-          "delta": -27.0,
-          "deltaPct": -35.5,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 11.6,
-          "ahora": 23.3,
-          "delta": 11.7,
-          "deltaPct": 100.9,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 12.6,
-          "ahora": 7.7,
-          "delta": -4.9,
-          "deltaPct": -38.9,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "LLN",
-      "nombre": "LLEIDANETWORKS SERVEIS TELEMATI",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 11.5,
-          "ahora": 23.1,
-          "delta": 11.6,
-          "deltaPct": 100.9,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": 25.9,
-          "ahora": 12.8,
-          "delta": -13.1,
-          "deltaPct": -50.6,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": 6.1,
-          "ahora": 3.8,
-          "delta": -2.3,
-          "deltaPct": -37.7,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "dnEbitda",
-          "label": "DN/EBITDA",
-          "antes": 2.2,
-          "ahora": 4.73,
-          "delta": 2.53,
-          "deltaPct": 115.0,
-          "dir": "up",
-          "unidad": "x"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": -38.8,
-          "ahora": -61.2,
-          "delta": -22.4,
-          "deltaPct": -57.7,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": -2.6,
-          "ahora": -8.9,
-          "delta": -6.3,
-          "deltaPct": -242.3,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.08,
-          "ahora": 0.04,
-          "delta": -0.04,
-          "deltaPct": -50.0,
-          "dir": "down",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "SAN",
-      "nombre": "BANCO SANTANDER S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 14.0,
-          "ahora": 11.1,
-          "delta": -2.9,
-          "deltaPct": -20.7,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 9.6,
-          "ahora": 8.1,
-          "delta": -1.5,
-          "deltaPct": -15.6,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.59,
-          "ahora": 1.44,
-          "delta": -0.15,
-          "deltaPct": -9.4,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 1.98,
-          "ahora": 2.49,
-          "delta": 0.51,
-          "deltaPct": 25.8,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 81.0,
-          "ahora": 33.0,
-          "delta": -48.0,
-          "deltaPct": -59.3,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 8.7,
-          "ahora": 5.2,
-          "delta": -3.5,
-          "deltaPct": -40.2,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "div12m",
-          "label": "Div. 12m",
-          "antes": 0.24,
-          "ahora": 0.252,
-          "delta": 0.012,
-          "deltaPct": 5.0,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "ECO",
-      "nombre": "ECOENER, S.A.",
-      "campos": [
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.61,
-          "ahora": 1.36,
-          "delta": -0.25,
-          "deltaPct": -15.5,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
           "antes": 6.4,
-          "ahora": 4.4,
-          "delta": -2.0,
-          "deltaPct": -31.2,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "dnEbitda",
-          "label": "DN/EBITDA",
-          "antes": 16.36,
-          "ahora": 13.33,
-          "delta": -3.03,
-          "deltaPct": -18.5,
-          "dir": "down",
-          "unidad": "x"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": -81.4,
-          "ahora": -33.6,
-          "delta": 47.8,
-          "deltaPct": 58.7,
+          "ahora": 7.2,
+          "delta": 0.8,
+          "deltaPct": 12.5,
           "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 4.7,
-          "ahora": 28.7,
-          "delta": 24.0,
-          "deltaPct": 510.6,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": 0.08,
-          "ahora": 0.07,
-          "delta": -0.01,
-          "deltaPct": -12.5,
-          "dir": "down",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "CEV",
-      "nombre": "CEV.MC,0P0000A5U9,0",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 6.3,
-          "ahora": 5.5,
-          "delta": -0.8,
-          "deltaPct": -12.7,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 16.3,
-          "ahora": 14.3,
-          "delta": -2.0,
-          "deltaPct": -12.3,
-          "dir": "down",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 0.49,
-          "ahora": 0.43,
-          "delta": -0.06,
-          "deltaPct": -12.2,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 2.69,
-          "ahora": 3.07,
-          "delta": 0.38,
-          "deltaPct": 14.1,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 51.0,
-          "ahora": 23.0,
-          "delta": -28.0,
-          "deltaPct": -54.9,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "ENC",
-      "nombre": "ENCE ENERGIA Y CELULOSA, S.A.",
-      "campos": [
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": -12.8,
-          "ahora": -8.1,
-          "delta": 4.7,
-          "deltaPct": 36.7,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": -8.8,
-          "ahora": -5.4,
-          "delta": 3.4,
-          "deltaPct": 38.6,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "dnEbitda",
-          "label": "DN/EBITDA",
-          "antes": 21.77,
-          "ahora": 6.36,
-          "delta": -15.41,
-          "deltaPct": -70.8,
-          "dir": "down",
-          "unidad": "x"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 3.1,
-          "ahora": 19.1,
-          "delta": 16.0,
-          "deltaPct": 516.1,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": -0.26,
-          "ahora": -0.16,
-          "delta": 0.1,
-          "deltaPct": 38.5,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "GIGA",
-      "nombre": "GIGAS HOSTING, S.A.",
-      "campos": [
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.11,
-          "ahora": 1.01,
-          "delta": -0.1,
-          "deltaPct": -9.0,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": -30.0,
-          "ahora": -24.3,
-          "delta": 5.7,
-          "deltaPct": 19.0,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": -13.7,
-          "ahora": -11.4,
-          "delta": 2.3,
-          "deltaPct": 16.8,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "dnEbitda",
-          "label": "DN/EBITDA",
-          "antes": 5.71,
-          "ahora": 3.76,
-          "delta": -1.95,
-          "deltaPct": -34.2,
-          "dir": "down",
-          "unidad": "x"
-        },
-        {
-          "k": "bpa",
-          "label": "BPA",
-          "antes": -0.85,
-          "ahora": -0.66,
-          "delta": 0.19,
-          "deltaPct": 22.4,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
-        }
-      ]
-    },
-    {
-      "ticker": "HOME",
-      "nombre": "NEINOR HOMES, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 10.6,
-          "ahora": 12.8,
-          "delta": 2.2,
-          "deltaPct": 20.8,
+          "antes": 2.48,
+          "ahora": 2.77,
+          "delta": 0.29,
+          "deltaPct": 11.7,
           "dir": "up",
           "unidad": ""
         },
         {
           "k": "rpd",
           "label": "RPD",
-          "antes": 10.4,
-          "ahora": 10.08,
-          "delta": -0.32,
-          "deltaPct": -3.1,
+          "antes": 2.03,
+          "ahora": 0.92,
+          "delta": -1.11,
+          "deltaPct": -54.7,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 31.0,
-          "ahora": 39.0,
-          "delta": 8.0,
-          "deltaPct": 25.8,
+          "antes": 53.0,
+          "ahora": 84.0,
+          "delta": 31.0,
+          "deltaPct": 58.5,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "payout",
           "label": "Payout",
-          "antes": 110.5,
-          "ahora": 128.7,
-          "delta": 18.2,
-          "deltaPct": 16.5,
+          "antes": 14.8,
+          "ahora": 7.7,
+          "delta": -7.1,
+          "deltaPct": -48.0,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -30.4,
+          "ahora": -5.0,
+          "delta": 25.4,
+          "deltaPct": 83.6,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 0.2,
+          "ahora": 4.5,
+          "delta": 4.3,
+          "deltaPct": 2150.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.098,
+          "ahora": 0.05,
+          "delta": -0.048,
+          "deltaPct": -49.0,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "divcut",
+          "txt": "✂️ Dividendo 12m a la baja"
+        }
+      ]
+    },
+    {
+      "ticker": "CASH",
+      "nombre": "PROSEGUR CASH, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 8.3,
+          "ahora": 11.1,
+          "delta": 2.8,
+          "deltaPct": 33.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 42.0,
+          "ahora": 61.0,
+          "delta": 19.0,
+          "deltaPct": 45.2,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 43.9,
+          "ahora": 40.3,
+          "delta": -3.6,
+          "deltaPct": -8.2,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 53.0,
+          "ahora": 70.7,
+          "delta": 17.7,
+          "deltaPct": 33.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 2.27,
+          "ahora": 2.68,
+          "delta": 0.41,
+          "deltaPct": 18.1,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -64.5,
+          "ahora": -2.2,
+          "delta": 62.3,
+          "deltaPct": 96.6,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 1.55,
-          "ahora": 1.33,
-          "delta": -0.22,
-          "deltaPct": -14.2,
+          "antes": 0.08,
+          "ahora": 0.06,
+          "delta": -0.02,
+          "deltaPct": -25.0,
           "dir": "down",
           "unidad": ""
         }
@@ -2327,118 +1990,426 @@
       ]
     },
     {
-      "ticker": "IDR",
-      "nombre": "INDRA SISTEMAS S.A., SERIE A",
+      "ticker": "RJF",
+      "nombre": "LABORATORIO REIG JOFRE, S.A.",
       "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 32.2,
+          "ahora": 53.0,
+          "delta": 20.8,
+          "deltaPct": 64.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 21.5,
+          "ahora": 53.0,
+          "delta": 31.5,
+          "deltaPct": 146.5,
+          "dir": "up",
+          "unidad": ""
+        },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 74.0,
-          "ahora": 90.0,
-          "delta": 16.0,
-          "deltaPct": 21.6,
+          "antes": 41.0,
+          "ahora": 53.0,
+          "delta": 12.0,
+          "deltaPct": 29.3,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 30.0,
+          "ahora": 48.0,
+          "delta": 18.0,
+          "deltaPct": 60.0,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": -1.84,
-          "ahora": -1.44,
-          "delta": 0.4,
-          "deltaPct": 21.7,
+          "antes": 4.33,
+          "ahora": 6.39,
+          "delta": 2.06,
+          "deltaPct": 47.6,
           "dir": "up",
           "unidad": "x"
         },
         {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": -6.9,
-          "ahora": 77.9,
-          "delta": 84.8,
-          "deltaPct": 1229.0,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 44.9,
-          "ahora": 22.7,
-          "delta": -22.2,
-          "deltaPct": -49.4,
+          "antes": 1.1,
+          "ahora": -2.8,
+          "delta": -3.9,
+          "deltaPct": -354.5,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 2.51,
-          "ahora": 2.95,
-          "delta": 0.44,
-          "deltaPct": 17.5,
-          "dir": "up",
+          "antes": 0.08,
+          "ahora": 0.05,
+          "delta": -0.03,
+          "deltaPct": -37.5,
+          "dir": "down",
           "unidad": ""
         }
       ],
       "senales": [
         {
           "tipo": "bpa",
-          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
         }
       ]
     },
     {
-      "ticker": "RIO",
-      "nombre": "BODEGAS RIOJANAS,S.A.",
+      "ticker": "VYT",
+      "nombre": "VYTRUS BIOTECH, S.A.",
       "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 26.2,
+          "ahora": 23.3,
+          "delta": -2.9,
+          "deltaPct": -11.1,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 18.4,
+          "ahora": 16.4,
+          "delta": -2.0,
+          "deltaPct": -10.9,
+          "dir": "down",
+          "unidad": ""
+        },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 0.33,
-          "ahora": 1.02,
-          "delta": 0.69,
-          "deltaPct": 209.1,
-          "dir": "up",
+          "antes": 10.43,
+          "ahora": 7.41,
+          "delta": -3.02,
+          "deltaPct": -29.0,
+          "dir": "down",
           "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 56.0,
+          "ahora": 39.0,
+          "delta": -17.0,
+          "deltaPct": -30.4,
+          "dir": "down",
+          "unidad": "%"
         },
         {
           "k": "roe",
           "label": "ROE",
-          "antes": -28.2,
-          "ahora": -83.4,
-          "delta": -55.2,
-          "deltaPct": -195.7,
+          "antes": 32.9,
+          "ahora": 36.8,
+          "delta": 3.9,
+          "deltaPct": 11.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": 29.9,
+          "ahora": 40.3,
+          "delta": 10.4,
+          "deltaPct": 34.8,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 52.6,
+          "ahora": 37.1,
+          "delta": -15.5,
+          "deltaPct": -29.5,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "MEL",
+      "nombre": "MELIA HOTELS INTERNATIONAL, S.A",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 13.5,
+          "ahora": 17.1,
+          "delta": 3.6,
+          "deltaPct": 26.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 12.5,
+          "ahora": 13.9,
+          "delta": 1.4,
+          "deltaPct": 11.2,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.64,
+          "ahora": 2.96,
+          "delta": 0.32,
+          "deltaPct": 12.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 60.0,
+          "ahora": 81.0,
+          "delta": 21.0,
+          "deltaPct": 35.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 4.06,
+          "ahora": 4.58,
+          "delta": 0.52,
+          "deltaPct": 12.8,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.76,
+          "ahora": 0.67,
+          "delta": -0.09,
+          "deltaPct": -11.8,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "NAT",
+      "nombre": "NATAC NATURAL INGREDIENTS, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 20.2,
+          "ahora": 22.6,
+          "delta": 2.4,
+          "deltaPct": 11.9,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 19.0,
+          "ahora": 9.0,
+          "delta": -10.0,
+          "deltaPct": -52.6,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": 2.4,
+          "ahora": -0.3,
+          "delta": -2.7,
+          "deltaPct": -112.5,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "margenNeto",
           "label": "Margen neto",
-          "antes": -33.4,
-          "ahora": -77.8,
-          "delta": -44.4,
-          "deltaPct": -132.9,
+          "antes": 2.2,
+          "ahora": -0.3,
+          "delta": -2.5,
+          "deltaPct": -113.6,
           "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 7.73,
+          "ahora": 12.09,
+          "delta": 4.36,
+          "deltaPct": 56.4,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 95.3,
+          "ahora": -10.9,
+          "delta": -106.2,
+          "deltaPct": -111.4,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "BBVA",
+      "nombre": "BANCO BILBAO VIZCAYA ARGENTARIA",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 10.7,
+          "ahora": 11.7,
+          "delta": 1.0,
+          "deltaPct": 9.3,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 6.13,
+          "ahora": 4.36,
+          "delta": -1.77,
+          "deltaPct": -28.9,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 47.0,
+          "ahora": 60.0,
+          "delta": 13.0,
+          "deltaPct": 27.7,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "payout",
+          "label": "Payout",
+          "antes": 65.8,
+          "ahora": 50.8,
+          "delta": -15.0,
+          "deltaPct": -22.8,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 1.29,
+          "ahora": 0.97,
+          "delta": -0.32,
+          "deltaPct": -24.8,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "divcut",
+          "txt": "✂️ Dividendo 12m a la baja"
+        }
+      ]
+    },
+    {
+      "ticker": "GEST",
+      "nombre": "GESTAMP AUTOMOCION, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 7.5,
+          "ahora": 9.2,
+          "delta": 1.7,
+          "deltaPct": 22.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 6.1,
+          "ahora": 6.7,
+          "delta": 0.6,
+          "deltaPct": 9.8,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 11.0,
+          "ahora": 45.0,
+          "delta": 34.0,
+          "deltaPct": 309.1,
+          "dir": "up",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": -18.1,
-          "ahora": -29.3,
-          "delta": -11.2,
-          "deltaPct": -61.9,
+          "antes": 3.5,
+          "ahora": -0.1,
+          "delta": -3.6,
+          "deltaPct": -102.9,
           "dir": "down",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": -1.79,
-          "ahora": -1.95,
-          "delta": -0.16,
-          "deltaPct": -8.9,
+          "antes": 0.38,
+          "ahora": 0.33,
+          "delta": -0.05,
+          "deltaPct": -13.2,
           "dir": "down",
           "unidad": ""
         }
@@ -2457,92 +2428,50 @@
         {
           "k": "per",
           "label": "PER",
-          "antes": 16.4,
-          "ahora": 14.3,
-          "delta": -2.1,
-          "deltaPct": -12.8,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 14.1,
-          "ahora": 12.5,
-          "delta": -1.6,
-          "deltaPct": -11.3,
+          "antes": 14.3,
+          "ahora": 11.6,
+          "delta": -2.7,
+          "deltaPct": -18.9,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 4.85,
-          "ahora": 3.48,
-          "delta": -1.37,
-          "deltaPct": -28.2,
+          "antes": 3.48,
+          "ahora": 2.8,
+          "delta": -0.68,
+          "deltaPct": -19.5,
           "dir": "down",
           "unidad": ""
         },
         {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 13.0,
-          "ahora": 5.0,
-          "delta": -8.0,
-          "deltaPct": -61.5,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "LDA",
-      "nombre": "LINEA DIRECTA ASEGURADORA, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 58.0,
-          "ahora": 43.0,
-          "delta": -15.0,
-          "deltaPct": -25.9,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
           "k": "roe",
           "label": "ROE",
-          "antes": 23.3,
-          "ahora": 25.6,
-          "delta": 2.3,
-          "deltaPct": 9.9,
-          "dir": "up",
+          "antes": 27.7,
+          "ahora": 24.9,
+          "delta": -2.8,
+          "deltaPct": -10.1,
+          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": -0.61,
-          "ahora": 2.45,
-          "delta": 3.06,
-          "deltaPct": 501.6,
+          "antes": 5.31,
+          "ahora": 6.31,
+          "delta": 1.0,
+          "deltaPct": 18.8,
           "dir": "up",
           "unidad": "x"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 16.0,
-          "ahora": 12.6,
-          "delta": -3.4,
-          "deltaPct": -21.3,
+          "antes": 134.6,
+          "ahora": -68.2,
+          "delta": -202.8,
+          "deltaPct": -150.7,
           "dir": "down",
           "unidad": "%"
         }
@@ -2555,46 +2484,212 @@
       ]
     },
     {
-      "ticker": "UNI",
-      "nombre": "UNICAJA BANCO, S.A.",
+      "ticker": "TUB",
+      "nombre": "TUBACEX, S.A.",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.1,
+          "ahora": 1.19,
+          "delta": 0.09,
+          "deltaPct": 8.2,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 15.0,
+          "ahora": 29.0,
+          "delta": 14.0,
+          "deltaPct": 93.3,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "roe",
+          "label": "ROE",
+          "antes": -9.8,
+          "ahora": -12.0,
+          "delta": -2.2,
+          "deltaPct": -22.4,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 10.71,
+          "ahora": 16.9,
+          "delta": 6.19,
+          "deltaPct": 57.8,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": -0.37,
+          "ahora": -0.43,
+          "delta": -0.06,
+          "deltaPct": -16.2,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "CAF",
+      "nombre": "CONSTRUCCIONES Y AUXILIAR DE FE",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 13.9,
-          "ahora": 12.2,
+          "antes": 15.0,
+          "ahora": 13.5,
+          "delta": -1.5,
+          "deltaPct": -10.0,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.51,
+          "ahora": 2.25,
+          "delta": -0.26,
+          "deltaPct": -10.4,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 80.0,
+          "ahora": 53.0,
+          "delta": -27.0,
+          "deltaPct": -33.8,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 29.7,
+          "ahora": 13.2,
+          "delta": -16.5,
+          "deltaPct": -55.6,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "LLYC",
+      "nombre": "LLORENTE Y CUENCA, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 10.2,
+          "ahora": 12.3,
+          "delta": 2.1,
+          "deltaPct": 20.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 8.1,
+          "ahora": 5.6,
+          "delta": -2.5,
+          "deltaPct": -30.9,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.76,
+          "ahora": 1.21,
+          "delta": -0.55,
+          "deltaPct": -31.2,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": 0.42,
+          "ahora": 0.24,
+          "delta": -0.18,
+          "deltaPct": -42.9,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "OLE",
+      "nombre": "DEOLEO, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 8.5,
+          "ahora": 6.8,
           "delta": -1.7,
-          "deltaPct": -12.2,
+          "deltaPct": -20.0,
           "dir": "down",
           "unidad": ""
         },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 12.6,
-          "ahora": 11.3,
-          "delta": -1.3,
-          "deltaPct": -10.3,
+          "antes": 13.6,
+          "ahora": 10.8,
+          "delta": -2.8,
+          "deltaPct": -20.6,
           "dir": "down",
           "unidad": ""
         },
         {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 5.49,
-          "ahora": 6.03,
-          "delta": 0.54,
-          "deltaPct": 9.8,
-          "dir": "up",
-          "unidad": "%"
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 0.75,
+          "ahora": 0.6,
+          "delta": -0.15,
+          "deltaPct": -20.0,
+          "dir": "down",
+          "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 86.0,
-          "ahora": 62.0,
-          "delta": -24.0,
-          "deltaPct": -27.9,
+          "antes": 51.0,
+          "ahora": 29.0,
+          "delta": -22.0,
+          "deltaPct": -43.1,
           "dir": "down",
           "unidad": "%"
         }
@@ -2613,30 +2708,30 @@
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 1.27,
-          "ahora": 1.48,
-          "delta": 0.21,
-          "deltaPct": 16.5,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 3.35,
-          "ahora": 2.87,
-          "delta": -0.48,
-          "deltaPct": -14.3,
+          "antes": 1.48,
+          "ahora": 1.28,
+          "delta": -0.2,
+          "deltaPct": -13.5,
           "dir": "down",
-          "unidad": "%"
+          "unidad": ""
         },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 3.0,
-          "ahora": 39.0,
-          "delta": 36.0,
-          "deltaPct": 1200.0,
+          "antes": 39.0,
+          "ahora": 31.0,
+          "delta": -8.0,
+          "deltaPct": -20.5,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 15.5,
+          "ahora": 30.1,
+          "delta": 14.6,
+          "deltaPct": 94.2,
           "dir": "up",
           "unidad": "%"
         }
@@ -2644,85 +2739,127 @@
       "senales": [
         {
           "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 11.9x el año anterior)"
+          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 44.8x el año anterior)"
         }
       ]
     },
     {
-      "ticker": "MAP",
-      "nombre": "MAPFRE, S.A.",
+      "ticker": "FDR",
+      "nombre": "FLUIDRA, S.A.",
       "campos": [
         {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 61.0,
-          "ahora": 43.0,
-          "delta": -18.0,
-          "deltaPct": -29.5,
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 3.32,
+          "ahora": 1.72,
+          "delta": -1.6,
+          "deltaPct": -48.2,
           "dir": "down",
           "unidad": "%"
         },
         {
-          "k": "dnEbitda",
-          "label": "DN/EBITDA",
-          "antes": -4.69,
-          "ahora": 0.22,
-          "delta": 4.91,
-          "deltaPct": 104.7,
-          "dir": "up",
-          "unidad": "x"
+          "k": "payout",
+          "label": "Payout",
+          "antes": 70.5,
+          "ahora": 36.4,
+          "delta": -34.1,
+          "deltaPct": -48.4,
+          "dir": "down",
+          "unidad": "%"
         },
         {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 15.1,
-          "ahora": 43.1,
-          "delta": 28.0,
-          "deltaPct": 185.4,
-          "dir": "up",
-          "unidad": "%"
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.62,
+          "ahora": 0.32,
+          "delta": -0.3,
+          "deltaPct": -48.4,
+          "dir": "down",
+          "unidad": ""
         }
       ],
       "senales": [
         {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
+          "tipo": "divcut",
+          "txt": "✂️ Dividendo 12m a la baja"
         }
       ]
     },
     {
-      "ticker": "MTS",
-      "nombre": "ARCELORMITTAL SA",
+      "ticker": "GGR",
+      "nombre": "GREENING GROUP GLOBAL, S.A.",
       "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 4.57,
+          "ahora": 1.68,
+          "delta": -2.89,
+          "deltaPct": -63.2,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": -8.0,
+          "ahora": -40.3,
+          "delta": -32.3,
+          "deltaPct": -403.7,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": -0.34,
+          "ahora": -1.06,
+          "delta": -0.72,
+          "deltaPct": -211.8,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▼ (¿resultados nuevos?)"
+        }
+      ]
+    },
+    {
+      "ticker": "PHM",
+      "nombre": "PHARMA MAR, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 18.2,
+          "ahora": 15.1,
+          "delta": -3.1,
+          "deltaPct": -17.0,
+          "dir": "down",
+          "unidad": ""
+        },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 10.8,
-          "ahora": 9.8,
-          "delta": -1.0,
-          "deltaPct": -9.3,
-          "dir": "down",
+          "antes": 13.7,
+          "ahora": 15.6,
+          "delta": 1.9,
+          "deltaPct": 13.9,
+          "dir": "up",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 0.92,
-          "ahora": 0.83,
-          "delta": -0.09,
-          "deltaPct": -9.8,
+          "antes": 4.94,
+          "ahora": 4.35,
+          "delta": -0.59,
+          "deltaPct": -11.9,
           "dir": "down",
           "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 71.0,
-          "ahora": 59.0,
-          "delta": -12.0,
-          "deltaPct": -16.9,
-          "dir": "down",
-          "unidad": "%"
         }
       ],
       "senales": [
@@ -2739,30 +2876,30 @@
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 1.27,
-          "ahora": 2.67,
-          "delta": 1.4,
-          "deltaPct": 110.2,
-          "dir": "up",
+          "antes": 2.67,
+          "ahora": 1.23,
+          "delta": -1.44,
+          "deltaPct": -53.9,
+          "dir": "down",
           "unidad": ""
         },
         {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 6.0,
-          "ahora": 19.0,
-          "delta": 13.0,
-          "deltaPct": 216.7,
+          "k": "roe",
+          "label": "ROE",
+          "antes": -10.3,
+          "ahora": -7.3,
+          "delta": 3.0,
+          "deltaPct": 29.1,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": -0.47,
-          "ahora": -0.43,
-          "delta": 0.04,
-          "deltaPct": 8.5,
+          "antes": -0.43,
+          "ahora": -0.33,
+          "delta": 0.1,
+          "deltaPct": 23.3,
           "dir": "up",
           "unidad": ""
         }
@@ -2775,26 +2912,90 @@
       ]
     },
     {
-      "ticker": "OHLA",
-      "nombre": "OBRASCON HUARTE LAIN, S.A.",
+      "ticker": "REN",
+      "nombre": "RENTA CORPORACION REAL ESTATE, ",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 0.35,
+          "ahora": 0.32,
+          "delta": -0.03,
+          "deltaPct": -8.6,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 3.67,
+          "ahora": 4.02,
+          "delta": 0.35,
+          "deltaPct": 9.5,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "rpd",
+          "txt": "💰 RPD cruzó el 4%"
+        }
+      ]
+    },
+    {
+      "ticker": "REP",
+      "nombre": "REPSOL,  S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 6.7,
+          "ahora": 6.0,
+          "delta": -0.7,
+          "deltaPct": -10.4,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 94.0,
+          "ahora": 82.0,
+          "delta": -12.0,
+          "deltaPct": -12.8,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "SEC",
+      "nombre": "SECUOYA  GRUPO DE COMUNICACION,",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 17.6,
-          "ahora": 34.9,
-          "delta": 17.3,
-          "deltaPct": 98.3,
+          "antes": 63.3,
+          "ahora": 132.2,
+          "delta": 68.9,
+          "deltaPct": 108.8,
           "dir": "up",
           "unidad": ""
         },
         {
           "k": "bpa",
           "label": "BPA",
-          "antes": 0.02,
-          "ahora": 0.01,
-          "delta": -0.01,
-          "deltaPct": -50.0,
+          "antes": 0.48,
+          "ahora": 0.23,
+          "delta": -0.25,
+          "deltaPct": -52.1,
           "dir": "down",
           "unidad": ""
         }
@@ -2807,18 +3008,28 @@
       ]
     },
     {
-      "ticker": "CAF",
-      "nombre": "CONSTRUCCIONES Y AUXILIAR DE FE",
+      "ticker": "SQRL",
+      "nombre": "SQUIRREL MEDIA, S.A.",
       "campos": [
         {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 92.0,
-          "ahora": 80.0,
-          "delta": -12.0,
-          "deltaPct": -13.0,
+          "k": "per",
+          "label": "PER",
+          "antes": 21.8,
+          "ahora": 19.1,
+          "delta": -2.7,
+          "deltaPct": -12.4,
           "dir": "down",
-          "unidad": "%"
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.9,
+          "ahora": 2.55,
+          "delta": -0.35,
+          "deltaPct": -12.1,
+          "dir": "down",
+          "unidad": ""
         }
       ],
       "senales": [
@@ -2829,60 +3040,48 @@
       ]
     },
     {
-      "ticker": "EBRO",
-      "nombre": "EBRO FOODS, S.A.",
+      "ticker": "VOC",
+      "nombre": "VOCENTO",
       "campos": [
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 26.0,
-          "ahora": 17.0,
-          "delta": -9.0,
-          "deltaPct": -34.6,
+          "antes": 57.0,
+          "ahora": 49.0,
+          "delta": -8.0,
+          "deltaPct": -14.0,
           "dir": "down",
           "unidad": "%"
+        },
+        {
+          "k": "bpa",
+          "label": "BPA",
+          "antes": -0.12,
+          "ahora": -0.1,
+          "delta": 0.02,
+          "deltaPct": 16.7,
+          "dir": "up",
+          "unidad": ""
         }
       ],
       "senales": [
         {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
+          "tipo": "bpa",
+          "txt": "📊 BPA revisado ▲ (¿resultados nuevos?)"
         }
       ]
     },
     {
-      "ticker": "MAKS",
-      "nombre": "MAKING SCIENCE GROUP, S.A.",
+      "ticker": "ART",
+      "nombre": "ARTECHE LANTEGI  ELKARTEA, S.A.",
       "campos": [
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 12.0,
-          "ahora": 0.0,
-          "delta": -12.0,
-          "deltaPct": -100.0,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": [
-        {
-          "tipo": "barata",
-          "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "VIS",
-      "nombre": "VISCOFAN, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 41.0,
-          "ahora": 26.0,
-          "delta": -15.0,
-          "deltaPct": -36.6,
+          "antes": 46.0,
+          "ahora": 33.0,
+          "delta": -13.0,
+          "deltaPct": -28.3,
           "dir": "down",
           "unidad": "%"
         }
@@ -2891,28 +3090,6 @@
         {
           "tipo": "barata",
           "txt": "🟢 Más barata que hace un mes"
-        }
-      ]
-    },
-    {
-      "ticker": "AZK",
-      "nombre": "AZKOYEN, S.A.",
-      "campos": [],
-      "senales": [
-        {
-          "tipo": "flag",
-          "txt": "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.6x el año anterior)"
-        }
-      ]
-    },
-    {
-      "ticker": "PRM",
-      "nombre": "PRIM, S.A.",
-      "campos": [],
-      "senales": [
-        {
-          "tipo": "min52",
-          "txt": "📉 Entró en mínimos de 52 semanas"
         }
       ]
     },
@@ -2921,344 +3098,98 @@
       "nombre": "ENDESA,S.A.",
       "campos": [
         {
-          "k": "per",
-          "label": "PER",
-          "antes": 16.4,
-          "ahora": 18.4,
-          "delta": 2.0,
-          "deltaPct": 12.2,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 5.24,
-          "ahora": 5.71,
-          "delta": 0.47,
-          "deltaPct": 9.0,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 87.0,
-          "ahora": 97.0,
-          "delta": 10.0,
-          "deltaPct": 11.5,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 67.8,
-          "ahora": -26.7,
-          "delta": -94.5,
-          "deltaPct": -139.4,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 3.5,
-          "ahora": 27.0,
-          "delta": 23.5,
-          "deltaPct": 671.4,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "IBE",
-      "nombre": "ACCIONES IBERDROLA",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 26.0,
-          "ahora": 30.0,
-          "delta": 4.0,
-          "deltaPct": 15.4,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 79.0,
-          "ahora": 98.0,
-          "delta": 19.0,
-          "deltaPct": 24.1,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "payout",
-          "label": "Payout",
-          "antes": 85.6,
-          "ahora": 92.6,
-          "delta": 7.0,
-          "deltaPct": 8.2,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": 68.3,
-          "ahora": -13.4,
-          "delta": -81.7,
-          "deltaPct": -119.6,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 9.8,
-          "ahora": 15.9,
-          "delta": 6.1,
-          "deltaPct": 62.2,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "NXT",
-      "nombre": "NUEVA EXPRESI...N TEXTIL, S.A.",
-      "campos": [
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 67.87,
-          "ahora": 40.88,
-          "delta": -26.99,
-          "deltaPct": -39.8,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 61.0,
-          "ahora": 52.0,
-          "delta": -9.0,
-          "deltaPct": -14.8,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": 134.2,
-          "ahora": 40.7,
-          "delta": -93.5,
-          "deltaPct": -69.7,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecBpa",
-          "label": "Crec. BPA",
-          "antes": -29.7,
-          "ahora": 141.4,
-          "delta": 171.1,
-          "deltaPct": 576.1,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 36.5,
-          "ahora": 66.5,
-          "delta": 30.0,
-          "deltaPct": 82.2,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "GRF",
-      "nombre": "GRIFOLS S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 14.6,
-          "ahora": 16.6,
-          "delta": 2.0,
-          "deltaPct": 13.7,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 8.5,
-          "ahora": 9.9,
-          "delta": 1.4,
-          "deltaPct": 16.5,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.19,
-          "ahora": 1.35,
-          "delta": 0.16,
-          "deltaPct": 13.4,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 28.0,
-          "ahora": 78.0,
-          "delta": 50.0,
-          "deltaPct": 178.6,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "NYE",
-      "nombre": "NYESA VALORES CORPORACION S.A.",
-      "campos": [
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 0.75,
-          "ahora": 0.56,
-          "delta": -0.19,
-          "deltaPct": -25.3,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": 8.1,
-          "ahora": 5.7,
-          "delta": -2.4,
-          "deltaPct": -29.6,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": 4.9,
-          "ahora": 16.0,
-          "delta": 11.1,
-          "deltaPct": 226.5,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": -4.5,
-          "ahora": -36.1,
-          "delta": -31.6,
-          "deltaPct": -702.2,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "R4",
-      "nombre": "RENTA 4 BANCO, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 14.8,
-          "ahora": 16.5,
-          "delta": 1.7,
-          "deltaPct": 11.5,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 4.05,
-          "ahora": 5.13,
-          "delta": 1.08,
-          "deltaPct": 26.7,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 3.54,
-          "ahora": 3.21,
-          "delta": -0.33,
-          "deltaPct": -9.3,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 76.0,
+          "antes": 97.0,
           "ahora": 85.0,
-          "delta": 9.0,
-          "deltaPct": 11.8,
-          "dir": "up",
+          "delta": -12.0,
+          "deltaPct": -12.4,
+          "dir": "down",
           "unidad": "%"
         }
       ],
-      "senales": []
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
     },
     {
-      "ticker": "ROVI",
-      "nombre": "LABORATORIOS FARMACEUTICOS ROVI",
+      "ticker": "MCM",
+      "nombre": "MIQUEL Y COSTAS & MIQUEL, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 13.0,
+          "ahora": 3.0,
+          "delta": -10.0,
+          "deltaPct": -76.9,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "TSK",
+      "nombre": "TSK ELECTRONICA Y ELECTRICIDAD,",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 30.0,
+          "ahora": 20.0,
+          "delta": -10.0,
+          "deltaPct": -33.3,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": [
+        {
+          "tipo": "barata",
+          "txt": "🟢 Más barata que hace un mes"
+        }
+      ]
+    },
+    {
+      "ticker": "RLIA",
+      "nombre": "REALIA BUSINESS, S.A.",
       "campos": [
         {
           "k": "per",
           "label": "PER",
-          "antes": 15.9,
-          "ahora": 17.3,
-          "delta": 1.4,
-          "deltaPct": 8.8,
+          "antes": 13.1,
+          "ahora": 14.3,
+          "delta": 1.2,
+          "deltaPct": 9.2,
           "dir": "up",
           "unidad": ""
         },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 17.1,
-          "ahora": 19.0,
-          "delta": 1.9,
-          "deltaPct": 11.1,
+          "antes": 12.9,
+          "ahora": 14.0,
+          "delta": 1.1,
+          "deltaPct": 8.5,
           "dir": "up",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 4.19,
-          "ahora": 4.57,
-          "delta": 0.38,
-          "deltaPct": 9.1,
+          "antes": 0.6,
+          "ahora": 0.65,
+          "delta": 0.05,
+          "deltaPct": 8.3,
           "dir": "up",
           "unidad": ""
         },
@@ -3266,282 +3197,39 @@
           "k": "pos52sem",
           "label": "Pos. 52s",
           "antes": 13.0,
-          "ahora": 28.0,
-          "delta": 15.0,
-          "deltaPct": 115.4,
+          "ahora": 55.0,
+          "delta": 42.0,
+          "deltaPct": 323.1,
           "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "CCEP",
-      "nombre": "COCA-COLA EUROPACIFIC PARTNERS ",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 20.2,
-          "ahora": 22.9,
-          "delta": 2.7,
-          "deltaPct": 13.4,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 4.8,
-          "ahora": 5.48,
-          "delta": 0.68,
-          "deltaPct": 14.2,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 62.0,
-          "ahora": 96.0,
-          "delta": 34.0,
-          "deltaPct": 54.8,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "ORY",
-      "nombre": "ORYZON GENOMICS, S.A.",
-      "campos": [
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 306.2,
-          "ahora": 269.8,
-          "delta": -36.4,
-          "deltaPct": -11.9,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.78,
-          "ahora": 1.57,
-          "delta": -0.21,
-          "deltaPct": -11.8,
-          "dir": "down",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 11.0,
-          "ahora": 2.0,
-          "delta": -9.0,
-          "deltaPct": -81.8,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "UBS",
-      "nombre": "URBAS GRUPO FINANCIERO, S.A.",
-      "campos": [
-        {
-          "k": "roe",
-          "label": "ROE",
-          "antes": -24.1,
-          "ahora": -27.3,
-          "delta": -3.2,
-          "deltaPct": -13.3,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "margenNeto",
-          "label": "Margen neto",
-          "antes": -79.9,
-          "ahora": -89.3,
-          "delta": -9.4,
-          "deltaPct": -11.8,
-          "dir": "down",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": 212.51,
-          "ahora": 247.68,
-          "delta": 35.17,
-          "deltaPct": 16.5,
-          "dir": "up",
+          "antes": 2.56,
+          "ahora": 2.0,
+          "delta": -0.56,
+          "deltaPct": -21.9,
+          "dir": "down",
           "unidad": "x"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "ADZ",
-      "nombre": "ADOLFO DOMINGUEZ, S.A.",
-      "campos": [
-        {
-          "k": "per",
-          "label": "PER",
-          "antes": 36.1,
-          "ahora": 39.2,
-          "delta": 3.1,
-          "deltaPct": 8.6,
-          "dir": "up",
-          "unidad": ""
         },
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 13.8,
-          "ahora": 15.0,
-          "delta": 1.2,
-          "deltaPct": 8.7,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "AEDAS",
-      "nombre": "AEDAS HOMES, S.A",
-      "campos": [
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 7.8,
-          "ahora": 8.7,
-          "delta": 0.9,
-          "deltaPct": 11.5,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 59.0,
-          "ahora": 89.0,
-          "delta": 30.0,
-          "deltaPct": 50.8,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "AIR",
-      "nombre": "AIRBUS",
-      "campos": [
         {
           "k": "crecBpa",
           "label": "Crec. BPA",
-          "antes": 125.8,
-          "ahora": 20.6,
-          "delta": -105.2,
-          "deltaPct": -83.6,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 27.7,
-          "ahora": -2.0,
-          "delta": -29.7,
-          "deltaPct": -107.2,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "BKY",
-      "nombre": "BERKELEY ENERGIA LIMITED",
-      "campos": [
-        {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 2.72,
-          "ahora": 5.08,
-          "delta": 2.36,
-          "deltaPct": 86.8,
-          "dir": "up",
-          "unidad": ""
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 28.0,
-          "ahora": 66.0,
-          "delta": 38.0,
-          "deltaPct": 135.7,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "FAE",
-      "nombre": "FAES FARMA, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 28.0,
-          "ahora": 45.0,
-          "delta": 17.0,
-          "deltaPct": 60.7,
+          "antes": -11.3,
+          "ahora": 214.0,
+          "delta": 225.3,
+          "deltaPct": 1993.8,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 24.0,
-          "ahora": 17.4,
-          "delta": -6.6,
-          "deltaPct": -27.5,
-          "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "FDR",
-      "nombre": "FLUIDRA, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 3.0,
-          "ahora": 19.0,
-          "delta": 16.0,
-          "deltaPct": 533.3,
-          "dir": "up",
-          "unidad": "%"
-        },
-        {
-          "k": "crecIngresos",
-          "label": "Crec. ingresos",
-          "antes": 4.3,
-          "ahora": 15.0,
-          "delta": 10.7,
-          "deltaPct": 248.8,
+          "antes": 41.6,
+          "ahora": 62.4,
+          "delta": 20.8,
+          "deltaPct": 50.0,
           "dir": "up",
           "unidad": "%"
         }
@@ -3553,93 +3241,62 @@
       "nombre": "COMPA...IA DE DISTRIBUCION INTE",
       "campos": [
         {
-          "k": "rpd",
-          "label": "RPD",
-          "antes": 6.12,
-          "ahora": 5.8,
-          "delta": -0.32,
-          "deltaPct": -5.2,
-          "dir": "down",
-          "unidad": "%"
-        },
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 66.0,
-          "ahora": 85.0,
-          "delta": 19.0,
-          "deltaPct": 28.8,
+          "k": "per",
+          "label": "PER",
+          "antes": 17.3,
+          "ahora": 19.1,
+          "delta": 1.8,
+          "deltaPct": 10.4,
           "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "PRS",
-      "nombre": "PROMOTORA DE INFORMACIONES S.A.",
-      "campos": [
-        {
-          "k": "perFwd",
-          "label": "PER fwd",
-          "antes": 97.7,
-          "ahora": 88.3,
-          "delta": -9.4,
-          "deltaPct": -9.6,
-          "dir": "down",
           "unidad": ""
         },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": -0.87,
-          "ahora": -0.78,
-          "delta": 0.09,
-          "deltaPct": 10.3,
+          "antes": 7.34,
+          "ahora": 8.25,
+          "delta": 0.91,
+          "deltaPct": 12.4,
           "dir": "up",
           "unidad": ""
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "RED",
-      "nombre": "REDEIA CORPORACION, S.A.",
-      "campos": [
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 5.8,
+          "ahora": 5.2,
+          "delta": -0.6,
+          "deltaPct": -10.3,
+          "dir": "down",
+          "unidad": "%"
+        },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 18.0,
-          "ahora": 54.0,
-          "delta": 36.0,
-          "deltaPct": 200.0,
+          "antes": 85.0,
+          "ahora": 100.0,
+          "delta": 15.0,
+          "deltaPct": 17.6,
           "dir": "up",
           "unidad": "%"
         },
         {
           "k": "dnEbitda",
           "label": "DN/EBITDA",
-          "antes": 4.62,
-          "ahora": 4.96,
-          "delta": 0.34,
-          "deltaPct": 7.4,
+          "antes": -5.83,
+          "ahora": 0.6,
+          "delta": 6.43,
+          "deltaPct": 110.3,
           "dir": "up",
           "unidad": "x"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "A3M",
-      "nombre": "ATRESMEDIA CORPORACION DE MEDIO",
-      "campos": [
+        },
         {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 89.0,
-          "ahora": 80.0,
-          "delta": -9.0,
-          "deltaPct": -10.1,
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": 17.5,
+          "ahora": 6.1,
+          "delta": -11.4,
+          "deltaPct": -65.1,
           "dir": "down",
           "unidad": "%"
         }
@@ -3647,18 +3304,125 @@
       "senales": []
     },
     {
-      "ticker": "AI",
-      "nombre": "AIRTIFICIAL INTELLIGENCE STRUCT",
+      "ticker": "MRL",
+      "nombre": "MERLIN PROPERTIES SOCIMI, S.A.",
       "campos": [
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 2.42,
-          "ahora": 2.14,
-          "delta": -0.28,
-          "deltaPct": -11.6,
+          "antes": 0.76,
+          "ahora": 0.84,
+          "delta": 0.08,
+          "deltaPct": 10.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 7.0,
+          "ahora": 17.0,
+          "delta": 10.0,
+          "deltaPct": 142.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": 141.7,
+          "ahora": 145.3,
+          "delta": 3.6,
+          "deltaPct": 2.5,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 8.34,
+          "ahora": 8.67,
+          "delta": 0.33,
+          "deltaPct": 4.0,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": 16.6,
+          "ahora": 6.2,
+          "delta": -10.4,
+          "deltaPct": -62.7,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 14.6,
+          "ahora": -0.6,
+          "delta": -15.2,
+          "deltaPct": -104.1,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ADX",
+      "nombre": "AUDAX RENOVABLES, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 9.4,
+          "ahora": 11.2,
+          "delta": 1.8,
+          "deltaPct": 19.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.1,
+          "ahora": 1.9,
+          "delta": -0.2,
+          "deltaPct": -9.5,
           "dir": "down",
           "unidad": ""
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 4.38,
+          "ahora": 4.74,
+          "delta": 0.36,
+          "deltaPct": 8.2,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -73.9,
+          "ahora": 9.1,
+          "delta": 83.0,
+          "deltaPct": 112.3,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 8.3,
+          "ahora": 22.8,
+          "delta": 14.5,
+          "deltaPct": 174.7,
+          "dir": "up",
+          "unidad": "%"
         }
       ],
       "senales": []
@@ -3668,12 +3432,52 @@
       "nombre": "AMADEUS IT GROUP, S.A.",
       "campos": [
         {
+          "k": "per",
+          "label": "PER",
+          "antes": 18.7,
+          "ahora": 20.2,
+          "delta": 1.5,
+          "deltaPct": 8.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 14.6,
+          "ahora": 16.0,
+          "delta": 1.4,
+          "deltaPct": 9.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 29.0,
-          "ahora": 47.0,
-          "delta": 18.0,
-          "deltaPct": 62.1,
+          "antes": 47.0,
+          "ahora": 84.0,
+          "delta": 37.0,
+          "deltaPct": 78.7,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": -2.6,
+          "ahora": 9.8,
+          "delta": 12.4,
+          "deltaPct": 476.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 1.5,
+          "ahora": 6.4,
+          "delta": 4.9,
+          "deltaPct": 326.7,
           "dir": "up",
           "unidad": "%"
         }
@@ -3685,64 +3489,53 @@
       "nombre": "CIE AUTOMOTIVE, S.A.",
       "campos": [
         {
-          "k": "pbv",
-          "label": "P/BV",
-          "antes": 1.82,
-          "ahora": 1.36,
-          "delta": -0.46,
-          "deltaPct": -25.3,
-          "dir": "down",
-          "unidad": ""
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "COL",
-      "nombre": "COLONIAL SFL, SOCIMI. S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 9.0,
-          "ahora": 27.0,
-          "delta": 18.0,
-          "deltaPct": 200.0,
+          "k": "per",
+          "label": "PER",
+          "antes": 8.8,
+          "ahora": 9.7,
+          "delta": 0.9,
+          "deltaPct": 10.2,
           "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "DIA",
-      "nombre": "DISTRIBUIDORA INTERNACIONAL DE ",
-      "campos": [
+          "unidad": ""
+        },
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 19.6,
-          "ahora": 21.7,
-          "delta": 2.1,
-          "deltaPct": 10.7,
+          "antes": 7.6,
+          "ahora": 8.5,
+          "delta": 0.9,
+          "deltaPct": 11.8,
           "dir": "up",
           "unidad": ""
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "ENO",
-      "nombre": "ELECNOR S.A.",
-      "campos": [
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.36,
+          "ahora": 1.51,
+          "delta": 0.15,
+          "deltaPct": 11.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 3.74,
+          "ahora": 3.39,
+          "delta": -0.35,
+          "deltaPct": -9.4,
+          "dir": "down",
+          "unidad": "%"
+        },
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 35.0,
-          "ahora": 26.0,
-          "delta": -9.0,
-          "deltaPct": -25.7,
-          "dir": "down",
+          "antes": 4.0,
+          "ahora": 36.0,
+          "delta": 32.0,
+          "deltaPct": 800.0,
+          "dir": "up",
           "unidad": "%"
         }
       ],
@@ -3755,63 +3548,109 @@
         {
           "k": "perFwd",
           "label": "PER fwd",
-          "antes": 3.4,
-          "ahora": 22.0,
-          "delta": 18.6,
-          "deltaPct": 547.1,
-          "dir": "up",
-          "unidad": ""
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "FCC",
-      "nombre": "ACCIONES FOMENTO DE CONSTRUCCIO",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 12.0,
-          "ahora": 4.0,
-          "delta": -8.0,
-          "deltaPct": -66.7,
+          "antes": 22.0,
+          "ahora": 17.6,
+          "delta": -4.4,
+          "deltaPct": -20.0,
           "dir": "down",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "ITX",
-      "nombre": "Industria de Diseño Textil, S.A.",
-      "campos": [
-        {
-          "k": "pos52sem",
-          "label": "Pos. 52s",
-          "antes": 61.0,
-          "ahora": 75.0,
-          "delta": 14.0,
-          "deltaPct": 23.0,
-          "dir": "up",
-          "unidad": "%"
-        }
-      ],
-      "senales": []
-    },
-    {
-      "ticker": "NTGY",
-      "nombre": "NATURGY ENERGY GROUP, S.A.",
-      "campos": [
+          "unidad": ""
+        },
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": 2.82,
-          "ahora": 3.27,
-          "delta": 0.45,
-          "deltaPct": 16.0,
+          "antes": 2.64,
+          "ahora": 2.17,
+          "delta": -0.47,
+          "deltaPct": -17.8,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 9.0,
+          "ahora": 22.0,
+          "delta": 13.0,
+          "deltaPct": 144.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 0.74,
+          "ahora": 1.24,
+          "delta": 0.5,
+          "deltaPct": 67.6,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 84.9,
+          "ahora": 112.0,
+          "delta": 27.1,
+          "deltaPct": 31.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "HOME",
+      "nombre": "NEINOR HOMES, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 12.8,
+          "ahora": 14.9,
+          "delta": 2.1,
+          "deltaPct": 16.4,
           "dir": "up",
           "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 10.6,
+          "ahora": 12.4,
+          "delta": 1.8,
+          "deltaPct": 17.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.57,
+          "ahora": 1.84,
+          "delta": 0.27,
+          "deltaPct": 17.2,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 10.08,
+          "ahora": 8.64,
+          "delta": -1.44,
+          "deltaPct": -14.3,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 39.0,
+          "ahora": 82.0,
+          "delta": 43.0,
+          "deltaPct": 110.3,
+          "dir": "up",
+          "unidad": "%"
         }
       ],
       "senales": []
@@ -3821,12 +3660,819 @@
       "nombre": "PUIG BRANDS, S.A. CLASE B",
       "campos": [
         {
+          "k": "per",
+          "label": "PER",
+          "antes": 18.7,
+          "ahora": 21.7,
+          "delta": 3.0,
+          "deltaPct": 16.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 16.1,
+          "ahora": 18.4,
+          "delta": 2.3,
+          "deltaPct": 14.3,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.69,
+          "ahora": 3.13,
+          "delta": 0.44,
+          "deltaPct": 16.4,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 2.19,
+          "ahora": 1.88,
+          "delta": -0.31,
+          "deltaPct": -14.2,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 84.0,
-          "ahora": 92.0,
+          "antes": 92.0,
+          "ahora": 100.0,
           "delta": 8.0,
-          "deltaPct": 9.5,
+          "deltaPct": 8.7,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "RED",
+      "nombre": "REDEIA CORPORACION, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 16.4,
+          "ahora": 18.1,
+          "delta": 1.7,
+          "deltaPct": 10.4,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 16.0,
+          "ahora": 17.6,
+          "delta": 1.6,
+          "deltaPct": 10.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.41,
+          "ahora": 1.55,
+          "delta": 0.14,
+          "deltaPct": 9.9,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 5.19,
+          "ahora": 4.71,
+          "delta": -0.48,
+          "deltaPct": -9.2,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 54.0,
+          "ahora": 95.0,
+          "delta": 41.0,
+          "deltaPct": 75.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "SAN",
+      "nombre": "BANCO SANTANDER S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 11.1,
+          "ahora": 12.0,
+          "delta": 0.9,
+          "deltaPct": 8.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 8.1,
+          "ahora": 8.8,
+          "delta": 0.7,
+          "deltaPct": 8.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 33.0,
+          "ahora": 48.0,
+          "delta": 15.0,
+          "deltaPct": 45.5,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecBpa",
+          "label": "Crec. BPA",
+          "antes": 5.2,
+          "ahora": -4.3,
+          "delta": -9.5,
+          "deltaPct": -182.7,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 12.4,
+          "ahora": 8.8,
+          "delta": -3.6,
+          "deltaPct": -29.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "TRE",
+      "nombre": "TECNICAS REUNIDAS S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 14.1,
+          "ahora": 15.8,
+          "delta": 1.7,
+          "deltaPct": 12.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 8.6,
+          "ahora": 9.7,
+          "delta": 1.1,
+          "deltaPct": 12.8,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 26.0,
+          "ahora": 55.0,
+          "delta": 29.0,
+          "deltaPct": 111.5,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": -0.93,
+          "ahora": -1.78,
+          "delta": -0.85,
+          "deltaPct": -91.4,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 2.9,
+          "ahora": -6.4,
+          "delta": -9.3,
+          "deltaPct": -320.7,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "DOM",
+      "nombre": "GLOBAL DOMINION ACCESS, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 19.1,
+          "ahora": 20.9,
+          "delta": 1.8,
+          "deltaPct": 9.4,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 9.9,
+          "ahora": 11.3,
+          "delta": 1.4,
+          "deltaPct": 14.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.45,
+          "ahora": 1.62,
+          "delta": 0.17,
+          "deltaPct": 11.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 3.0,
+          "ahora": 25.0,
+          "delta": 22.0,
+          "deltaPct": 733.3,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ENO",
+      "nombre": "ELECNOR S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 18.8,
+          "ahora": 21.8,
+          "delta": 3.0,
+          "deltaPct": 16.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 14.9,
+          "ahora": 17.9,
+          "delta": 3.0,
+          "deltaPct": 20.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.36,
+          "ahora": 2.73,
+          "delta": 0.37,
+          "deltaPct": 15.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 26.0,
+          "ahora": 51.0,
+          "delta": 25.0,
+          "deltaPct": 96.2,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "INDXA",
+      "nombre": "INDEXA CAPITAL GROUP, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 92.5,
+          "ahora": 105.0,
+          "delta": 12.5,
+          "deltaPct": 13.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 24.5,
+          "ahora": 27.8,
+          "delta": 3.3,
+          "deltaPct": 13.5,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 38.21,
+          "ahora": 43.08,
+          "delta": 4.87,
+          "deltaPct": 12.7,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 60.0,
+          "ahora": 88.0,
+          "delta": 28.0,
+          "deltaPct": 46.7,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ALM",
+      "nombre": "ALMIRALL S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 19.0,
+          "ahora": 28.0,
+          "delta": 9.0,
+          "deltaPct": 47.4,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 0.04,
+          "ahora": -0.46,
+          "delta": -0.5,
+          "deltaPct": -1250.0,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 13.0,
+          "ahora": 9.8,
+          "delta": -3.2,
+          "deltaPct": -24.6,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "CEV",
+      "nombre": "CEV.MC,0P0000A5U9,0",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 23.0,
+          "ahora": 32.0,
+          "delta": 9.0,
+          "deltaPct": 39.1,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 2.92,
+          "ahora": 3.99,
+          "delta": 1.07,
+          "deltaPct": 36.6,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -18.3,
+          "ahora": 2.0,
+          "delta": 20.3,
+          "deltaPct": 110.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ISUR",
+      "nombre": "INMOBILIARIA DEL SUR S.A.",
+      "campos": [
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": 19.2,
+          "ahora": 28.4,
+          "delta": 9.2,
+          "deltaPct": 47.9,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": 5.5,
+          "ahora": 4.69,
+          "delta": -0.81,
+          "deltaPct": -14.7,
+          "dir": "down",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -28.9,
+          "ahora": -50.3,
+          "delta": -21.4,
+          "deltaPct": -74.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ORY",
+      "nombre": "ORYZON GENOMICS, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 269.8,
+          "ahora": 17.7,
+          "delta": -252.1,
+          "deltaPct": -93.4,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 2.0,
+          "ahora": 19.0,
+          "delta": 17.0,
+          "deltaPct": 850.0,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "margenNeto",
+          "label": "Margen neto",
+          "antes": -15.8,
+          "ahora": 0.0,
+          "delta": 15.8,
+          "deltaPct": 100.0,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "SAB",
+      "nombre": "BANCO DE SABADELL",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.22,
+          "ahora": 1.41,
+          "delta": 0.19,
+          "deltaPct": 15.6,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 16.59,
+          "ahora": 15.83,
+          "delta": -0.76,
+          "deltaPct": -4.6,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 66.0,
+          "ahora": 80.0,
+          "delta": 14.0,
+          "deltaPct": 21.2,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "A3M",
+      "nombre": "ATRESMEDIA CORPORACION DE MEDIO",
+      "campos": [
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 6.83,
+          "ahora": 6.41,
+          "delta": -0.42,
+          "deltaPct": -6.1,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 80.0,
+          "ahora": 89.0,
+          "delta": 9.0,
+          "deltaPct": 11.2,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "BKT",
+      "nombre": "BANKINTER, S.A.",
+      "campos": [
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 4.43,
+          "ahora": 4.79,
+          "delta": 0.36,
+          "deltaPct": 8.1,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.617,
+          "ahora": 0.654,
+          "delta": 0.036,
+          "deltaPct": 5.9,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "CMO",
+      "nombre": "CEMENTOS MOLINS, S.A.",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 1.49,
+          "ahora": 1.79,
+          "delta": 0.3,
+          "deltaPct": 20.1,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 39.0,
+          "ahora": 52.0,
+          "delta": 13.0,
+          "deltaPct": 33.3,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "EBRO",
+      "nombre": "EBRO FOODS, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 17.0,
+          "ahora": 30.0,
+          "delta": 13.0,
+          "deltaPct": 76.5,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -2.7,
+          "ahora": 0.7,
+          "delta": 3.4,
+          "deltaPct": 125.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ENC",
+      "nombre": "ENCE ENERGIA Y CELULOSA, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 55.3,
+          "ahora": 62.5,
+          "delta": 7.2,
+          "deltaPct": 13.0,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 12.0,
+          "ahora": 3.0,
+          "delta": -9.0,
+          "deltaPct": -75.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "FCC",
+      "nombre": "ACCIONES FOMENTO DE CONSTRUCCIO",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 12.1,
+          "ahora": 13.6,
+          "delta": 1.5,
+          "deltaPct": 12.4,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 4.0,
+          "ahora": 23.0,
+          "delta": 19.0,
+          "deltaPct": 475.0,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "GSJ",
+      "nombre": "GRUPO EMPRESARIAL SAN JOSE, S.A",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 6.0,
+          "ahora": 20.0,
+          "delta": 14.0,
+          "deltaPct": 233.3,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 22.0,
+          "ahora": 13.7,
+          "delta": -8.3,
+          "deltaPct": -37.7,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "LIB",
+      "nombre": "LIBERTAS 7",
+      "campos": [
+        {
+          "k": "dnEbitda",
+          "label": "DN/EBITDA",
+          "antes": -2.82,
+          "ahora": -2.18,
+          "delta": 0.64,
+          "deltaPct": 22.7,
+          "dir": "up",
+          "unidad": "x"
+        },
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": -76.9,
+          "ahora": 22.2,
+          "delta": 99.1,
+          "deltaPct": 128.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "MAP",
+      "nombre": "MAPFRE, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 43.0,
+          "ahora": 51.0,
+          "delta": 8.0,
+          "deltaPct": 18.6,
+          "dir": "up",
+          "unidad": "%"
+        },
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 0.181,
+          "ahora": 0.191,
+          "delta": 0.01,
+          "deltaPct": 5.5,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "MVC",
+      "nombre": "METROVACESA, S.A.",
+      "campos": [
+        {
+          "k": "rpd",
+          "label": "RPD",
+          "antes": 18.63,
+          "ahora": 17.75,
+          "delta": -0.88,
+          "deltaPct": -4.7,
+          "dir": "down",
+          "unidad": "%"
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 43.0,
+          "ahora": 55.0,
+          "delta": 12.0,
+          "deltaPct": 27.9,
           "dir": "up",
           "unidad": "%"
         }
@@ -3840,10 +4486,47 @@
         {
           "k": "pbv",
           "label": "P/BV",
-          "antes": -1.07,
-          "ahora": -0.98,
-          "delta": 0.09,
-          "deltaPct": 8.4,
+          "antes": -0.98,
+          "ahora": -0.85,
+          "delta": 0.13,
+          "deltaPct": 13.3,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 18.0,
+          "ahora": 10.0,
+          "delta": -8.0,
+          "deltaPct": -44.4,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "SOL",
+      "nombre": "SOLTEC POWER HOLDINGS, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 2.3,
+          "ahora": 2.1,
+          "delta": -0.2,
+          "deltaPct": -8.7,
+          "dir": "down",
+          "unidad": ""
+        },
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": -3.27,
+          "ahora": -2.99,
+          "delta": 0.28,
+          "deltaPct": 8.6,
           "dir": "up",
           "unidad": ""
         }
@@ -3851,16 +4534,281 @@
       "senales": []
     },
     {
-      "ticker": "RJF",
-      "nombre": "LABORATORIO REIG JOFRE, S.A.",
+      "ticker": "VID",
+      "nombre": "VIDRALA, S.A.",
+      "campos": [
+        {
+          "k": "per",
+          "label": "PER",
+          "antes": 14.5,
+          "ahora": 15.7,
+          "delta": 1.2,
+          "deltaPct": 8.3,
+          "dir": "up",
+          "unidad": ""
+        },
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 87.0,
+          "ahora": 95.0,
+          "delta": 8.0,
+          "deltaPct": 9.2,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "AENA",
+      "nombre": "AENA, S.M.E., S.A.",
       "campos": [
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 23.0,
-          "ahora": 41.0,
-          "delta": 18.0,
-          "deltaPct": 78.3,
+          "antes": 74.0,
+          "ahora": 89.0,
+          "delta": 15.0,
+          "deltaPct": 20.3,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "AI",
+      "nombre": "AIRTIFICIAL INTELLIGENCE STRUCT",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 2.14,
+          "ahora": 1.8,
+          "delta": -0.34,
+          "deltaPct": -15.9,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "AMP",
+      "nombre": "AMPER, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 30.6,
+          "ahora": 34.0,
+          "delta": 3.4,
+          "deltaPct": 11.1,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "ATSI",
+      "nombre": "APLICACIONES Y TRATAMIENTOS DE ",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 0.0,
+          "ahora": 13.0,
+          "delta": 13.0,
+          "deltaPct": null,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "CCEP",
+      "nombre": "COCA-COLA EUROPACIFIC PARTNERS ",
+      "campos": [
+        {
+          "k": "div12m",
+          "label": "Div. 12m",
+          "antes": 2.07,
+          "ahora": 2.24,
+          "delta": 0.17,
+          "deltaPct": 8.2,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "COL",
+      "nombre": "COLONIAL SFL, SOCIMI. S.A.",
+      "campos": [
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 3.7,
+          "ahora": -5.5,
+          "delta": -9.2,
+          "deltaPct": -248.6,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "DIA",
+      "nombre": "DISTRIBUIDORA INTERNACIONAL DE ",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 21.7,
+          "ahora": 16.8,
+          "delta": -4.9,
+          "deltaPct": -22.6,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "FAE",
+      "nombre": "FAES FARMA, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 45.0,
+          "ahora": 60.0,
+          "delta": 15.0,
+          "deltaPct": 33.3,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "IMC",
+      "nombre": "INMOCEMENTO S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 14.0,
+          "ahora": 27.0,
+          "delta": 13.0,
+          "deltaPct": 92.9,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "IZER",
+      "nombre": "IZERTIS, S.A.",
+      "campos": [
+        {
+          "k": "perFwd",
+          "label": "PER fwd",
+          "antes": 19.4,
+          "ahora": 24.8,
+          "delta": 5.4,
+          "deltaPct": 27.8,
+          "dir": "up",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "MAKS",
+      "nombre": "MAKING SCIENCE GROUP, S.A.",
+      "campos": [
+        {
+          "k": "crecIngresos",
+          "label": "Crec. ingresos",
+          "antes": 25.1,
+          "ahora": 11.3,
+          "delta": -13.8,
+          "deltaPct": -55.0,
+          "dir": "down",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "MTB",
+      "nombre": "MONTEBALITO, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 62.0,
+          "ahora": 81.0,
+          "delta": 19.0,
+          "deltaPct": 30.6,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "NTGY",
+      "nombre": "NATURGY ENERGY GROUP, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 79.0,
+          "ahora": 93.0,
+          "delta": 14.0,
+          "deltaPct": 17.7,
+          "dir": "up",
+          "unidad": "%"
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "NYE",
+      "nombre": "NYESA VALORES CORPORACION S.A.",
+      "campos": [
+        {
+          "k": "pbv",
+          "label": "P/BV",
+          "antes": 0.56,
+          "ahora": 0.5,
+          "delta": -0.06,
+          "deltaPct": -10.7,
+          "dir": "down",
+          "unidad": ""
+        }
+      ],
+      "senales": []
+    },
+    {
+      "ticker": "PRM",
+      "nombre": "PRIM, S.A.",
+      "campos": [
+        {
+          "k": "pos52sem",
+          "label": "Pos. 52s",
+          "antes": 17.0,
+          "ahora": 29.0,
+          "delta": 12.0,
+          "deltaPct": 70.6,
           "dir": "up",
           "unidad": "%"
         }
@@ -3874,10 +4822,10 @@
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 24.0,
-          "ahora": 35.0,
-          "delta": 11.0,
-          "deltaPct": 45.8,
+          "antes": 35.0,
+          "ahora": 49.0,
+          "delta": 14.0,
+          "deltaPct": 40.0,
           "dir": "up",
           "unidad": "%"
         }
@@ -3885,16 +4833,16 @@
       "senales": []
     },
     {
-      "ticker": "SEC",
-      "nombre": "SECUOYA  GRUPO DE COMUNICACION,",
+      "ticker": "SLR",
+      "nombre": "SOLARIA ENERGIA Y MEDIO AMBIENT",
       "campos": [
         {
           "k": "crecIngresos",
           "label": "Crec. ingresos",
-          "antes": 17.7,
-          "ahora": 13.8,
-          "delta": -3.9,
-          "deltaPct": -22.0,
+          "antes": 38.8,
+          "ahora": -3.9,
+          "delta": -42.7,
+          "deltaPct": -110.1,
           "dir": "down",
           "unidad": "%"
         }
@@ -3902,16 +4850,16 @@
       "senales": []
     },
     {
-      "ticker": "TRE",
-      "nombre": "TECNICAS REUNIDAS S.A.",
+      "ticker": "TLGO",
+      "nombre": "TALGO, S.A.",
       "campos": [
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 15.0,
-          "ahora": 26.0,
-          "delta": 11.0,
-          "deltaPct": 73.3,
+          "antes": 0.0,
+          "ahora": 18.0,
+          "delta": 18.0,
+          "deltaPct": null,
           "dir": "up",
           "unidad": "%"
         }
@@ -3919,16 +4867,16 @@
       "senales": []
     },
     {
-      "ticker": "VID",
-      "nombre": "VIDRALA, S.A.",
+      "ticker": "UNI",
+      "nombre": "UNICAJA BANCO, S.A.",
       "campos": [
         {
           "k": "pos52sem",
           "label": "Pos. 52s",
-          "antes": 74.0,
-          "ahora": 87.0,
-          "delta": 13.0,
-          "deltaPct": 17.6,
+          "antes": 62.0,
+          "ahora": 72.0,
+          "delta": 10.0,
+          "deltaPct": 16.1,
           "dir": "up",
           "unidad": "%"
         }
@@ -3938,122 +4886,22 @@
   ],
   "nuevas": [
     {
-      "ticker": "ATRY",
-      "nombre": "ATRYS HEALTH, S.A."
+      "ticker": "ALQ",
+      "nombre": "ALQUIBER QUALITY, S.A."
     },
     {
-      "ticker": "ATSI",
-      "nombre": "APLICACIONES Y TRATAMIENTOS DE "
+      "ticker": "APG",
+      "nombre": "AXON PARTNERS GROUP, S.A."
     },
     {
-      "ticker": "CASH",
-      "nombre": "PROSEGUR CASH, S.A."
-    },
-    {
-      "ticker": "CBAV",
-      "nombre": "CLINICA BAVIERA S.A."
-    },
-    {
-      "ticker": "CLR",
-      "nombre": "CLERHP ESTRUCTURAS, S.A."
-    },
-    {
-      "ticker": "CMO",
-      "nombre": "CEMENTOS MOLINS, S.A."
-    },
-    {
-      "ticker": "DESA",
-      "nombre": "DESARROLLOS ESPECIALES DE SISTE"
-    },
-    {
-      "ticker": "DOM",
-      "nombre": "GLOBAL DOMINION ACCESS, S.A."
-    },
-    {
-      "ticker": "EAT",
-      "nombre": "AMREST HOLDINGS, S.E."
-    },
-    {
-      "ticker": "EBROM",
-      "nombre": "EBRO MOTORS GROUP EV, S.A."
-    },
-    {
-      "ticker": "EDR",
-      "nombre": "EDREAMS ODIGEO, S.A."
-    },
-    {
-      "ticker": "GAM",
-      "nombre": "GENERAL DE ALQUILER DE MAQUINAR"
-    },
-    {
-      "ticker": "GGR",
-      "nombre": "GREENING GROUP GLOBAL, S.A."
-    },
-    {
-      "ticker": "IMC",
-      "nombre": "INMOCEMENTO S.A."
-    },
-    {
-      "ticker": "INDXA",
-      "nombre": "INDEXA CAPITAL GROUP, S.A."
-    },
-    {
-      "ticker": "ISUR",
-      "nombre": "INMOBILIARIA DEL SUR S.A."
-    },
-    {
-      "ticker": "IZER",
-      "nombre": "IZERTIS, S.A."
-    },
-    {
-      "ticker": "LIB",
-      "nombre": "LIBERTAS 7"
-    },
-    {
-      "ticker": "LLYC",
-      "nombre": "LLORENTE Y CUENCA, S.A."
-    },
-    {
-      "ticker": "MDF",
-      "nombre": "DURO FELGUERA, S.A."
-    },
-    {
-      "ticker": "MTB",
-      "nombre": "MONTEBALITO, S.A."
-    },
-    {
-      "ticker": "NAT",
-      "nombre": "NATAC NATURAL INGREDIENTS, S.A."
-    },
-    {
-      "ticker": "NTH",
-      "nombre": "NATURHOUSE HEALTH, S.A"
-    },
-    {
-      "ticker": "SNG",
-      "nombre": "SINGULAR PEOPLE S.A."
-    },
-    {
-      "ticker": "SOL",
-      "nombre": "SOLTEC POWER HOLDINGS, S.A."
-    },
-    {
-      "ticker": "SQRL",
-      "nombre": "SQUIRREL MEDIA, S.A."
-    },
-    {
-      "ticker": "TSK",
-      "nombre": "TSK ELECTRONICA Y ELECTRICIDAD,"
-    },
-    {
-      "ticker": "VYT",
-      "nombre": "VYTRUS BIOTECH, S.A."
+      "ticker": "BYTE",
+      "nombre": "BYTETRAVEL, S.A."
     }
   ],
   "salieron": [],
   "totales": {
-    "conCambios": 88,
-    "conSenal": 51,
-    "universo": 130
+    "conCambios": 108,
+    "conSenal": 56,
+    "universo": 133
   }
 }
