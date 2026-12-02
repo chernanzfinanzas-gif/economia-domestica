@@ -3,7 +3,7 @@
  "ticker": "ITX",
  "empresa": "Industria de Diseño Textil, S.A.",
  "origen": "metodo-v3",
- "generado": "2026-11-18",
+ "generado": "2026-12-02",
  "revisiones": [
   {
    "periodo": "2021-Q1",
@@ -694,6 +694,40 @@
     {
      "nombre": "Deuda neta",
      "valor": -4327.0
+    }
+   ],
+   "hechos": [],
+   "origen": "metodo-v3"
+  },
+  {
+   "periodo": "2026-Q3",
+   "periodoDisplay": "9M",
+   "periodoV3": "2026-9M",
+   "fecha": "2026-10-31",
+   "fechaOrigen": "cierre",
+   "semaforoGlobal": "V",
+   "tesisSigueIntacta": true,
+   "resumen": "Ingresos +8,4 %, EBITDA +8,2 %, beneficio neto +7,8 %, margen 29,4 % (-0,04 pp) frente al mismo periodo del año anterior. Verde: nada que señalar. **Qué ha pasado** — 9M-2026 (febrero-octubre): ventas 30.525 M€ (+8,4 %; +9,3 % a tipo constante), EBITDA 8.985 M€ (+8,2 %), EBIT 6.431 M€ (+8,2 %) y beneficio neto 4.982 M€ (+7,8 %). Margen EBITDA 29,4 % (−0,04 pp). El tercer trimestre acelera: ventas +9,7 % y beneficio +9,3 %. Caja neta 11.517 M€ (11.268 hace un año). Cifras cotejadas con la cuenta de resultados del documento; el EBITDA del año anterior lo calcula el lector a partir del % (8.304 frente a los 8.303 de la tabla: redondeo).\n\n**Por qué** — Crecimiento de venta en tienda y online y margen bruto del 59,9 % (+25 pb). Los gastos operativos crecen un 9,1 %, por encima de las ventas, por el «incremento de los costes de transporte derivado de las disrupciones en Oriente Medio». Todo es recurrente; no hay partidas puntuales.\n\n**Semáforo** — Verde bien puesto. No abre ni cierra señales; la S3 (cotización 57,70 € frente a un PO bull de 48,25 €) ya está revisada y no cambia.\n\n**Qué vigilar** — Los gastos operativos crecen más que las ventas (+10,7 % frente a +9,7 % en el 3T); las existencias, +13 % frente a ventas +8,4 %. La guía: margen bruto estable (±50 pb), divisa −1 % en ventas e inversión de unos 2.300 M€ más 200 M€ extraordinarios. Inicio del 4T: +8 % a tipo constante (1 al 28 de noviembre).\n\n**Lectura** — Aprobar. No toca la tesis (ESPERAR por precio).",
+   "metricas": [
+    {
+     "nombre": "Ingresos",
+     "valor": 30525.0
+    },
+    {
+     "nombre": "EBITDA",
+     "valor": 8985.0
+    },
+    {
+     "nombre": "Margen EBITDA",
+     "valor": 29.4
+    },
+    {
+     "nombre": "EBIT",
+     "valor": 6431.0
+    },
+    {
+     "nombre": "Beneficio neto",
+     "valor": 4982.0
     }
    ],
    "hechos": [],

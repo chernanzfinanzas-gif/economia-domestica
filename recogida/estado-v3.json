@@ -1,29 +1,17 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T10:45",
+ "generado": "2026-12-02T11:45",
  "origen": "metodo-v3",
- "revisiones_pendientes": [
-  {
-   "carpeta": "ITX 2026-9M",
-   "ticker": "ITX",
-   "periodos": [
-    "2026-9M"
-   ],
-   "tipo": "pase",
-   "creada": "2026-12-02T08:18",
-   "semaforo": "V",
-   "frase": "Qué ha pasado — 9M-2026 (febrero-octubre): ventas 30.525 M€ (+8,4 %; +9,3 % a tipo constante), EBITDA 8.985 M€ (+8,2 %), EBIT 6.431 M€ (+8,2 %) y beneficio neto 4.982 M€ (+7,8 %). Margen EBITDA 29,4 % (−0,04 pp). El tercer trimestre acelera"
-  }
- ],
- "n_pendientes": 1,
+ "revisiones_pendientes": [],
+ "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-02T10:45",
+  "cuando": "2026-12-02T11:45",
   "ficheros": [
-   "dossiers/PUIG.html",
-   "dossiers/PUIG.json",
-   "dossiers/trimestral/PUIG-trim.json",
-   "dossiers/v3/PUIG.html",
-   "fichas/PUIG.json",
+   "dossiers/ITX.html",
+   "dossiers/ITX.json",
+   "dossiers/trimestral/ITX-trim.json",
+   "dossiers/v3/ITX.html",
+   "fichas/ITX.json",
    "fichas/_resumen.json"
   ]
  },

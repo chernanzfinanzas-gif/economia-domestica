@@ -5,7 +5,7 @@
  "ticker": "ITX",
  "empresa": "Industria de Diseño Textil, S.A.",
  "fecha": "2026-11-18",
- "revisadoEl": "2026-11-12",
+ "revisadoEl": "2026-12-02",
  "rating": "AA",
  "score": 82.1,
  "decision": "ESPERAR",
@@ -15,7 +15,7 @@
  "poBull": 48.25,
  "entMin": 35.96,
  "entMax": 35.98,
- "stop": 25.64,
+ "stop": 25.71,
  "dpaPrevisto": 1.75,
  "moat": "66,3 sobre 100 · MOAT MODERADO. Es moda: la ventaja de la proximidad y la logística se vuelve a jugar cada temporada",
  "catalizadores": [
@@ -37,7 +37,7 @@
  ],
  "bull": "48,25 € — escenario optimista: la reforma de tiendas y el online devuelven el crecimiento a la media de la década",
  "bear": "35,96 € — escenario pesimista: la desaceleración de la serie continúa: +35,9 %, +17,5 %, +10,4 %, +7,5 % y +3,2 % de 2021 a 2025",
- "resumen": "La mejor empresa del universo a un precio muy por encima de su valor. A 59,06 € (4-nov) el margen es del −29,4 %; las otras tres condiciones se cumplen (bear a −0,1 % desde la entrada máxima, rating AA y moat 66,3). Pasa a MANTENER por debajo de unos 39,69 € (PO/1,05) y a COMPRAR por debajo de 36,24 €. La señal S3 (revisada el 29-oct: REAFIRMAR) sale reforzada: la cotización está un 21 % por encima del PO bull (48,62 €), y el método lo lee como salida parcial razonable, no como venta total. Revisión del 12-nov: corregida la tasa de descuento (del 7,0 % al 9,46 %), el precio objetivo baja de 48,71 a 41,68 € y con él el bear, el bull, la banda y el stop; la decisión no cambia.",
+ "resumen": "ESPERAR con la cotización de 57,70 € (2026-12-01): precio objetivo 41,38 € (bear 35,96 · bull 48,25), margen −28,3 %. Banda de entrada 35,96–35,98 €, stop de tesis 25,71 €.",
  "dividendSafety": {
   "score": 64,
   "banda": "Seguro",
@@ -57,7 +57,7 @@
   "motivos": [
    "Seguro: cobertura OE 1.22x · payout 89 % · 1 recorte(s) del DPA"
   ],
-  "calculadoEl": "2026-11-18",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3",
   "shareholderYield": 3.18
  },
@@ -98,31 +98,31 @@
   "flags": [],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-18",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": 18.42,
+  "gImplicito": 17.48,
   "gIntrinseco": 13.05,
-  "veredicto": "HEROICO",
-  "motivo": "IMPROBABLE (más de 1,4 veces lo que la empresa se puede autofinanciar)",
-  "calculadoEl": "2026-11-18",
+  "veredicto": "EXIGENTE",
+  "motivo": "EXIGENTE (entre 1 y 1,4 veces el g intrínseco 13,1 %)",
+  "calculadoEl": "2026-12-02",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 4732.5256,
-   "wacc": 9.424,
+   "wacc": 9.314,
    "gTV": 2.0,
    "ratioG2": 0.7,
    "acciones": 3110.045,
    "deudaNeta": -5246.639,
    "modo": "EV",
-   "precioBase": 60.08,
-   "gBase": 21.82,
-   "fechaBase": "2026-11-11",
-   "congeladoEl": "2026-11-18",
+   "precioBase": 57.7,
+   "gBase": 20.39,
+   "fechaBase": "2026-12-01",
+   "congeladoEl": "2026-12-02",
    "validado": false,
-   "desviacion": 3.4
+   "desviacion": 2.91
   }
  }
 }
