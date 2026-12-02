@@ -1,19 +1,25 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T08:45",
+ "generado": "2026-12-02T09:45",
  "origen": "metodo-v3",
- "revisiones_pendientes": [],
- "n_pendientes": 0,
+ "revisiones_pendientes": [
+  {
+   "carpeta": "ITX 2026-9M",
+   "ticker": "ITX",
+   "periodos": [
+    "2026-9M"
+   ],
+   "tipo": "pase",
+   "creada": "2026-12-02T08:18",
+   "semaforo": "V",
+   "frase": "Qué ha pasado — 9M-2026 (febrero-octubre): ventas 30.525 M€ (+8,4 %; +9,3 % a tipo constante), EBITDA 8.985 M€ (+8,2 %), EBIT 6.431 M€ (+8,2 %) y beneficio neto 4.982 M€ (+7,8 %). Margen EBITDA 29,4 % (−0,04 pp). El tercer trimestre acelera"
+  }
+ ],
+ "n_pendientes": 1,
  "ultima_subida": {
-  "cuando": "2026-12-02T08:41",
+  "cuando": "2026-12-02T09:45",
   "ficheros": [
-   "recogida/publicaciones/CABK.json",
-   "recogida/publicaciones/CLR.json",
-   "recogida/publicaciones/DESA.json",
-   "recogida/publicaciones/GIGA.json",
-   "recogida/publicaciones/ITX.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "fichas/_evolucion.json"
   ]
  },
  "rechazos": [],
@@ -1185,9 +1191,9 @@
    "ticker": "IAG",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (30/11/2026 18:41)",
    "detalle": "nº 43887: La Sociedad remite información sobre las operaciones efectuadas al amparo de su programa de recompra de acciones",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-02T09:19",
+   "como": "02-dic: ya en la Biblioteca (IAG, 2026-11-30 43887 operaciones de recompra); el cruce de hoy da faltan 0.",
    "comprobado": null
   },
   {
@@ -1209,9 +1215,33 @@
    "ticker": "",
    "que": "Error en el pase de novedades",
    "detalle": "ITX trimestral: SystemExit: on\\decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Unterminated string starting at: line 330 column 24 (char 8120)\n\n\n3e · Bloque 7 Comparativa y moat (antes del scoring: le pasa moat y visibilidad): falló\n",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-02T09:19",
+   "como": "02-dic (chat, a petición de Carlos): datos/PUIG/2024.json rehecho en una copia de trabajo (lote_base + segmentos + flujos + dividendo, los mismos pasos) y puesto en su sitio; coincide byte a byte con los 8.192 bytes que se salvaron y los otros 7 años salen idénticos a los buenos (md5 nuevo de0508892804; el cortado, en _tmp_prueba/escritura_0212). Además: la comparativa ya no se para si los datos de otra empresa no se leen (la deja fuera y avisa) y todos los .json del motor se escriben de forma segura (un corte ya no los deja a medias). Revisión «ITX 2026-9M - pendiente» preparada con su nota.",
+   "comprobado": null
+  },
+  {
+   "id": "P80e78d7b",
+   "creado": "2026-12-02T09:08",
+   "origen": "pase de novedades 02-12 08:55",
+   "ticker": "ITX",
+   "que": "La revisión del 9M de Inditex no se ha podido preparar: un fichero de datos de Puig quedó cortado a medias y hace fallar la comparativa de todas las empresas",
+   "detalle": "Inditex publicó hoy el 9M (Biblioteca ITX/Resultados: «2026-12-02 La sociedad remite información sobre resultados correspondientes a los.pdf», 07:38). El pase trimestral de ITX falla en el paso 3e (Bloque 7 Comparativa) porque datos/PUIG/2024.json mide 8.192 bytes y está cortado (JSON sin cerrar, línea 330). Se escribió el 1-dic a las 08:12 UTC, durante la reconstrucción de la ficha de PUIG que murió al cerrarse el shell (aviso Pae8690b5). Hay copia anterior en _tmp_prueba/datos_antes_reglas_1811/PUIG/2024.json (del 18-nov, puede no estar al día). Mientras no se rehaga, cualquier pase con novedades fallará en la comparativa. No se ha tocado nada de datos/.",
+   "estado": "resuelto",
+   "resuelto": "2026-12-02T09:19",
+   "como": "02-dic (chat, a petición de Carlos): datos/PUIG/2024.json rehecho en una copia de trabajo (lote_base + segmentos + flujos + dividendo, los mismos pasos) y puesto en su sitio; coincide byte a byte con los 8.192 bytes que se salvaron y los otros 7 años salen idénticos a los buenos (md5 nuevo de0508892804; el cortado, en _tmp_prueba/escritura_0212). Además: la comparativa ya no se para si los datos de otra empresa no se leen (la deja fuera y avisa) y todos los .json del motor se escriben de forma segura (un corte ya no los deja a medias). Revisión «ITX 2026-9M - pendiente» preparada con su nota.",
+   "comprobado": null
+  },
+  {
+   "id": "Pf22cd368",
+   "creado": "2026-12-02T09:14",
+   "origen": "comparativa (Bloque 7)",
+   "ticker": "PUIG",
+   "que": "Los datos de PUIG no se pueden leer: queda fuera de la comparación del universo de las demás",
+   "detalle": "JSONDecodeError: Unterminated string starting at: line 330 column 24 (char 8120). Las revisiones de las demás siguen; el moat medido de PUIG no entra en su grupo hasta que se arregle.",
+   "estado": "resuelto",
+   "resuelto": "2026-12-02T09:19",
+   "como": "02-dic (chat, a petición de Carlos): datos/PUIG/2024.json rehecho en una copia de trabajo (lote_base + segmentos + flujos + dividendo, los mismos pasos) y puesto en su sitio; coincide byte a byte con los 8.192 bytes que se salvaron y los otros 7 años salen idénticos a los buenos (md5 nuevo de0508892804; el cortado, en _tmp_prueba/escritura_0212). Además: la comparativa ya no se para si los datos de otra empresa no se leen (la deja fuera y avisa) y todos los .json del motor se escriben de forma segura (un corte ya no los deja a medias). Revisión «ITX 2026-9M - pendiente» preparada con su nota.",
    "comprobado": null
   }
  ],
