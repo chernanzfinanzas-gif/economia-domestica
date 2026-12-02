@@ -1,18 +1,21 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T14:45",
+ "generado": "2026-12-02T18:42",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-02T14:45",
+  "cuando": "2026-12-02T18:42",
   "ficheros": [
-   "dossiers/PRM.html",
-   "dossiers/PRM.json",
-   "dossiers/trimestral/PRM-trim.json",
-   "dossiers/v3/PRM.html",
-   "fichas/PRM.json",
-   "fichas/_resumen.json"
+   "recogida/publicaciones/AZK.json",
+   "recogida/publicaciones/CMO.json",
+   "recogida/publicaciones/ITX.json",
+   "recogida/publicaciones/PRM.json",
+   "recogida/publicaciones/PRS.json",
+   "recogida/publicaciones/REP.json",
+   "recogida/publicaciones/SQRL.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-12.json"
   ]
  },
  "rechazos": [],
