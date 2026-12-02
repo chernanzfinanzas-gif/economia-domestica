@@ -480,11 +480,18 @@
   /* ---------------- REVISIONES E HISTORIAL ---------------- */
   function revisiones(F,t){
     var V=F.vigilancia||{}, S=V.semaforo_empresa||{}, I=S.intermedios||{}, E=S.ejercicios||{}, H=V.historico_revisiones||{}, JV=F.juicio_vigilancia||{}, NP=JV.notas_periodo||{}, h='';
-    var ys={}; Object.keys(I).concat(Object.keys(E)).forEach(function(k){ ys[k.slice(0,4)]=1; }); var YS=Object.keys(ys).sort().reverse();
+    /* 2-dic-2026 (Carlos: «la de Inditex ha salido como la revisión del año»): con el ejercicio cerrado entre enero y marzo
+       (Inditex en enero, eDreams en marzo) el ejercicio «2026» acaba a principios de 2026 y sus trimestres son 2025-3M, 2025-S1 y
+       2025-9M. Antes se pintaba en la fila de 2026, junto a los trimestres del ejercicio siguiente, y su nota salía como la más
+       reciente. Ahora va en la fila de sus trimestres («2025-26») y se ordena antes del 1T siguiente. */
+    var adel=(+String(F.cierre_fiscal||'12-31').slice(0,2)||12)<=3, esA=function(k){ return /^\d{4}$/.test(k); };
+    var fila=function(k){ return (adel&&esA(k))?String(+k-1):k.slice(0,4); };
+    var anual=function(y){ return adel?String(+y+1):y; }, rot=function(y){ return adel?y+'-'+String(+y+1).slice(2):y; };
+    var ys={}; Object.keys(I).concat(Object.keys(E)).forEach(function(k){ ys[fila(k)]=1; }); var YS=Object.keys(ys).sort().reverse();
     var cell=function(k){ var x=I[k]||E[k]; if(!x) return '<td class="nf-sx">—</td>'; var f=x.final||x.automatico, c={V:'#16A34A',A:'#F59E0B',R:'#DC2626'}[f]||'#CBD5E1', cor=x.final&&x.automatico&&x.final!==x.automatico;
       var tx=(H[k]&&H[k].texto)||''; return '<td class="nf-sx" title="'+esc(tx)+'"><i style="background:'+c+'"></i>'+(cor?'✎':'')+'</td>'; };
-    if(YS.length) h+=card('Semáforo de cada resultado','verde · ámbar · rojo · ✎ = corregido por el analista · pasa el ratón para leerlo','<div class="nf-tw"><table class="nf-sem"><tr><th>Año</th><th>1T</th><th>Semestre</th><th>9 meses</th><th>Año</th></tr>'+YS.map(function(y){ return '<tr><td><b>'+y+'</b></td>'+cell(y+'-3M')+cell(y+'-S1')+cell(y+'-9M')+cell(y)+'</tr>'; }).join('')+'</table></div>');
-    var ord=function(k){ var y=+k.slice(0,4), p=k.slice(5); return y*10+({'3M':1,'S1':2,'9M':3}[p]||4); };
+    if(YS.length) h+=card('Semáforo de cada resultado','verde · ámbar · rojo · ✎ = corregido por el analista · pasa el ratón para leerlo','<div class="nf-tw"><table class="nf-sem"><tr><th>Año</th><th>1T</th><th>Semestre</th><th>9 meses</th><th>Año</th></tr>'+YS.map(function(y){ return '<tr><td><b>'+rot(y)+'</b></td>'+cell(y+'-3M')+cell(y+'-S1')+cell(y+'-9M')+cell(anual(y))+'</tr>'; }).join('')+'</table></div>');
+    var ord=function(k){ var y=+fila(k), p=k.slice(5); return y*10+({'3M':1,'S1':2,'9M':3}[p]||4); };
     var ks=Object.keys(H).sort(function(a,b){ return ord(b)-ord(a); }).slice(0,8);
     var bo=function(x){ return esc(x||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); };
     if(ks.length) h+=card('Notas del analista de cada periodo','las 8 últimas',ks.map(function(k){ var x=H[k], c={V:'#16A34A',A:'#F59E0B',R:'#DC2626'}[x.semaforo]||'#94A3B8'; return '<div class="nf-np" style="border-left-color:'+c+'"><b>'+esc(k)+'</b> '+bo(x.texto)+(NP[k]?'<div class="nf-mu nf-nota">'+notaMd(NP[k])+'</div>':'')+(x.correccion?'<div class="nf-mu">✎ '+bo(x.correccion)+'</div>':'')+'</div>'; }).join(''));
