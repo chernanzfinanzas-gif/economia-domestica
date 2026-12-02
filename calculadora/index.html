@@ -61,5 +61,15 @@
     }).catch(function(){});
   }
 </script>
+<script>
+  /* [02-dic-2026] Abierta desde el icono «Calculadora» del escritorio de Windows (lleva ?ventana=calc):
+     la ventana se ajusta sola al tamaño de la calculadora. Desde el móvil o desde la app no hace nada. */
+  (function(){
+    if(!/[?&]ventana=calc/.test(location.search)) return;
+    var W = 540, H = Math.min(900, (screen.availHeight || 900) - 20);
+    function ajusta(){ try{ if(Math.abs(window.outerWidth - W) > 20 || Math.abs(window.outerHeight - H) > 20) window.resizeTo(W, H); }catch(e){} }
+    ajusta(); window.addEventListener('load', ajusta);
+  })();
+</script>
 </body>
 </html>
