@@ -3,7 +3,7 @@
  "ticker": "PRM",
  "empresa": "Prim, S.A.",
  "origen": "metodo-v3",
- "generado": "2026-11-14",
+ "generado": "2026-12-02",
  "revisiones": [
   {
    "periodo": "2021-Q1",
@@ -638,6 +638,40 @@
     {
      "nombre": "Deuda neta",
      "valor": -1.5
+    }
+   ],
+   "hechos": [],
+   "origen": "metodo-v3"
+  },
+  {
+   "periodo": "2026-Q3",
+   "periodoDisplay": "9M",
+   "periodoV3": "2026-9M",
+   "fecha": "2026-09-30",
+   "fechaOrigen": "cierre",
+   "semaforoGlobal": "R",
+   "tesisSigueIntacta": true,
+   "resumen": "Ingresos +0,9 %, EBITDA -18,4 %, margen 10,9 % (-2,57 pp) frente al mismo periodo del año anterior. Rojo por: EBITDA a la baja, el margen empeora, caída de beneficio o margen. **Qué ha pasado** — 9M-2026 (enero-septiembre): cifra de negocios 183,7 M€ (+0,9 %; −0,3 % orgánico y +1,2 pp por Impulseo y Queraltó), EBITDA 20,0 M€ (−18,5 % según Prim; −18,4 % con las cifras redondeadas, frente a 24,5 M€), resultado de explotación 11,0 M€ (−31,6 %) y resultado neto 7,9 M€ (−38,8 %). Margen EBITDA 10,9 % (13,5 % en 9M-2025). Las ventas del 9M-2025 (182,1 M€) se toman de la presentación del 9M-2025, porque esta no las da en cifra (decisión de Carlos para este caso).\n\n**Por qué** — La huelga médica del primer semestre («menos cirugía programada y menos prescripciones») frenó la venta, mientras los gastos crecían con la estructura del Plan 2026-2031 («personal +6,7 %»). El margen bruto se queda igual en euros (92,8 M€) y baja al 50,5 % (51,0 %). El beneficio cae además por «un mayor tipo impositivo». La huelga es puntual; la base de costes del Plan, no.\n\n**Semáforo** — Rojo bien puesto; segundo rojo seguido tras el semestre. Abre la S2.\n\n**Qué vigilar** — En la revisión del semestre quedó escrito que, si el 9M, con las compras dentro, no devolvía el EBITDA a crecer, el rojo dejaría de ser del Plan: el EBITDA cae lo mismo que en el semestre (−18,5 % frente a −18,4 %). A favor: las ventas vuelven a crecer en el 3T (+5,2 %; +1,1 % orgánico) y la conversión a caja libre sube al 44 % (34 %), por encima del 40 % que pide el catalizador de la tesis. Deuda financiera neta de 2,4 M€ tras dos compras y 6,8 M€ de dividendos (caja neta de 2,1 M€ en diciembre). Prim anuncia «medidas de eficiencia» y mantiene los objetivos del Plan.\n\n**Lectura** — Aprobar el rojo. Toca la tesis: propongo REBAJA en la S2 (abajo).",
+   "metricas": [
+    {
+     "nombre": "Ingresos",
+     "valor": 184.0
+    },
+    {
+     "nombre": "EBITDA",
+     "valor": 20.0
+    },
+    {
+     "nombre": "Margen EBITDA",
+     "valor": 10.9
+    },
+    {
+     "nombre": "EBIT",
+     "valor": 11.0
+    },
+    {
+     "nombre": "Beneficio neto",
+     "valor": 7.9
     }
    ],
    "hechos": [],

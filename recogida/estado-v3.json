@@ -1,17 +1,17 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-02T11:45",
+ "generado": "2026-12-02T14:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-02T11:45",
+  "cuando": "2026-12-02T14:45",
   "ficheros": [
-   "dossiers/ITX.html",
-   "dossiers/ITX.json",
-   "dossiers/trimestral/ITX-trim.json",
-   "dossiers/v3/ITX.html",
-   "fichas/ITX.json",
+   "dossiers/PRM.html",
+   "dossiers/PRM.json",
+   "dossiers/trimestral/PRM-trim.json",
+   "dossiers/v3/PRM.html",
+   "fichas/PRM.json",
    "fichas/_resumen.json"
   ]
  },

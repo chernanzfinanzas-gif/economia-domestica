@@ -124,6 +124,18 @@
     "revision": "PRM señales 2026-10-28",
     "origen": "metodo-v3",
     "sinPosicion": true
+   },
+   {
+    "fecha": "2-dic-2026",
+    "fechaIso": "2026-12-02",
+    "senal": "S2",
+    "cot": 12.45,
+    "decision": "REBAJA",
+    "motivo": "Segundo rojo seguido: EBITDA 9M 20,0 M€ (−18,5 %) y margen 10,9 % (13,5 %), con las compras ya dentro desde julio (presentación 9M, CNMV OIR 43906). La causa tiene una parte puntual (la huelga médica del semestre) y otra estructural: los gastos del Plan 2026-2031 (personal +6,7 %), que el EBITDA aún no absorbe aunque las ventas vuelven a crecer en el 3T (+5,2 %). En la revisión del semestre y en la S3 del 29-oct se dejó escrito que, si el 9M no devolvía el EBITDA a crecer, la propuesta sería REBAJA: ESPERAR → REDUCIR, sin posición en cartera, hasta rehacer la tesis con el ejercicio 2026. Se vigilan el EBITDA del 4T y las medidas de eficiencia. Propuesta del pase de novedades del método v3. Confirmada por Carlos en el chat el 02-12-2026. Decidido sin posición en cartera.",
+    "revision": "PRM 2026-9M",
+    "origen": "metodo-v3",
+    "veredictoAntes": "ESPERAR",
+    "veredictoTope": "REDUCIR"
    }
   ],
   "TEF": [
@@ -733,5 +745,5 @@
    }
   ]
  },
- "actualizado": "2026-12-01"
+ "actualizado": "2026-12-02"
 }
