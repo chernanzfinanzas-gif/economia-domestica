@@ -1,24 +1,9 @@
 {
  "schemaVersion": 1,
  "actualizado": "2026-12-03",
- "ok": false,
+ "ok": true,
  "sesionIntradia": "2026-12-03",
- "faltaSesion": [
-  {
-   "ticker": "CASH",
-   "ultimaBarra": "2026-12-01",
-   "valorHistorico": 0.663,
-   "cierreAntIntradia": 0.665,
-   "difPct": -0.301
-  },
-  {
-   "ticker": "LDA",
-   "ultimaBarra": "2026-12-01",
-   "valorHistorico": 1.3,
-   "cierreAntIntradia": 1.304,
-   "difPct": -0.307
-  }
- ],
+ "faltaSesion": [],
  "discrepan": [
   {
    "ticker": "ACS",
@@ -40,6 +25,13 @@
    "valorHistorico": 28.34,
    "cierreAntIntradia": 28.62,
    "difPct": -0.978
+  },
+  {
+   "ticker": "AIR",
+   "ultimaBarra": "2026-12-03",
+   "valorHistorico": 202.6,
+   "cierreAntIntradia": 201.8,
+   "difPct": 0.396
   },
   {
    "ticker": "ANA",
@@ -79,16 +71,23 @@
   {
    "ticker": "BKT",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 13.35,
+   "valorHistorico": 13.345,
    "cierreAntIntradia": 13.585,
-   "difPct": -1.73
+   "difPct": -1.767
   },
   {
    "ticker": "CABK",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 11.41,
+   "valorHistorico": 11.405,
    "cierreAntIntradia": 11.64,
-   "difPct": -1.976
+   "difPct": -2.019
+  },
+  {
+   "ticker": "CASH",
+   "ultimaBarra": "2026-12-03",
+   "valorHistorico": 0.659,
+   "cierreAntIntradia": 0.665,
+   "difPct": -0.902
   },
   {
    "ticker": "CBAV",
@@ -100,9 +99,9 @@
   {
    "ticker": "CCEP",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 110.0,
+   "valorHistorico": 109.8,
    "cierreAntIntradia": 109.0,
-   "difPct": 0.917
+   "difPct": 0.734
   },
   {
    "ticker": "CIE",
@@ -114,9 +113,9 @@
   {
    "ticker": "COL",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 5.01,
+   "valorHistorico": 5.005,
    "cierreAntIntradia": 5.03,
-   "difPct": -0.398
+   "difPct": -0.497
   },
   {
    "ticker": "ELE",
@@ -161,13 +160,6 @@
    "difPct": 0.381
   },
   {
-   "ticker": "IBG",
-   "ultimaBarra": "2026-12-03",
-   "valorHistorico": 16.85,
-   "cierreAntIntradia": 16.75,
-   "difPct": 0.597
-  },
-  {
    "ticker": "IDR",
    "ultimaBarra": "2026-12-03",
    "valorHistorico": 64.38,
@@ -189,6 +181,13 @@
    "difPct": 1.774
   },
   {
+   "ticker": "LDA",
+   "ultimaBarra": "2026-12-03",
+   "valorHistorico": 1.27,
+   "cierreAntIntradia": 1.304,
+   "difPct": -2.607
+  },
+  {
    "ticker": "LOG",
    "ultimaBarra": "2026-12-03",
    "valorHistorico": 40.9,
@@ -198,9 +197,9 @@
   {
    "ticker": "MAP",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 4.05,
+   "valorHistorico": 4.048,
    "cierreAntIntradia": 4.114,
-   "difPct": -1.556
+   "difPct": -1.604
   },
   {
    "ticker": "MCM",
@@ -226,9 +225,9 @@
   {
    "ticker": "NEA",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 10.05,
+   "valorHistorico": 10.0,
    "cierreAntIntradia": 9.9,
-   "difPct": 1.515
+   "difPct": 1.01
   },
   {
    "ticker": "NTGY",
@@ -240,9 +239,9 @@
   {
    "ticker": "PRM",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 12.45,
+   "valorHistorico": 12.4,
    "cierreAntIntradia": 12.5,
-   "difPct": -0.4
+   "difPct": -0.8
   },
   {
    "ticker": "PSG",
@@ -296,30 +295,30 @@
   {
    "ticker": "SAN",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 10.85,
+   "valorHistorico": 10.846,
    "cierreAntIntradia": 11.034,
-   "difPct": -1.668
+   "difPct": -1.704
   },
   {
    "ticker": "SCYR",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 4.41,
+   "valorHistorico": 4.408,
    "cierreAntIntradia": 4.37,
-   "difPct": 0.915
+   "difPct": 0.87
   },
   {
    "ticker": "TEF",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 3.36,
+   "valorHistorico": 3.359,
    "cierreAntIntradia": 3.448,
-   "difPct": -2.552
+   "difPct": -2.581
   },
   {
    "ticker": "UNI",
    "ultimaBarra": "2026-12-03",
-   "valorHistorico": 3.26,
+   "valorHistorico": 3.262,
    "cierreAntIntradia": 3.318,
-   "difPct": -1.748
+   "difPct": -1.688
   },
   {
    "ticker": "VID",
@@ -338,5 +337,5 @@
  ],
  "sinDato": [],
  "nota": "`cierreAnt` de intradia.json es el cierre de la sesion ANTERIOR segun Yahoo. Si no cuadra con la ultima barra de precios/, o falta una sesion o las dos fuentes no hablan del mismo dia. Las dos cosas hay que saberlas.",
- "resumen": "2 con sesion ausente, 45 con valores discrepantes, 0 sin fichero"
+ "resumen": "0 con sesion ausente, 47 con valores discrepantes, 0 sin fichero"
 }
