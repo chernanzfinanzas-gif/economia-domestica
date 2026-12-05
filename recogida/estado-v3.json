@@ -1,14 +1,16 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-05T12:45",
+ "generado": "2026-12-05T13:01",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-05T12:45",
+  "cuando": "2026-12-05T13:01",
   "ficheros": [
-   "recogida/publicaciones/AENA.json",
-   "recogida/publicaciones/DESA.json",
+   "recogida/publicaciones/SQRL.json",
+   "recogida/publicaciones/TSK.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2025-11.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
@@ -30,7 +32,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 14
+   "dias": 15
   }
  ],
  "pendientes_sistema": [
