@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-04T18:45",
+ "generado": "2026-12-05T09:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1238,6 +1238,18 @@
    "estado": "resuelto",
    "resuelto": "2026-12-02T09:19",
    "como": "02-dic (chat, a petición de Carlos): datos/PUIG/2024.json rehecho en una copia de trabajo (lote_base + segmentos + flujos + dividendo, los mismos pasos) y puesto en su sitio; coincide byte a byte con los 8.192 bytes que se salvaron y los otros 7 años salen idénticos a los buenos (md5 nuevo de0508892804; el cortado, en _tmp_prueba/escritura_0212). Además: la comparativa ya no se para si los datos de otra empresa no se leen (la deja fuera y avisa) y todos los .json del motor se escriben de forma segura (un corte ya no los deja a medias). Revisión «ITX 2026-9M - pendiente» preparada con su nota.",
+   "comprobado": null
+  },
+  {
+   "id": "P3c583fe3",
+   "creado": "2026-12-05T08:58",
+   "origen": "cruce con la nube",
+   "ticker": "BBVA",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-04 19:16)",
+   "detalle": "nº 43944: La Sociedad comunica información sobre la ejecución parcial del acuerdo de reducción de capital por amortización de las ",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
    "comprobado": null
   }
  ],
