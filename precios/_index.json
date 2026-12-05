@@ -28,8 +28,8 @@
 "ticker": "ADX",
 "symbol": "ADX.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "ADZ",
@@ -56,8 +56,8 @@
 "ticker": "AI",
 "symbol": "AI.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "AIR",
@@ -84,8 +84,8 @@
 "ticker": "ALQ",
 "symbol": "ALQ.MC",
 "desde": "2018-07-11",
-"hasta": "2026-12-03",
-"n": 2151
+"hasta": "2026-12-04",
+"n": 2152
 },
 {
 "ticker": "AMP",
@@ -126,8 +126,8 @@
 "ticker": "APG",
 "symbol": "APG.MC",
 "desde": "2022-08-10",
-"hasta": "2026-12-03",
-"n": 1105
+"hasta": "2026-12-04",
+"n": 1106
 },
 {
 "ticker": "ARM",
@@ -182,15 +182,15 @@
 "ticker": "BKY",
 "symbol": "BKY.MC",
 "desde": "2018-07-19",
-"hasta": "2026-12-03",
-"n": 2144
+"hasta": "2026-12-04",
+"n": 2145
 },
 {
 "ticker": "BYTE",
 "symbol": "BYTE.MC",
 "desde": "2026-01-02",
-"hasta": "2026-12-03",
-"n": 237
+"hasta": "2026-12-04",
+"n": 238
 },
 {
 "ticker": "CABK",
@@ -210,8 +210,8 @@
 "ticker": "CASH",
 "symbol": "CASH.MC",
 "desde": "2017-03-17",
-"hasta": "2026-12-03",
-"n": 2484
+"hasta": "2026-12-04",
+"n": 2485
 },
 {
 "ticker": "CBAV",
@@ -231,8 +231,8 @@
 "ticker": "CEV",
 "symbol": "CEV.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4075
+"hasta": "2026-12-04",
+"n": 4076
 },
 {
 "ticker": "CIE",
@@ -287,8 +287,8 @@
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4075
+"hasta": "2026-12-04",
+"n": 4076
 },
 {
 "ticker": "DIA",
@@ -308,8 +308,8 @@
 "ticker": "EAT",
 "symbol": "EAT.MC",
 "desde": "2018-11-22",
-"hasta": "2026-12-03",
-"n": 2055
+"hasta": "2026-12-04",
+"n": 2056
 },
 {
 "ticker": "EBRO",
@@ -378,8 +378,8 @@
 "ticker": "EZE",
 "symbol": "EZE.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "FAE",
@@ -413,8 +413,8 @@
 "ticker": "GAM",
 "symbol": "GAM.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "GEST",
@@ -427,8 +427,8 @@
 "ticker": "GGR",
 "symbol": "GGR.MC",
 "desde": "2023-04-17",
-"hasta": "2026-12-03",
-"n": 929
+"hasta": "2026-12-04",
+"n": 930
 },
 {
 "ticker": "GIGA",
@@ -539,8 +539,8 @@
 "ticker": "LDA",
 "symbol": "LDA.MC",
 "desde": "2021-05-04",
-"hasta": "2026-12-03",
-"n": 1432
+"hasta": "2026-12-04",
+"n": 1433
 },
 {
 "ticker": "LGT",
@@ -560,8 +560,8 @@
 "ticker": "LLN",
 "symbol": "LLN.MC",
 "desde": "2015-07-29",
-"hasta": "2026-12-03",
-"n": 2907
+"hasta": "2026-12-04",
+"n": 2908
 },
 {
 "ticker": "LLYC",
@@ -581,8 +581,8 @@
 "ticker": "MAKS",
 "symbol": "MAKS.MC",
 "desde": "2020-07-31",
-"hasta": "2026-12-03",
-"n": 1625
+"hasta": "2026-12-04",
+"n": 1626
 },
 {
 "ticker": "MAP",
@@ -602,8 +602,8 @@
 "ticker": "MDF",
 "symbol": "MDF.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "MEL",
@@ -623,8 +623,8 @@
 "ticker": "MTB",
 "symbol": "MTB.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "MTS",
@@ -644,8 +644,8 @@
 "ticker": "NAT",
 "symbol": "NAT.MC",
 "desde": "2013-12-04",
-"hasta": "2026-12-03",
-"n": 3325
+"hasta": "2026-12-04",
+"n": 3326
 },
 {
 "ticker": "NEA",
@@ -672,29 +672,29 @@
 "ticker": "NXT",
 "symbol": "NXT.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "NYE",
 "symbol": "NYE.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "OHLA",
 "symbol": "OHLA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "OLE",
 "symbol": "OLE.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "ORY",
@@ -742,8 +742,8 @@
 "ticker": "PVA",
 "symbol": "PVA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "R4",
@@ -763,8 +763,8 @@
 "ticker": "REN",
 "symbol": "REN.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "REP",
@@ -777,8 +777,8 @@
 "ticker": "RIO",
 "symbol": "RIO.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "RJF",
@@ -791,8 +791,8 @@
 "ticker": "RLIA",
 "symbol": "RLIA.MC",
 "desde": "2007-06-06",
-"hasta": "2026-12-03",
-"n": 4972
+"hasta": "2026-12-04",
+"n": 4973
 },
 {
 "ticker": "ROVI",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-03",
-"n": 3928
+"hasta": "2026-12-04",
+"n": 3929
 },
 {
 "ticker": "SLR",
@@ -840,22 +840,22 @@
 "ticker": "SNG",
 "symbol": "SNG.MC",
 "desde": "2021-12-01",
-"hasta": "2026-12-03",
-"n": 1281
+"hasta": "2026-12-04",
+"n": 1282
 },
 {
 "ticker": "SOL",
 "symbol": "SOL.MC",
 "desde": "2020-10-28",
-"hasta": "2026-12-03",
-"n": 1562
+"hasta": "2026-12-04",
+"n": 1563
 },
 {
 "ticker": "SQRL",
 "symbol": "SQRL.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "TEF",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4073
+"hasta": "2026-12-04",
+"n": 4074
 },
 {
 "ticker": "UNI",
@@ -931,8 +931,8 @@
 "ticker": "VOC",
 "symbol": "VOC.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-03",
-"n": 4074
+"hasta": "2026-12-04",
+"n": 4075
 },
 {
 "ticker": "VYT",
@@ -943,7 +943,188 @@
 }
 ],
 "fallos": [],
-"corregidos": [],
+"corregidos": [
+{
+"ticker": "ADZ",
+"fecha": "2026-12-04",
+"anterior": 6.5,
+"nuevo": 6.35
+},
+{
+"ticker": "AEDAS",
+"fecha": "2026-12-04",
+"anterior": 23.85,
+"nuevo": 23.8
+},
+{
+"ticker": "AIR",
+"fecha": "2026-12-04",
+"anterior": 200.7,
+"nuevo": 203.0
+},
+{
+"ticker": "APAM",
+"fecha": "2026-12-04",
+"anterior": 32.7,
+"nuevo": 32.84
+},
+{
+"ticker": "ARM",
+"fecha": "2026-12-04",
+"anterior": 13.9,
+"nuevo": 13.8
+},
+{
+"ticker": "CCEP",
+"fecha": "2026-12-04",
+"anterior": 111.6,
+"nuevo": 112.2
+},
+{
+"ticker": "CLR",
+"fecha": "2026-12-04",
+"anterior": 19.75,
+"nuevo": 20.0
+},
+{
+"ticker": "CMO",
+"fecha": "2026-12-04",
+"anterior": 38.0,
+"nuevo": 38.4
+},
+{
+"ticker": "COL",
+"fecha": "2026-12-04",
+"anterior": 5.01,
+"nuevo": 5.015
+},
+{
+"ticker": "ECO",
+"fecha": "2026-12-04",
+"anterior": 3.38,
+"nuevo": 3.31
+},
+{
+"ticker": "EDR",
+"fecha": "2026-12-04",
+"anterior": 4.17,
+"nuevo": 4.165
+},
+{
+"ticker": "GRF",
+"fecha": "2026-12-04",
+"anterior": 9.59,
+"nuevo": 9.594
+},
+{
+"ticker": "IAG",
+"fecha": "2026-12-04",
+"anterior": 5.42,
+"nuevo": 5.416
+},
+{
+"ticker": "IBG",
+"fecha": "2026-12-04",
+"anterior": 17.0,
+"nuevo": 16.95
+},
+{
+"ticker": "IMC",
+"fecha": "2026-12-04",
+"anterior": 3.66,
+"nuevo": 3.65
+},
+{
+"ticker": "LGT",
+"fecha": "2026-12-04",
+"anterior": 5.02,
+"nuevo": 5.08
+},
+{
+"ticker": "LIB",
+"fecha": "2026-12-04",
+"anterior": 3.01,
+"nuevo": 3.03
+},
+{
+"ticker": "LLYC",
+"fecha": "2026-12-04",
+"anterior": 2.9,
+"nuevo": 2.88
+},
+{
+"ticker": "MAP",
+"fecha": "2026-12-04",
+"anterior": 4.06,
+"nuevo": 4.058
+},
+{
+"ticker": "MCM",
+"fecha": "2026-12-04",
+"anterior": 9.84,
+"nuevo": 9.9
+},
+{
+"ticker": "NEA",
+"fecha": "2026-12-04",
+"anterior": 9.82,
+"nuevo": 10.05
+},
+{
+"ticker": "ORY",
+"fecha": "2026-12-04",
+"anterior": 2.38,
+"nuevo": 2.376
+},
+{
+"ticker": "R4",
+"fecha": "2026-12-04",
+"anterior": 21.3,
+"nuevo": 21.4
+},
+{
+"ticker": "SAB",
+"fecha": "2026-12-04",
+"anterior": 3.49,
+"nuevo": 3.492
+},
+{
+"ticker": "SAN",
+"fecha": "2026-12-04",
+"anterior": 10.64,
+"nuevo": 10.644
+},
+{
+"ticker": "SCYR",
+"fecha": "2026-12-04",
+"anterior": 4.38,
+"nuevo": 4.376
+},
+{
+"ticker": "TEF",
+"fecha": "2026-12-04",
+"anterior": 3.4,
+"nuevo": 3.402
+},
+{
+"ticker": "TLGO",
+"fecha": "2026-12-04",
+"anterior": 2.35,
+"nuevo": 2.345
+},
+{
+"ticker": "TUB",
+"fecha": "2026-12-04",
+"anterior": 2.73,
+"nuevo": 2.725
+},
+{
+"ticker": "UNI",
+"fecha": "2026-12-04",
+"anterior": 3.24,
+"nuevo": 3.236
+}
+],
 "revisar": [],
 "eventos": []
 }
