@@ -1,13 +1,14 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-05T11:45",
+ "generado": "2026-12-05T12:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-05T11:45",
+  "cuando": "2026-12-05T12:45",
   "ficheros": [
-   "recogida/publicaciones/GRF.json",
+   "recogida/publicaciones/AENA.json",
+   "recogida/publicaciones/DESA.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
