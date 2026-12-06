@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-11-30",
+  "generadoEl": "2026-12-06",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
       "empresa": "Atresmedia",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -119,7 +119,7 @@
       "cobertura": {
         "semanal": "2026-11-30",
         "trimestral": "2026-07-29",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -146,7 +146,7 @@
       "empresa": "Aena",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -195,7 +195,7 @@
       "empresa": "Amadeus",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -279,7 +279,7 @@
       "empresa": "Azkoyen",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -292,17 +292,17 @@
           "tipo": "opa",
           "naturaleza": "situacion",
           "severidad": "alta",
-          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
-          "fecha": "2026-11-25",
-          "fuente": "CNMV OIR 43834 (25-nov-2026) y OIR 43846 (27-nov-2026)",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-02",
+          "fuente": "CNMV IP 3441 (2-dic-2026)",
           "exigeAccion": false,
           "ultimaNovedad": {
-            "fecha": "2026-11-25",
-            "texto": "La CNMV AUTORIZA el 25-nov-2026 la OPA voluntaria de Ohmnia Electronics sobre el 100 % de Azkoyen (24.450.000 acciones) a 10,00 €/acción en efectivo; precio fijado libremente, no sometido a la CNMV como precio equitativo. Plazo de aceptación: del 27-nov al 11-dic-2026, ambos incluidos."
+            "fecha": "2026-12-02",
+            "texto": "El consejo de Azkoyen emite el 2-dic-2026 una opinión FAVORABLE a la OPA de Ohmnia a 10,00 € en efectivo (con la opinión de Lazard sobre el precio); los consejeros con acciones dicen que aceptarán. Plazo de aceptación hasta el 11-dic-2026."
           },
           "precioIntervenido": "opa-sobre-la-empresa",
-          "precioIntervenidoPorque": "OPA de Ohmnia SOBRE Azkoyen a 10,00 € en efectivo, autorizada por la CNMV el 25-nov-2026, con plazo de aceptación abierto hasta el 11-dic-2026: la oferta fija el precio.",
-          "precioIntervenidoDesde": "2026-07-24"
+          "precioIntervenidoPorque": "OPA de Ohmnia sobre el 100 % de Azkoyen a 10,00 € en efectivo, autorizada por la CNMV el 25-nov-2026: la cotización queda anclada al precio de la oferta.",
+          "precioIntervenidoDesde": "2026-11-25"
         },
         {
           "id": "coyuntura",
@@ -328,7 +328,7 @@
       "empresa": "Bankinter",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -339,7 +339,7 @@
       "empresa": "CIE",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -368,7 +368,7 @@
       "cobertura": {
         "semanal": "2026-11-30",
         "trimestral": "2026-08-23",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -422,7 +422,7 @@
       "empresa": "Endesa",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -492,7 +492,7 @@
       "empresa": "Enagas",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -603,7 +603,7 @@
       "empresa": "Faes Farma",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -646,7 +646,7 @@
       "empresa": "Fluidra",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -688,7 +688,7 @@
       "empresa": "Iberdrola",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -769,7 +769,7 @@
       "empresa": "Inditex",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -780,7 +780,7 @@
       "empresa": "Logista",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -838,7 +838,7 @@
       "empresa": "Mapfre",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -911,7 +911,7 @@
       "empresa": "Miquel y Costas",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -969,7 +969,7 @@
       "empresa": "Naturgy",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1031,7 +1031,7 @@
       "empresa": "Prim",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1079,16 +1079,16 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "baja",
-          "origen": "barrido universo 2026-11-01 (completo)",
-          "fecha": "2026-10-27",
-          "fuente": "https://www.cnmv.es/portal/otra-informacion-relevante/resultado-oir?nif=A28165587&lang=es",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-02",
+          "fuente": "CNMV OIR 43926 y 43927 (4-dic-2026)",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "",
           "precioIntervenidoDesde": null,
           "ultimaNovedad": {
-            "fecha": "2026-10-30",
-            "texto": "Se aclara el aviso: es una fusión intragrupo. Prim, S.A. absorbe a Teyder, S.L.U., que le pertenece al 100 % de forma directa (es filial desde 2022, según un agregador). Va por el procedimiento simplificado (art. 53 RDL 5/2023): sin ampliación de capital, sin ecuación de canje, sin cambio de estatutos y sin compensación a los accionistas. No hay parte vinculada externa ni dilución. Efectos contables desde el 1-ene-2026. Junta extraordinaria telemática el 1-dic (1ª) o el 2-dic (2ª, la prevista), a las 12:00."
+            "fecha": "2026-12-02",
+            "texto": "La junta extraordinaria del 2-dic-2026 (2ª convocatoria) aprueba la fusión por absorción de Teyder, S.L.U. por Prim; surtirá efecto con la inscripción en el Registro Mercantil."
           }
         }
       ],
@@ -1108,7 +1108,7 @@
       "empresa": "Redeia",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1190,6 +1190,21 @@
           "vigenteHasta": "2026-12-05",
           "resueltoEl": null,
           "desenlace": null
+        },
+        {
+          "id": "soc-otro-presidencia",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Según prensa (3-dic-2026), la presidenta no ejecutiva Beatriz Corredor dejará la presidencia y volverá en enero a su plaza de registradora, tras las elecciones del 29-N. La compañía comunica el 4-dic que NO ha presentado dimisión ni renuncia. Es la presidencia no ejecutiva; la gestión la lleva el consejero delegado.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-04",
+          "fuente": "CNMV OIR 43924 (4-dic-2026); prensa: articulo14.es, 3-dic-2026",
+          "exigeAccion": false
         }
       ],
       "revisiones": [],
@@ -1200,7 +1215,7 @@
       "empresa": "Repsol",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1326,7 +1341,7 @@
     "SAB": {
       "empresa": "Banco Sabadell",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -1381,7 +1396,7 @@
       "empresa": "Santander",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1488,7 +1503,7 @@
       "empresa": "Telefónica",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1588,7 +1603,7 @@
     "TLGO": {
       "empresa": "TLGO.MC",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1615,15 +1630,15 @@
       "empresa": "Vidrala",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
           "id": "soc-otro",
           "abiertoEl": "2026-10-20",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "resuelta",
+          "resueltoEl": "2026-12-06",
+          "desenlace": "Cerrado: las acciones de la ampliación liberada 2026 se admitieron a cotización (CNMV OIR 43755, 19-nov-2026). Queda solo el ajuste de series y PO por acción, que es del método.",
           "resumen": "Ampliación de capital liberada de 1 acción nueva por cada 20 (1.760.312 acciones; 1,80 M€ nominal). Asignación del 29-oct al 11-nov-2026. Obliga a ajustar las series de precio, la zona y el PO por acción.",
           "tipo": "otro",
           "naturaleza": "situacion",
@@ -1658,7 +1673,7 @@
       "cobertura": {
         "semanal": "2026-11-30",
         "trimestral": "2026-07-29",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1734,7 +1749,7 @@
       "empresa": "Línea Directa",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -1745,7 +1760,7 @@
       "empresa": "BBVA",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1788,7 +1803,7 @@
       "empresa": "Merlin Properties",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1860,7 +1875,7 @@
       "empresa": "CaixaBank",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -1871,7 +1886,7 @@
       "empresa": "Arteche",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1899,7 +1914,7 @@
       "empresa": "Gestamp",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1938,7 +1953,7 @@
       "empresa": "Rovi",
       "cobertura": {
         "semanal": "2026-11-30",
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1976,7 +1991,7 @@
     "CIRSA": {
       "empresa": "Cirsa Enterprises, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -1989,16 +2004,16 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "alta",
-          "origen": "barrido universo 2026-11-01 (completo)",
-          "fecha": "2026-10-29",
-          "fuente": "https://sectordeljuego.com/2026/10/29/cirsa-convoca-junta-extraordinaria/",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-11-30",
+          "fuente": "CNMV OIR 43880 y 43882 (30-nov-2026)",
           "exigeAccion": false,
           "precioIntervenido": "canje-con-ecuacion-fija",
           "precioIntervenidoPorque": "La cotización pasa a moverse con la de Lottomatica a través de la ecuación de canje fija.",
           "precioIntervenidoDesde": "2026-09-02",
           "ultimaNovedad": {
-            "fecha": "2026-10-29",
-            "texto": "Los consejos de Cirsa y Lottomatica aprobaron el proyecto común de fusión transfronteriza (8-oct-2026). Junta extraordinaria de Cirsa convocada para el 30-nov-2026 (1-dic en 2ª): canje 0,668 acciones de Lottomatica por acción, dividendo extraordinario de 1,56 €/acción (~262 M€), separación a 13,20 € con límite del 5 %. Cierre previsto 2T-2027, pendiente de competencia e inversión extranjera. Según prensa."
+            "fecha": "2026-11-30",
+            "texto": "La junta extraordinaria del 30-nov-2026 APRUEBA la fusión transfronteriza por absorción de Cirsa por Lottomatica y el dividendo extraordinario de 1,56 €/acción con cargo a prima; autoriza además repartos de hasta 100 M€ en un año. Anuncio legal publicado."
           }
         }
       ]
@@ -2006,7 +2021,7 @@
     "ANE": {
       "empresa": "Acciona Energía",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2052,7 +2067,7 @@
     "OLE": {
       "empresa": "Deoleo, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2082,7 +2097,7 @@
     "AEDAS": {
       "empresa": "AEDAS Homes, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2127,7 +2142,7 @@
     "ADX": {
       "empresa": "Audax Renovables, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2150,7 +2165,7 @@
     "OHLA": {
       "empresa": "OHLA, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2190,7 +2205,7 @@
     "TRE": {
       "empresa": "Técnicas Reunidas, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2214,7 +2229,7 @@
     "MEL": {
       "empresa": "Meliá Hotels",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2254,7 +2269,7 @@
     "NYE": {
       "empresa": "Nyesa Valores Corporación, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2281,7 +2296,7 @@
     "AMP": {
       "empresa": "Amper, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2305,7 +2320,7 @@
     "CEV": {
       "empresa": "Cevasa",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2345,7 +2360,7 @@
     "R4": {
       "empresa": "Renta 4 Banco",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [],
@@ -2356,7 +2371,7 @@
     "SCYR": {
       "empresa": "Sacyr",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2364,7 +2379,7 @@
     "FCC": {
       "empresa": "FCC",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2372,16 +2387,16 @@
     "UNI": {
       "empresa": "Unicaja",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
         {
           "id": "soc-otro",
           "abiertoEl": "2026-11-01",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "resuelta",
+          "resueltoEl": "2026-12-06",
+          "desenlace": "Cerrado: la junta extraordinaria del 17-nov-2026 aprobó todos los acuerdos y el consejo reeligió a Isidro Rubiales como consejero delegado (CNMV OIR 43694). Sin nada extraordinario.",
           "resumen": "Unicaja publicó en la CNMV (OIR, 14-oct-2026) la convocatoria de una junta general extraordinaria con propuestas de acuerdo. Contenido y fecha de la junta: Pte. Revisión (documento no legible; la prensa de resultados del 30-oct no la menciona).",
           "tipo": "otro",
           "naturaleza": "situacion",
@@ -2406,7 +2421,7 @@
     "ANA": {
       "empresa": "Acciona",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2448,7 +2463,7 @@
     "ACX": {
       "empresa": "Acerinox",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [],
@@ -2459,7 +2474,7 @@
     "AIR": {
       "empresa": "Airbus",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2467,7 +2482,7 @@
     "FER": {
       "empresa": "Ferrovial",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2475,7 +2490,7 @@
     "MTS": {
       "empresa": "ArcelorMittal",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2483,7 +2498,7 @@
     "IDR": {
       "empresa": "Indra",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2522,14 +2537,31 @@
     "GRF": {
       "empresa": "GRF",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-12-01",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Sale el consejero delegado: el consejo y D. José Ignacio Abia acuerdan no renovar su contrato, que vence el 31-mar-2027. El sucesor se elegirá en un proceso de selección. Reiteran las previsiones de 2026.",
+          "tipo": "otro",
+          "naturaleza": "hecho",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-01",
+          "fuente": "CNMV OIR 43895 (1-dic-2026)",
+          "exigeAccion": false,
+          "caducaEl": "2026-12-31"
+        }
+      ]
     },
     "COL": {
       "empresa": "Inmobiliaria Colonial",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2553,14 +2585,14 @@
     "ALM": {
       "empresa": "ALM",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "PUIG": {
       "empresa": "Puig",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2602,14 +2634,14 @@
     "GRE": {
       "empresa": "GRE",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ENO": {
       "empresa": "Elecnor",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2637,7 +2669,7 @@
     "CAF": {
       "empresa": "CAF",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2645,14 +2677,14 @@
     "MAKS": {
       "empresa": "MAKS",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "HOME": {
       "empresa": "Neinor Homes",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2676,28 +2708,28 @@
     "LLN": {
       "empresa": "LLN",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "RLIA": {
       "empresa": "RLIA",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "MVC": {
       "empresa": "MVC",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "PHM": {
       "empresa": "PharmaMar",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2705,7 +2737,7 @@
     "PSG": {
       "empresa": "Prosegur",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -2713,35 +2745,52 @@
     "ENC": {
       "empresa": "ENC",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "GSJ": {
       "empresa": "GSJ",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "TUB": {
       "empresa": "TUB",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "NXT": {
       "empresa": "NXT",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-11-19",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Junta extraordinaria el 22-dic (1ª) / 23-dic-2026 (2ª) para emitir 20 M€ de obligaciones convertibles para financiar adquisiciones del plan 2026-2030; compromisos de suscripción de 17,5 M€ (13,5 M€ de Businessgate, accionista de referencia). Dilución potencial: Pte. Revisión.",
+          "tipo": "otro",
+          "naturaleza": "hecho",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-11-19",
+          "fuente": "CNMV OIR 43757 (19-nov-2026)",
+          "exigeAccion": false,
+          "caducaEl": "2026-12-19"
+        }
+      ]
     },
     "ALNT": {
       "empresa": "Alantra Partners",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2765,28 +2814,44 @@
     "RJF": {
       "empresa": "RJF",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ARM": {
       "empresa": "ARM",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "AI": {
       "empresa": "AI",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-concurso-filial",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "La filial Manresa Automation Systems, S.A. (antes Airtificial Intelligent Robots, S.A.U.) pide el concurso voluntario de acreedores en el juzgado mercantil de Barcelona, por la caída de la automoción en Europa. El grupo se centra en defensa, aeronáutica e infraestructuras. Peso de la filial en ventas y deuda: Pte. Revisión. La matriz no está en concurso.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-11-30",
+          "fuente": "CNMV IP 3439 (30-nov-2026)",
+          "exigeAccion": false
+        }
+      ]
     },
     "NEA": {
       "empresa": "Nicolás Correa",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2810,35 +2875,35 @@
     "VOC": {
       "empresa": "VOC",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ADZ": {
       "empresa": "ADZ",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "EZE": {
       "empresa": "EZE",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "REN": {
       "empresa": "REN",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "CCEP": {
       "empresa": "Coca-Cola Europacific",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2865,14 +2930,14 @@
     "CLNX": {
       "empresa": "CLNX",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "IBG": {
       "empresa": "Iberpapel",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -2896,7 +2961,7 @@
     "ORY": {
       "empresa": "ORY",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2922,14 +2987,14 @@
     "DIA": {
       "empresa": "DIA",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "RIO": {
       "empresa": "Bodegas Riojanas, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -2955,63 +3020,80 @@
     "EAT": {
       "empresa": "EAT",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "SOL": {
       "empresa": "SOL",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "DESA": {
       "empresa": "DESA",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-12-01",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Ampliación de capital dineraria con derecho de suscripción preferente: 266.979 acciones nuevas (3 por cada 20; +15 % del capital) a 18,80 €, 5,02 M€ efectivos, con suscripción incompleta. Periodo preferente del 4 al 17-dic-2026; colocadora GVC Gaesco. La junta extraordinaria del 1-dic lo aprobó por unanimidad (86 % del capital presente). Destino de los fondos: Pte. Revisión.",
+          "tipo": "otro",
+          "naturaleza": "hecho",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-01",
+          "fuente": "CNMV IP 3440 y OIR 43899 (1-dic-2026)",
+          "exigeAccion": false,
+          "caducaEl": "2026-12-31"
+        }
+      ]
     },
     "ECO": {
       "empresa": "ECO",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "GAM": {
       "empresa": "GAM",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ISUR": {
       "empresa": "ISUR",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "LIB": {
       "empresa": "LIB",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "MTB": {
       "empresa": "MTB",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ATRY": {
       "empresa": "ATRY",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3024,20 +3106,24 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "media",
-          "origen": "revisión de alertas 2026-11-15 (lista de comunicaciones CNMV/BME del PC, 8 a 15-nov)",
-          "fecha": "2026-11-12",
-          "fuente": "CNMV OIR 43618 / 43619 / 43620 (12-nov-2026)",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-04",
+          "fuente": "CNMV OIR 43888 (30-nov) y OIR 43943 (4-dic-2026)",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "Refinanciación de deuda: no hay oferta sobre la empresa; la cotización sigue libre.",
-          "precioIntervenidoDesde": null
+          "precioIntervenidoDesde": null,
+          "ultimaNovedad": {
+            "fecha": "2026-12-04",
+            "texto": "La junta extraordinaria del 27-nov-2026 aprueba los acuerdos y la asamblea de bonistas del 2-dic (90 % del nominal) aprueba novar los convertibles de 2023: vencimiento al 30-sep-2033, nuevo tipo, menor precio de conversión y subordinación a una nueva financiación senior. Eficacia condicionada a firmar esa financiación senior y el contrato entre acreedores antes del 31-dic-2026."
+          }
         }
       ]
     },
     "CASH": {
       "empresa": "Prosegur Cash",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -3045,7 +3131,7 @@
     "IMC": {
       "empresa": "Inmocemento",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -3053,28 +3139,45 @@
     "LGT": {
       "empresa": "LGT",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "NTH": {
       "empresa": "NTH",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "SQRL": {
       "empresa": "SQRL",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-11-18",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Profit warning: rebaja las previsiones de 2026 a ingresos de 280-300 M€ (antes 320-350) y EBITDA de 28-30 M€ (antes 40-45). En los 9M lleva ingresos de 206 M€ (+29 %) y EBITDA de 22,1 M€ (+41 %).",
+          "tipo": "otro",
+          "naturaleza": "hecho",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-11-18",
+          "fuente": "CNMV OIR 43711 (18-nov-2026)",
+          "exigeAccion": false,
+          "caducaEl": "2026-12-18"
+        }
+      ]
     },
     "CBAV": {
       "empresa": "Clínica Baviera",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": []
@@ -3082,7 +3185,7 @@
     "CLR": {
       "empresa": "Clerhp Estructuras, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3105,7 +3208,7 @@
     "CMO": {
       "empresa": "Cementos Molins, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3128,14 +3231,14 @@
     "DOM": {
       "empresa": "GLOBAL DOMINION ACCESS, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "EDR": {
       "empresa": "eDreams Odigeo",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -3159,7 +3262,7 @@
     "COXG": {
       "empresa": "Cox Infrastructure Group, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3183,7 +3286,7 @@
     "GGR": {
       "empresa": "Grupo Greening 2022, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3226,14 +3329,31 @@
     "GIGA": {
       "empresa": "Gigas Hosting, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-12-02",
+          "abiertoEl": "2026-12-06",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Cambio de consejero delegado: Arturo Medina (ex alta dirección de MásMóvil/MasOrange) sustituye a Víctor Guerrero.",
+          "tipo": "otro",
+          "naturaleza": "hecho",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-02",
+          "fuente": "BME Growth IP 121236 (2-dic-2026)",
+          "exigeAccion": false,
+          "caducaEl": "2027-01-01"
+        }
+      ]
     },
     "IAG": {
       "empresa": "IAG",
       "cobertura": {
-        "universo": "2026-11-15",
+        "universo": "2026-12-06",
         "semanal": "2026-11-30"
       },
       "hallazgos": [
@@ -3263,9 +3383,9 @@
         {
           "id": "soc-otro",
           "abiertoEl": "2026-11-02",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "resuelta",
+          "resueltoEl": "2026-12-06",
+          "desenlace": "Consumado: el 1-dic-2026 fue su último día en BME Growth y desde el 2-dic-2026 cotiza en el Mercado Continuo (SIBE, cuatro Bolsas), con folleto registrado en la CNMV el 1-dic (BME Growth OIR 121230).",
           "resumen": "Salto de BME Growth al Mercado Continuo en marcha: el consejo del 30-abr-2026 acordó los trámites (CNMV, Iberclear, cuatro Bolsas, SIBE) y la salida simultánea de BME Growth; el 10-jul dijo que prevé completarlo antes de fin de 2026 y que reformula sus cuentas a NIIF. Sin ampliación de capital. Falta el folleto y la fecha de cotización.",
           "tipo": "otro",
           "naturaleza": "situacion",
@@ -3284,28 +3404,28 @@
     "IZER": {
       "empresa": "IZERTIS",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "LLYC": {
       "empresa": "Llorente Y Cuenca",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "ATSI": {
       "empresa": "Knowmad Mood",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "EBROM": {
       "empresa": "Ebro EV Motors, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3328,35 +3448,35 @@
     "MDF": {
       "empresa": "MDF",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "NAT": {
       "empresa": "Natac Natural",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "PRS": {
       "empresa": "Promotora de Informaciones, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "PVA": {
       "empresa": "Pescanova, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "SEC": {
       "empresa": "Secuoya Grupo de Comunicación, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3379,21 +3499,21 @@
     "SLR": {
       "empresa": "Solaria Energía y Medioambiente, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "SNG": {
       "empresa": "Sngular People",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     },
     "TSK": {
       "empresa": "TSK Electrónica y Electricidad, S.A.",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": [
         {
@@ -3421,37 +3541,41 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "baja",
-          "origen": "revisión de alertas 2026-11-29 (lista de comunicaciones CNMV/BME del PC, 22 a 28-nov)",
-          "fecha": "2026-11-27",
-          "fuente": "CNMV OIR 43859 (27-nov-2026)",
+          "origen": "revisión de alertas 2026-12-06 (completa; lista CNMV/BME del PC, 15-nov a 4-dic)",
+          "fecha": "2026-12-03",
+          "fuente": "CNMV OIR 43918 (3-dic-2026)",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "",
-          "precioIntervenidoDesde": null
+          "precioIntervenidoDesde": null,
+          "ultimaNovedad": {
+            "fecha": "2026-12-03",
+            "texto": "El consejo del 3-dic-2026 nombra presidenta (ejecutiva) a D.ª Beatriz García Rico, que deja la vicepresidencia; D. Sabino García Vallina, presidente honorífico a título póstumo; D.ª Gema Díaz Real, consejera coordinadora independiente. A quién pasa la participación mayoritaria: Pte. Revisión."
+          }
         }
       ]
     },
     "VYT": {
       "empresa": "Vytrus Biotech",
       "cobertura": {
-        "universo": "2026-11-15"
+        "universo": "2026-12-06"
       },
       "hallazgos": []
     }
   },
   "resumen": {
-    "empresasConHallazgo": 53,
-    "hallazgosActivos": 70,
+    "empresasConHallazgo": 57,
+    "hallazgosActivos": 74,
     "porTipo": {
       "sancion": 4,
       "coyuntura": 30,
-      "otro": 29,
+      "otro": 33,
       "opa": 4,
       "litigio": 3
     },
     "exigenAccion": 0,
     "conPlazoVencido": 0,
-    "situacionesAbiertas": 38,
+    "situacionesAbiertas": 37,
     "hechosCaducadosHoy": 0
   },
   "reproyectadoEl": "2026-09-26"
