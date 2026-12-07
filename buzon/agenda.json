@@ -1,24 +1,16 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-11-30T20:02:58+01:00",
+  "generadoEl": "2026-12-07T20:08:13+01:00",
   "generadoPor": "agenda.py (GitHub Actions) — fechas confirmadas de Yahoo Finance",
   "zona": "Europe/Madrid",
-  "fechaReferencia": "2026-11-30",
-  "resumenTexto": "📌 RESULTADOS confirmados (10): Industria de Diseño Textil, S.A. 02-12, Bankinter, S.A. 21-01, Banco de Sabadell, S.A. 28-01, Unicaja Banco, S.A. 02-02, Banco Santander, S.A. 03-02, Banco Bilbao Vizcaya Argentaria, S.A. 04-02, Logista Integral, S.A. 04-02, ArcelorMittal S.A. 04-02. 💶 Ex-dividend (orientativo, 17): Bankinter, S.A. 30-11, Prosegur, Compañía de Seguridad, S.A. 01-12, Linea Directa Aseguradora, S.A. 02-12, International Consolidated Airlines Group, S.A. 03-12, Fluidra, S.A. 08-12, Atresmedia Corporación de Medios de Comunicación, S.A. 14-12, Enagás, S.A. 14-12, Iberpapel Gestión, S.A. 14-12. Sin fecha de resultados confirmada: 12 (rige la estimación del Vigía).",
+  "fechaReferencia": "2026-12-07",
+  "resumenTexto": "📌 RESULTADOS confirmados (15): Bankinter, S.A. 21-01, Banco de Sabadell, S.A. 28-01, Unicaja Banco, S.A. 02-02, Banco Santander, S.A. 03-02, Banco Bilbao Vizcaya Argentaria, S.A. 04-02, Logista Integral, S.A. 04-02, ArcelorMittal S.A. 04-02, CaixaBank, S.A. 05-02. 💶 Ex-dividend (orientativo, 14): Fluidra, S.A. 08-12, Atresmedia Corporación de Medios de Comunicación, S.A. 14-12, Enagás, S.A. 14-12, Iberpapel Gestión, S.A. 14-12, Miquel y Costas & Miquel, S.A. 14-12, Unicaja Banco, S.A. 15-12, Elecnor, S.A. 21-12, Banco de Sabadell, S.A. 24-12. Sin fecha de resultados confirmada: 12 (rige la estimación del Vigía).",
   "resultados": [
-    {
-      "ticker": "ITX",
-      "empresa": "Industria de Diseño Textil, S.A.",
-      "fecha": "2026-12-02",
-      "dias": 2,
-      "confirmada": true,
-      "fuente": "calendar"
-    },
     {
       "ticker": "BKT",
       "empresa": "Bankinter, S.A.",
       "fecha": "2027-01-21",
-      "dias": 52,
+      "dias": 45,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -26,7 +18,7 @@
       "ticker": "SAB",
       "empresa": "Banco de Sabadell, S.A.",
       "fecha": "2027-01-28",
-      "dias": 59,
+      "dias": 52,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -34,7 +26,7 @@
       "ticker": "UNI",
       "empresa": "Unicaja Banco, S.A.",
       "fecha": "2027-02-02",
-      "dias": 64,
+      "dias": 57,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -42,7 +34,7 @@
       "ticker": "SAN",
       "empresa": "Banco Santander, S.A.",
       "fecha": "2027-02-03",
-      "dias": 65,
+      "dias": 58,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -50,7 +42,7 @@
       "ticker": "BBVA",
       "empresa": "Banco Bilbao Vizcaya Argentaria, S.A.",
       "fecha": "2027-02-04",
-      "dias": 66,
+      "dias": 59,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -58,7 +50,7 @@
       "ticker": "LOG",
       "empresa": "Logista Integral, S.A.",
       "fecha": "2027-02-04",
-      "dias": 66,
+      "dias": 59,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -66,7 +58,7 @@
       "ticker": "MTS",
       "empresa": "ArcelorMittal S.A.",
       "fecha": "2027-02-04",
-      "dias": 66,
+      "dias": 59,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -74,7 +66,7 @@
       "ticker": "CABK",
       "empresa": "CaixaBank, S.A.",
       "fecha": "2027-02-05",
-      "dias": 67,
+      "dias": 60,
       "confirmada": true,
       "fuente": "calendar"
     },
@@ -82,6 +74,54 @@
       "ticker": "MAP",
       "empresa": "Mapfre, S.A.",
       "fecha": "2027-02-11",
+      "dias": 66,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "ENG",
+      "empresa": "Enagás, S.A.",
+      "fecha": "2027-02-16",
+      "dias": 71,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "AIR",
+      "empresa": "Airbus SE",
+      "fecha": "2027-02-18",
+      "dias": 73,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "CCEP",
+      "empresa": "Coca-Cola Europacific Partners plc",
+      "fecha": "2027-02-18",
+      "dias": 73,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "NTGY",
+      "empresa": "Naturgy Energy Group, S.A.",
+      "fecha": "2027-02-18",
+      "dias": 73,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "PUIG",
+      "empresa": "Puig Brands, S.A.",
+      "fecha": "2027-02-18",
+      "dias": 73,
+      "confirmada": true,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "REP",
+      "empresa": "Repsol, S.A.",
+      "fecha": "2027-02-18",
       "dias": 73,
       "confirmada": true,
       "fuente": "calendar"
@@ -89,46 +129,10 @@
   ],
   "exDividendos": [
     {
-      "ticker": "BKT",
-      "empresa": "Bankinter, S.A.",
-      "exFecha": "2026-11-30",
-      "dias": 0,
-      "pagoFecha": null,
-      "importe": 0.337761,
-      "fuente": "calendar"
-    },
-    {
-      "ticker": "PSG",
-      "empresa": "Prosegur, Compañía de Seguridad, S.A.",
-      "exFecha": "2026-12-01",
-      "dias": 1,
-      "pagoFecha": null,
-      "importe": 0.1651,
-      "fuente": "calendar"
-    },
-    {
-      "ticker": "LDA",
-      "empresa": "Linea Directa Aseguradora, S.A.",
-      "exFecha": "2026-12-02",
-      "dias": 2,
-      "pagoFecha": null,
-      "importe": 0.020224,
-      "fuente": "calendar"
-    },
-    {
-      "ticker": "IAG",
-      "empresa": "International Consolidated Airlines Group, S.A.",
-      "exFecha": "2026-12-03",
-      "dias": 3,
-      "pagoFecha": null,
-      "importe": 0.053,
-      "fuente": "calendar"
-    },
-    {
       "ticker": "FDR",
       "empresa": "Fluidra, S.A.",
       "exFecha": "2026-12-08",
-      "dias": 8,
+      "dias": 1,
       "pagoFecha": null,
       "importe": 0.33,
       "fuente": "calendar"
@@ -137,7 +141,7 @@
       "ticker": "A3M",
       "empresa": "Atresmedia Corporación de Medios de Comunicación, S.A.",
       "exFecha": "2026-12-14",
-      "dias": 14,
+      "dias": 7,
       "pagoFecha": null,
       "importe": 0.83,
       "fuente": "calendar"
@@ -146,7 +150,7 @@
       "ticker": "ENG",
       "empresa": "Enagás, S.A.",
       "exFecha": "2026-12-14",
-      "dias": 14,
+      "dias": 7,
       "pagoFecha": null,
       "importe": 0.4,
       "fuente": "calendar"
@@ -155,16 +159,25 @@
       "ticker": "IBG",
       "empresa": "Iberpapel Gestión, S.A.",
       "exFecha": "2026-12-14",
-      "dias": 14,
+      "dias": 7,
       "pagoFecha": null,
       "importe": 0.43,
+      "fuente": "calendar"
+    },
+    {
+      "ticker": "MCM",
+      "empresa": "Miquel y Costas & Miquel, S.A.",
+      "exFecha": "2026-12-14",
+      "dias": 7,
+      "pagoFecha": null,
+      "importe": 0.097778,
       "fuente": "calendar"
     },
     {
       "ticker": "UNI",
       "empresa": "Unicaja Banco, S.A.",
       "exFecha": "2026-12-15",
-      "dias": 15,
+      "dias": 8,
       "pagoFecha": null,
       "importe": 0.0642,
       "fuente": "calendar"
@@ -173,7 +186,7 @@
       "ticker": "ENO",
       "empresa": "Elecnor, S.A.",
       "exFecha": "2026-12-21",
-      "dias": 21,
+      "dias": 14,
       "pagoFecha": null,
       "importe": 2.891954,
       "fuente": "calendar"
@@ -182,7 +195,7 @@
       "ticker": "SAB",
       "empresa": "Banco de Sabadell, S.A.",
       "exFecha": "2026-12-24",
-      "dias": 24,
+      "dias": 17,
       "pagoFecha": null,
       "importe": 0.07,
       "fuente": "calendar"
@@ -191,7 +204,7 @@
       "ticker": "HOME",
       "empresa": "Neinor Homes, S.A.",
       "exFecha": "2026-12-29",
-      "dias": 29,
+      "dias": 22,
       "pagoFecha": null,
       "importe": 0.411471,
       "fuente": "calendar"
@@ -200,7 +213,7 @@
       "ticker": "RED",
       "empresa": "Redeia Corporación, S.A.",
       "exFecha": "2027-01-05",
-      "dias": 36,
+      "dias": 29,
       "pagoFecha": null,
       "importe": 0.204,
       "fuente": "calendar"
@@ -209,7 +222,7 @@
       "ticker": "ELE",
       "empresa": "Endesa, S.A.",
       "exFecha": "2027-01-08",
-      "dias": 39,
+      "dias": 32,
       "pagoFecha": null,
       "importe": 0.5,
       "fuente": "calendar"
@@ -218,7 +231,7 @@
       "ticker": "FAE",
       "empresa": "Faes Farma, S.A.",
       "exFecha": "2027-01-08",
-      "dias": 39,
+      "dias": 32,
       "pagoFecha": null,
       "importe": 0.041,
       "fuente": "calendar"
@@ -227,7 +240,7 @@
       "ticker": "IBE",
       "empresa": "Iberdrola, S.A.",
       "exFecha": "2027-01-12",
-      "dias": 43,
+      "dias": 36,
       "pagoFecha": null,
       "importe": 0.275,
       "fuente": "calendar"
@@ -236,7 +249,7 @@
       "ticker": "REP",
       "empresa": "Repsol, S.A.",
       "exFecha": "2027-01-12",
-      "dias": 43,
+      "dias": 36,
       "pagoFecha": null,
       "importe": 0.56,
       "fuente": "calendar"
