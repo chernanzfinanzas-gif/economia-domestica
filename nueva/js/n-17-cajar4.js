@@ -69,9 +69,11 @@
       /* 1-nov-2026 (Carlos): también los ya anotados con fecha futura, y los que se cobran fuera de R4 (otro bróker → hay que traspasarlos; Compartida → Susu SAN) */
       var ev=[], vf={};
       ((DB.dividendos||{})[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(f>hoy&&f<=fin&&!vf[f]){ vf[f]=1; ev.push({fecha:f,imp:d.importe,anot:true}); } });
-      [y,y+1].forEach(function(yy){ var e2=[]; try{ e2=_calPendNoReg(t,yy)||[]; }catch(e){} e2.forEach(function(e){ if(!(e.fecha>hoy&&e.fecha<=fin)||vf[e.fecha]) return;
+      [y,y+1].forEach(function(yy){ var e2=[]; try{ e2=_calPendNoReg(t,yy)||[]; }catch(e){} e2.forEach(function(e){ if(!(e.fecha>hoy&&e.fecha<=fin)||vf[e.fecha]||vf[e.fecha+'|'+num(e.imp)]) return;
         if(((DB.dividendos||{})[t]||[]).some(function(d){ var f=(d.fecha||'').slice(0,10); return f&&Math.abs(dias(f,e.fecha))<=20; })) return;   /* ya anotado (con su fecha real): no contar el calculado */
-        vf[e.fecha]=1; ev.push(e); }); });
+        /* 7-dic-2026 (Carlos: «falta un dividendo de A3M»): dos cobros calculados el MISMO día son dos cobros (Atresmedia paga 0,16 + 0,67 el 16-dic);
+           solo se descarta el repetido con el mismo importe. Antes se quedaba el primero y el extraordinario no entraba en la caja ni en el Kanban. */
+        vf[e.fecha+'|'+num(e.imp)]=1; ev.push(e); }); });
       ev.forEach(function(e){ var et=e.anot?'':' (previsto)', shR=accR4(t,e.fecha), shO=Math.max(0,accPropia(t,e.fecha)-shR), shC=accCart(t,e.fecha,'Compartida');
         if(shR>0){ var b=shR*num(e.imp); L.push({fecha:e.fecha,imp:b*(1-RET)-feeR4(b),txt:'Dividendo '+t+et}); }
         if(shO>0){ var bo=shO*num(e.imp); L.push({fecha:e.fecha,imp:bo*(1-RET),txt:'Dividendo '+t+et+' · se cobra en otro bróker: pendiente de traspasar a R4',fuera:true}); }
