@@ -1,21 +1,16 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-07T18:40",
+ "generado": "2026-12-07T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-07T18:40",
+  "cuando": "2026-12-07T19:45",
   "ficheros": [
    "recogida/publicaciones/ALQ.json",
    "recogida/publicaciones/APG.json",
    "recogida/publicaciones/BYTE.json",
-   "recogida/publicaciones/INDXA.json",
-   "recogida/publicaciones/IZER.json",
-   "recogida/publicaciones/VID.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-11.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "recogida/publicaciones/_indice.json"
   ]
  },
  "rechazos": [],
@@ -1247,6 +1242,42 @@
    "ticker": "BBVA",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-04 19:16)",
    "detalle": "nº 43944: La Sociedad comunica información sobre la ejecución parcial del acuerdo de reducción de capital por amortización de las ",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P1e2d883e",
+   "creado": "2026-12-07T18:58",
+   "origen": "cruce con la nube",
+   "ticker": "CCEP",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-07 14:02)",
+   "detalle": "nº 43950: Coca-Cola Europacific Partners plc-recompra de acciones",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "Pe5f300ca",
+   "creado": "2026-12-07T18:58",
+   "origen": "cruce con la nube",
+   "ticker": "MTS",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-07 10:44)",
+   "detalle": "nº 43947: Relación de operaciones con acciones propias efectuadas entre el 30 de noviembre y el 4 de diciembre de 2026, en el marc",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P31552382",
+   "creado": "2026-12-07T18:59",
+   "origen": "pase de novedades 07-12 18:55",
+   "ticker": "",
+   "que": "El cruce con la nube vuelve a dar por no bajadas comunicaciones extranjeras sin número de registro que sí están en la Biblioteca",
+   "detalle": "Avisos P1e2d883e (CCEP, 07-12 14:02, nº 43950, recompra de acciones) y Pe5f300ca (MTS, 07-12 10:44, nº 43947, operaciones con acciones propias 30-nov a 4-dic): los dos PDF están en Biblioteca CNMV/CCEP…/Comunicaciones y MTS…/Comunicaciones con fecha 2026-12-07 y 'OIR' en lugar del número, y en comunicaciones.json con registro vacío. El casado por fecha y asunto arreglado el 19-nov no los ha casado esta vez. Falsos avisos.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
