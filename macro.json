@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "generadoEl": "2026-11-30",
+ "generadoEl": "2026-12-07",
  "fuente": "informe-semanal-cartera",
- "nota": "Informe semanal del 30-nov-2026: refresca 8 de 18 (Euríbor 12M y 3M, bono 10A, TTF, IPC adelantado de noviembre, ventas minoristas de octubre, EUR/BRL, hipoteca 30A). No se refrescan (conservan valor y fecha): bce_deposito y fed (sin reunión), bund_10a y prima_riesgo (Pte. Revisión: sin dato publicado del 27-nov o fuentes que no cuadran), pool_omie (sin media semanal), pib, wacc_cnmc y afiliacion (sin dato nuevo), consumo_discrecional y consumo_defensivo (Pte. Revisión).",
+ "nota": "Informe semanal del 7-dic-2026: refresca 5 de 18 (Euríbor 12M y 3M, TTF, EUR/BRL, afiliación de noviembre). No se refrescan (conservan valor y fecha): bce_deposito y fed (sin reunión), bono_10a_es, bund_10a y prima_riesgo (sin dato fiable del 4-dic), pool_omie (sin media semanal), ipc (el definitivo sale el 12-dic), pib, ventas_minoristas, wacc_cnmc, hipoteca_30a_us, consumo_discrecional y consumo_defensivo.",
  "ind": {
   "bce_deposito": {
    "n": "BCE · facilidad de depósito",
@@ -18,26 +18,26 @@
   "euribor_12m": {
    "n": "Euríbor 12M",
    "grupo": "tipos",
-   "v": 3.341,
+   "v": 3.359,
    "u": "%",
-   "f": "2026-11-27",
-   "src": "euribor-rates.eu",
-   "url": "https://www.euribor-rates.eu/en/current-euribor-rates/",
-   "nota": "27-nov; 3,328 % el 26-nov; media provisional de noviembre 3,313 % (euribor.com.es)",
-   "d": -3.1,
+   "f": "2026-12-04",
+   "src": "euribor.com.es",
+   "url": "https://www.euribor.com.es/dia/2026-12-04/",
+   "nota": "4-dic; sin cambio frente al 3-dic",
+   "d": 1.8,
    "dU": "pb",
    "dPer": "semana"
   },
   "euribor_3m": {
    "n": "Euríbor 3M",
    "grupo": "tipos",
-   "v": 2.791,
+   "v": 2.745,
    "u": "%",
-   "f": "2026-11-27",
-   "src": "euribor-rates.eu",
-   "url": "https://www.euribor-rates.eu/en/current-euribor-rates/",
-   "nota": "27-nov; 2,811 % el 26-nov",
-   "d": -5.8,
+   "f": "2026-12-04",
+   "src": "euribor.com.es",
+   "url": "https://www.euribor.com.es/dia/2026-12-04/?plazo=3m",
+   "nota": "4-dic; 2,767 % el 3-dic",
+   "d": -4.6,
    "dU": "pb",
    "dPer": "semana"
   },
@@ -99,12 +99,12 @@
    "grupo": "energia",
    "u": "€/MWh",
    "slider": "GAS",
-   "v": 87.83,
-   "f": "2026-11-26",
-   "src": "prestigebusiness.energy",
-   "url": "https://www.prestigebusiness.energy/marketreports/energy-market-update27-nov2026",
-   "nota": "liquidación del 26-nov; hacia 86 el 27-nov (indexbox.io)",
-   "d": -0.7,
+   "v": 79.1,
+   "f": "2026-12-04",
+   "src": "soldionline.it",
+   "url": "https://www.soldionline.it/notizie/forex-commodities/gas-sotto-pressione-future-ttf-di-gennaio-288-a-791-euro",
+   "nota": "futuro de enero, intradía del 4-dic (14:47), −2,88 % en la sesión; 87,83 el 26-nov",
+   "d": -9.9,
    "dU": "%",
    "dPer": "semana"
   },
@@ -179,11 +179,11 @@
   "eur_brl": {
    "n": "EUR/BRL",
    "grupo": "divisas",
-   "v": 6.0246,
-   "f": "2026-11-27",
+   "v": 6.1604,
+   "f": "2026-12-04",
    "src": "ecb.europa.eu",
-   "url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/11/20261127.pdf",
-   "nota": "referencia BCE del 27-nov; −7,7 % en la semana (6,5259 el 20-nov; 6,3272 el 26-nov) tras el nombramiento de Trabuco en Hacienda de Brasil; +3,3 % desde el 20-may (5,8347)"
+   "url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf",
+   "nota": "referencia BCE del 4-dic; +2,3 % en la semana (6,0246 el 27-nov); +5,6 % desde el 20-may (5,8347)"
   },
   "fed": {
    "n": "Fed · tipo oficial",
@@ -212,46 +212,46 @@
   "afiliacion": {
    "n": "Afiliación Seguridad Social",
    "grupo": "otros",
-   "v": 22624165,
+   "v": 22613129,
    "u": "personas",
-   "f": "2026-10-01",
-   "src": "lamoncloa.gob.es",
-   "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/041126-afiliacion-seguridad-social-octubre.aspx",
+   "f": "2026-11-01",
+   "src": "inclusion.gob.es",
+   "url": "https://www.inclusion.gob.es/es/w/la-seguridad-social-suma-cerca-de-788.000-afiliados-en-el-ultimo-ano-y-se-mantiene-por-encima-de-los-22-6-millones-en-noviembre",
    "caduca": 75,
-   "nota": "media de octubre (publicada el 4-nov), +186.612 en el mes; desestacionalizada 22.571.105 (+90.309)"
+   "nota": "media de noviembre (publicada el 2-dic): −11.036 en el mes, +787.895 en un año (+3,6 %)"
   }
  },
  "lectura": {
-  "titulo": "Coyuntura Macro a 30/11/2026",
-  "generadoEl": "2026-11-30",
+  "titulo": "Coyuntura Macro a 07/12/2026",
+  "generadoEl": "2026-12-07",
   "fuente": "informe-semanal-cartera",
-  "refrescados": 8,
+  "refrescados": 5,
   "total": 18,
   "nota": "Sólo comenta lo que este pase ha refrescado. Explica a quién afecta y a quién beneficia; no recomienda ninguna acción sobre la cartera.",
   "puntos": [
    {
-    "t": "El real brasileño se recupera un 7,7 %",
-    "txt": "El EUR/BRL de referencia del BCE baja a 6,0246 (27-nov) desde 6,5259 tras el nombramiento de Luiz Carlos Trabuco como ministro de Hacienda de Brasil. Desde mayo el real solo pierde un 3,3 %.",
-    "beneficia": "a las empresas con negocio en Brasil (Telefónica, Arteche, Santander, Vidrala, Iberdrola, Mapfre)",
+    "t": "El real brasileño vuelve a debilitarse",
+    "txt": "El EUR/BRL de referencia del BCE sube a 6,1604 (4-dic) desde 6,0246, un 2,3 % en la semana. Desde mayo el euro gana un 5,6 % frente al real, lejos del 10 % que vigilan las señales.",
+    "beneficia": "a nadie de la cartera de forma directa",
+    "perjudica": "a las empresas con negocio en Brasil (Telefónica, Arteche, Santander, Vidrala, Iberdrola, Mapfre)"
+   },
+   {
+    "t": "El Euríbor 12M rebota a 3,359 %",
+    "txt": "Sube 1,8 pb en la semana a diez días de la reunión del BCE del 17-dic; el 3M baja a 2,745 %.",
+    "beneficia": "a los bancos (margen de intereses)",
+    "perjudica": "a las hipotecas a tipo variable y a las empresas con deuda variable (Cevasa, Neinor, Fluidra)"
+   },
+   {
+    "t": "El gas baja, pero sigue alto",
+    "txt": "El futuro de enero del TTF cae a unos 79 €/MWh (4-dic) desde 87,83 el 26-nov.",
+    "beneficia": "a las industriales que consumen mucha energía (Vidrala, Viscofan, Miquel y Costas)",
     "perjudica": "a nadie de la cartera de forma directa"
    },
    {
-    "t": "La inflación baja al 4,1 %",
-    "txt": "El IPC adelantado de noviembre baja ocho décimas por los carburantes; la subyacente cae al 2,6 %.",
-    "beneficia": "al consumo y a las empresas que venden en España",
-    "perjudica": "a nadie en particular"
-   },
-   {
-    "t": "El Euríbor 12M cede a 3,341 %",
-    "txt": "Baja 3 pb en la semana y el 3M 6 pb (2,791 %), aunque el mercado sigue esperando una subida del BCE el 17-dic.",
-    "beneficia": "a las hipotecas y la deuda a tipo variable (Cevasa queda a 16 pb de su alarma del 3,5 %)",
-    "perjudica": "ligeramente el margen de intereses de los bancos"
-   },
-   {
-    "t": "El gas sigue alto",
-    "txt": "El TTF liquida a 87,83 €/MWh el 26-nov, casi igual que la semana anterior.",
-    "beneficia": "a nadie de la cartera de forma directa",
-    "perjudica": "a quien depende del gas (Vidrala, Viscofan, Miquel y Costas)"
+    "t": "La afiliación se mantiene en 22,6 millones",
+    "txt": "Noviembre cierra con 22.613.129 afiliados de media: 11.036 menos que en octubre y 787.895 más que hace un año (+3,6 %).",
+    "beneficia": "al consumo interior (Atresmedia, bancos)",
+    "perjudica": "a nadie de la cartera de forma directa"
    }
   ]
  }
