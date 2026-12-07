@@ -2956,7 +2956,10 @@ function khTrimFechasPub(d){
   try{ Object.defineProperty(d,'_fechasPub',{value:true,enumerable:false}); }catch(e){ d._fechasPub=true; }
   d.revisiones.forEach(function(r){
     var f=(''+(r&&r.fecha||'')).slice(0,10);
-    if(!/^\d{4}-(03-31|06-30|09-30|12-31)$/.test(f))return;
+    /* [7-dic-2026] Ejercicio partido (Inditex cierra trimestres el 30-abr, 31-jul, 31-oct y 31-ene): el -trim.json
+       marca esas fechas con fechaOrigen «cierre». Antes solo se reconocían los cierres naturales y el 31-oct se tomaba
+       por fecha de publicación: el 9M publicado el 2-dic salía en el Panel como el «FY» siguiente sin revisar. */
+    if(!(r&&r.fechaOrigen==='cierre') && !/^\d{4}-(03-31|06-30|09-30|12-31)$/.test(f))return;
     var dias=KH_TRIM_RETRASO[khTrimQ(r.periodo)]||31;
     var y=+f.slice(0,4), m=+f.slice(5,7), dd=+f.slice(8,10);
     var dt=new Date(Date.UTC(y,m-1,dd+dias));
