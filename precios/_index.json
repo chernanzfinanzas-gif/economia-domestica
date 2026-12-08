@@ -943,14 +943,7 @@
 }
 ],
 "fallos": [],
-"corregidos": [
-{
-"ticker": "TEF",
-"fecha": "2026-12-07",
-"anterior": 3.42,
-"nuevo": 3.422
-}
-],
+"corregidos": [],
 "revisar": [],
 "eventos": []
 }
