@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-08T08:43",
+ "generado": "2026-12-08T13:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1242,9 +1242,9 @@
    "ticker": "BBVA",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-04 19:16)",
    "detalle": "nº 43944: La Sociedad comunica información sobre la ejecución parcial del acuerdo de reducción de capital por amortización de las ",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-08T12:55",
+   "como": "cerrado solo: la comunicación ya está en la Biblioteca (cruce del 2026-12-08)",
    "comprobado": null
   },
   {
@@ -1254,9 +1254,9 @@
    "ticker": "CCEP",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-07 14:02)",
    "detalle": "nº 43950: Coca-Cola Europacific Partners plc-recompra de acciones",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-08T12:55",
+   "como": "cerrado solo: la comunicación ya está en la Biblioteca (cruce del 2026-12-08)",
    "comprobado": null
   },
   {
@@ -1266,9 +1266,9 @@
    "ticker": "MTS",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-07 10:44)",
    "detalle": "nº 43947: Relación de operaciones con acciones propias efectuadas entre el 30 de noviembre y el 4 de diciembre de 2026, en el marc",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-08T12:55",
+   "como": "cerrado solo: la comunicación ya está en la Biblioteca (cruce del 2026-12-08)",
    "comprobado": null
   },
   {
@@ -1278,9 +1278,9 @@
    "ticker": "",
    "que": "El cruce con la nube vuelve a dar por no bajadas comunicaciones extranjeras sin número de registro que sí están en la Biblioteca",
    "detalle": "Avisos P1e2d883e (CCEP, 07-12 14:02, nº 43950, recompra de acciones) y Pe5f300ca (MTS, 07-12 10:44, nº 43947, operaciones con acciones propias 30-nov a 4-dic): los dos PDF están en Biblioteca CNMV/CCEP…/Comunicaciones y MTS…/Comunicaciones con fecha 2026-12-07 y 'OIR' en lugar del número, y en comunicaciones.json con registro vacío. El casado por fecha y asunto arreglado el 19-nov no los ha casado esta vez. Falsos avisos.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-08T12:55",
+   "como": "Arreglado el 8-dic (Carlos dio el sí): cruce_cnmv.py acepta la fecha AAAA-MM-DD de la nube y cierra solo los avisos cuya comunicación ya está en la Biblioteca. CCEP 43950, MTS 43947 y BBVA 43944 cerrados al volver a cruzar.",
    "comprobado": null
   }
  ],
