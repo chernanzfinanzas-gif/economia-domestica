@@ -138,6 +138,9 @@ def dividendo_12m(tk):
     y si la empresa ha pagado en acciones en los últimos 3 años."""
     e = DIVS.get(tk)
     if not e: return None, False, None
+    # 7-dic-2026 (Carlos: «¿cómo arreglamos esa penalización del dividendo?»): una empresa que está en el calendario
+    # sin ningún pago apuntado no es «no paga», es «sin datos»: se usa el plan B (dividendos pagados según sus cuentas).
+    if not any((a or {}).get('pagos') for a in (e.get('anios') or {}).values()): return None, False, None
     H = hoy(); desde = mas_dias(H, -365)
     dpa = 0.0; scrip = False; extra = 0.0
     for y, a in (e.get('anios') or {}).items():

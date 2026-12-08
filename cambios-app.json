@@ -155,6 +155,13 @@
    "que": "ING escribe «Transferencia emitida a CARLOS HERNANZ BLAZQUEZ», con el nombre delante, y la app no lo reconocía: lo proponía como gasto y había que darle a «no apuntar».",
    "efecto": "Ahora va sola a «Traspasos», no se apunta como gasto. En la caja del bróker, la de 2.500 € del 30/11 sale como transferencia puntual: cubre 673,70 € pendientes de traspasar y 1.826,30 € van para ahorro.",
    "donde": "Movimientos › Importar y Caja del bróker"
+  },
+  {
+   "fecha": "2026-12-07",
+   "titulo": "Universo: las empresas que no sigues ya no pierden los puntos de dividendo",
+   "que": "El dividendo de las empresas que no tienes analizadas salía a 0 aunque pagaran, porque el calendario de dividendos de la app no tiene sus pagos. Ahora, si el calendario no tiene ningún pago apuntado de una empresa, se usa lo que pagó según sus cuentas (dividendos pagados entre lo que vale en bolsa).",
+   "efecto": "Cambian 9 notas y ninguna baja. Desa pasa de 56 a 87 (primera del universo), Inmobiliaria del Sur de 55 a 74, Naturhouse de 47 a 71, Cementos Molins de 50 a 66, Global Dominion de 43 a 65, Clínica Baviera de 40 a 56, AmRest de 33 a 47, Libertas 7 de 38 a 46.",
+   "donde": "Universo y Radar"
   }
  ]
 }
