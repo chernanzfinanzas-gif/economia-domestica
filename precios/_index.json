@@ -1,28 +1,28 @@
 {
-"actualizado": "2026-12-05",
+"actualizado": "2026-12-08",
 "ventana_dias": 10,
-"ventana_desde": "2026-11-25",
+"ventana_desde": "2026-11-28",
 "tickers": [
 {
 "ticker": "A3M",
 "symbol": "A3M.MC",
 "desde": "2003-10-29",
-"hasta": "2026-12-04",
-"n": 5887
+"hasta": "2026-12-07",
+"n": 5888
 },
 {
 "ticker": "ACS",
 "symbol": "ACS.MC",
 "desde": "2002-01-02",
-"hasta": "2026-12-04",
-"n": 6354
+"hasta": "2026-12-07",
+"n": 6355
 },
 {
 "ticker": "ACX",
 "symbol": "ACX.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "ADX",
@@ -35,22 +35,22 @@
 "ticker": "ADZ",
 "symbol": "ADZ.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "AEDAS",
 "symbol": "AEDAS.MC",
 "desde": "2017-10-20",
-"hasta": "2026-12-04",
-"n": 2333
+"hasta": "2026-12-07",
+"n": 2334
 },
 {
 "ticker": "AENA",
 "symbol": "AENA.MC",
 "desde": "2015-02-11",
-"hasta": "2026-12-04",
-"n": 3024
+"hasta": "2026-12-07",
+"n": 3025
 },
 {
 "ticker": "AI",
@@ -63,22 +63,22 @@
 "ticker": "AIR",
 "symbol": "AIR.MC",
 "desde": "2000-07-18",
-"hasta": "2026-12-04",
-"n": 6723
+"hasta": "2026-12-07",
+"n": 6724
 },
 {
 "ticker": "ALM",
 "symbol": "ALM.MC",
 "desde": "2007-06-20",
-"hasta": "2026-12-04",
-"n": 4963
+"hasta": "2026-12-07",
+"n": 4964
 },
 {
 "ticker": "ALNT",
 "symbol": "ALNT.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "ALQ",
@@ -91,36 +91,36 @@
 "ticker": "AMP",
 "symbol": "AMP.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "AMS",
 "symbol": "AMS.MC",
 "desde": "2010-04-29",
-"hasta": "2026-12-04",
-"n": 4247
+"hasta": "2026-12-07",
+"n": 4248
 },
 {
 "ticker": "ANA",
 "symbol": "ANA.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "ANE",
 "symbol": "ANE.MC",
 "desde": "2021-07-02",
-"hasta": "2026-12-04",
-"n": 1390
+"hasta": "2026-12-07",
+"n": 1391
 },
 {
 "ticker": "APAM",
 "symbol": "APAM.MC",
 "desde": "2011-01-26",
-"hasta": "2026-12-04",
-"n": 4059
+"hasta": "2026-12-07",
+"n": 4060
 },
 {
 "ticker": "APG",
@@ -133,50 +133,50 @@
 "ticker": "ARM",
 "symbol": "ARM.MC",
 "desde": "2018-10-23",
-"hasta": "2026-12-04",
-"n": 2078
+"hasta": "2026-12-07",
+"n": 2079
 },
 {
 "ticker": "ART",
 "symbol": "ART.MC",
 "desde": "2021-06-24",
-"hasta": "2026-12-04",
-"n": 1396
+"hasta": "2026-12-07",
+"n": 1397
 },
 {
 "ticker": "ATRY",
 "symbol": "ATRY.MC",
 "desde": "2016-07-22",
-"hasta": "2026-12-04",
-"n": 2654
+"hasta": "2026-12-07",
+"n": 2655
 },
 {
 "ticker": "ATSI",
 "symbol": "ATSI.MC",
 "desde": "2024-10-03",
-"hasta": "2026-12-04",
-"n": 555
+"hasta": "2026-12-07",
+"n": 556
 },
 {
 "ticker": "AZK",
 "symbol": "AZK.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "BBVA",
 "symbol": "BBVA.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "BKT",
 "symbol": "BKT.MC",
 "desde": "2002-04-03",
-"hasta": "2026-12-04",
-"n": 6263
+"hasta": "2026-12-07",
+"n": 6264
 },
 {
 "ticker": "BKY",
@@ -196,15 +196,15 @@
 "ticker": "CABK",
 "symbol": "CABK.MC",
 "desde": "2007-10-10",
-"hasta": "2026-12-04",
-"n": 4884
+"hasta": "2026-12-07",
+"n": 4885
 },
 {
 "ticker": "CAF",
 "symbol": "CAF.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "CASH",
@@ -217,15 +217,15 @@
 "ticker": "CBAV",
 "symbol": "CBAV.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "CCEP",
 "symbol": "CCEP.MC",
 "desde": "2016-06-02",
-"hasta": "2026-12-04",
-"n": 2690
+"hasta": "2026-12-07",
+"n": 2691
 },
 {
 "ticker": "CEV",
@@ -238,71 +238,71 @@
 "ticker": "CIE",
 "symbol": "CIE.MC",
 "desde": "2002-08-01",
-"hasta": "2026-12-04",
-"n": 6204
+"hasta": "2026-12-07",
+"n": 6205
 },
 {
 "ticker": "CIRSA",
 "symbol": "CIRSA.MC",
 "desde": "2025-07-09",
-"hasta": "2026-12-04",
-"n": 362
+"hasta": "2026-12-07",
+"n": 363
 },
 {
 "ticker": "CLNX",
 "symbol": "CLNX.MC",
 "desde": "2015-05-07",
-"hasta": "2026-12-04",
-"n": 2966
+"hasta": "2026-12-07",
+"n": 2967
 },
 {
 "ticker": "CLR",
 "symbol": "CLR.MC",
 "desde": "2017-09-18",
-"hasta": "2026-12-04",
-"n": 2358
+"hasta": "2026-12-07",
+"n": 2359
 },
 {
 "ticker": "CMO",
 "symbol": "CMO.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4076
+"hasta": "2026-12-07",
+"n": 4077
 },
 {
 "ticker": "COL",
 "symbol": "COL.MC",
 "desde": "2002-05-15",
-"hasta": "2026-12-04",
-"n": 6260
+"hasta": "2026-12-07",
+"n": 6261
 },
 {
 "ticker": "COXG",
 "symbol": "COXG.MC",
 "desde": "2024-12-06",
-"hasta": "2026-12-04",
-"n": 509
+"hasta": "2026-12-07",
+"n": 510
 },
 {
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4076
+"hasta": "2026-12-07",
+"n": 4077
 },
 {
 "ticker": "DIA",
 "symbol": "DIA.MC",
 "desde": "2011-07-04",
-"hasta": "2026-12-04",
-"n": 3947
+"hasta": "2026-12-07",
+"n": 3948
 },
 {
 "ticker": "DOM",
 "symbol": "DOM.MC",
 "desde": "2016-04-27",
-"hasta": "2026-12-04",
-"n": 2716
+"hasta": "2026-12-07",
+"n": 2717
 },
 {
 "ticker": "EAT",
@@ -315,22 +315,22 @@
 "ticker": "EBRO",
 "symbol": "EBRO.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "EBROM",
 "symbol": "EBROM.MC",
 "desde": "2024-10-14",
-"hasta": "2026-12-04",
-"n": 548
+"hasta": "2026-12-07",
+"n": 549
 },
 {
 "ticker": "ECO",
 "symbol": "ENER.MC",
 "desde": "2021-05-05",
-"hasta": "2026-12-04",
-"n": 1432
+"hasta": "2026-12-07",
+"n": 1433
 },
 {
 "ticker": "ECR",
@@ -343,36 +343,36 @@
 "ticker": "EDR",
 "symbol": "EDR.MC",
 "desde": "2014-04-08",
-"hasta": "2026-12-04",
-"n": 3239
+"hasta": "2026-12-07",
+"n": 3240
 },
 {
 "ticker": "ELE",
 "symbol": "ELE.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "ENC",
 "symbol": "ENC.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "ENG",
 "symbol": "ENG.MC",
 "desde": "2002-06-26",
-"hasta": "2026-12-04",
-"n": 6230
+"hasta": "2026-12-07",
+"n": 6231
 },
 {
 "ticker": "ENO",
 "symbol": "ENO.MC",
 "desde": "2002-06-10",
-"hasta": "2026-12-04",
-"n": 6242
+"hasta": "2026-12-07",
+"n": 6243
 },
 {
 "ticker": "EZE",
@@ -385,29 +385,29 @@
 "ticker": "FAE",
 "symbol": "FAE.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "FCC",
 "symbol": "FCC.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "FDR",
 "symbol": "FDR.MC",
 "desde": "2007-10-31",
-"hasta": "2026-12-04",
-"n": 4870
+"hasta": "2026-12-07",
+"n": 4871
 },
 {
 "ticker": "FER",
 "symbol": "FER.MC",
 "desde": "2004-10-27",
-"hasta": "2026-12-04",
-"n": 5632
+"hasta": "2026-12-07",
+"n": 5633
 },
 {
 "ticker": "GAM",
@@ -420,8 +420,8 @@
 "ticker": "GEST",
 "symbol": "GEST.MC",
 "desde": "2017-04-07",
-"hasta": "2026-12-04",
-"n": 2470
+"hasta": "2026-12-07",
+"n": 2471
 },
 {
 "ticker": "GGR",
@@ -434,106 +434,106 @@
 "ticker": "GIGA",
 "symbol": "GIGA.MC",
 "desde": "2015-11-03",
-"hasta": "2026-12-04",
-"n": 2838
+"hasta": "2026-12-07",
+"n": 2839
 },
 {
 "ticker": "GRE",
 "symbol": "GRE.MC",
 "desde": "2015-07-08",
-"hasta": "2026-12-04",
-"n": 2922
+"hasta": "2026-12-07",
+"n": 2923
 },
 {
 "ticker": "GRF",
 "symbol": "GRF.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "GSJ",
 "symbol": "GSJ.MC",
 "desde": "2009-07-20",
-"hasta": "2026-12-04",
-"n": 4441
+"hasta": "2026-12-07",
+"n": 4442
 },
 {
 "ticker": "HOME",
 "symbol": "HOME.MC",
 "desde": "2017-03-29",
-"hasta": "2026-12-04",
-"n": 2477
+"hasta": "2026-12-07",
+"n": 2478
 },
 {
 "ticker": "IAG",
 "symbol": "IAG.MC",
 "desde": "2011-01-24",
-"hasta": "2026-12-04",
-"n": 4060
+"hasta": "2026-12-07",
+"n": 4061
 },
 {
 "ticker": "IBE",
 "symbol": "IBE.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "IBEX",
 "symbol": "^IBEX",
 "desde": "1999-01-04",
-"hasta": "2026-12-04",
-"n": 7078
+"hasta": "2026-12-07",
+"n": 7079
 },
 {
 "ticker": "IBG",
 "symbol": "IBG.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6861
+"hasta": "2026-12-07",
+"n": 6862
 },
 {
 "ticker": "IDR",
 "symbol": "IDR.MC",
 "desde": "2000-10-03",
-"hasta": "2026-12-04",
-"n": 6669
+"hasta": "2026-12-07",
+"n": 6670
 },
 {
 "ticker": "IMC",
 "symbol": "IMC.MC",
 "desde": "2024-11-12",
-"hasta": "2026-12-04",
-"n": 527
+"hasta": "2026-12-07",
+"n": 528
 },
 {
 "ticker": "INDXA",
 "symbol": "INDXA.MC",
 "desde": "2023-07-12",
-"hasta": "2026-12-04",
-"n": 870
+"hasta": "2026-12-07",
+"n": 871
 },
 {
 "ticker": "ISUR",
 "symbol": "ISUR.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "ITX",
 "symbol": "ITX.MC",
 "desde": "2001-05-24",
-"hasta": "2026-12-04",
-"n": 6508
+"hasta": "2026-12-07",
+"n": 6509
 },
 {
 "ticker": "IZER",
 "symbol": "IZER.MC",
 "desde": "2020-07-30",
-"hasta": "2026-12-04",
-"n": 1627
+"hasta": "2026-12-07",
+"n": 1628
 },
 {
 "ticker": "LDA",
@@ -546,8 +546,8 @@
 "ticker": "LGT",
 "symbol": "LGT.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "LIB",
@@ -567,36 +567,36 @@
 "ticker": "LLYC",
 "symbol": "LLYC.MC",
 "desde": "2021-07-22",
-"hasta": "2026-12-04",
-"n": 1376
+"hasta": "2026-12-07",
+"n": 1377
 },
 {
 "ticker": "LOG",
 "symbol": "LOG.MC",
 "desde": "2014-07-14",
-"hasta": "2026-12-04",
-"n": 3173
+"hasta": "2026-12-07",
+"n": 3174
 },
 {
 "ticker": "MAKS",
 "symbol": "MAKS.MC",
 "desde": "2020-07-31",
-"hasta": "2026-12-04",
-"n": 1626
+"hasta": "2026-12-07",
+"n": 1627
 },
 {
 "ticker": "MAP",
 "symbol": "MAP.MC",
 "desde": "2001-09-17",
-"hasta": "2026-12-04",
-"n": 6427
+"hasta": "2026-12-07",
+"n": 6428
 },
 {
 "ticker": "MCM",
 "symbol": "MCM.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6769
+"hasta": "2026-12-07",
+"n": 6770
 },
 {
 "ticker": "MDF",
@@ -609,36 +609,36 @@
 "ticker": "MEL",
 "symbol": "MEL.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "MRL",
 "symbol": "MRL.MC",
 "desde": "2014-06-30",
-"hasta": "2026-12-04",
-"n": 3183
+"hasta": "2026-12-07",
+"n": 3184
 },
 {
 "ticker": "MTB",
 "symbol": "MTB.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "MTS",
 "symbol": "MTS.MC",
 "desde": "2006-07-28",
-"hasta": "2026-12-04",
-"n": 5186
+"hasta": "2026-12-07",
+"n": 5187
 },
 {
 "ticker": "MVC",
 "symbol": "MVC.MC",
 "desde": "2018-02-06",
-"hasta": "2026-12-04",
-"n": 2259
+"hasta": "2026-12-07",
+"n": 2260
 },
 {
 "ticker": "NAT",
@@ -651,22 +651,22 @@
 "ticker": "NEA",
 "symbol": "NEA.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "NTGY",
 "symbol": "NTGY.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "NTH",
 "symbol": "NTH.MC",
 "desde": "2015-04-24",
-"hasta": "2026-12-04",
-"n": 2974
+"hasta": "2026-12-07",
+"n": 2975
 },
 {
 "ticker": "NXT",
@@ -700,43 +700,43 @@
 "ticker": "ORY",
 "symbol": "ORY.MC",
 "desde": "2015-12-14",
-"hasta": "2026-12-04",
-"n": 2809
+"hasta": "2026-12-07",
+"n": 2810
 },
 {
 "ticker": "PHM",
 "symbol": "PHM.MC",
 "desde": "2000-09-08",
-"hasta": "2026-12-04",
-"n": 6686
+"hasta": "2026-12-07",
+"n": 6687
 },
 {
 "ticker": "PRM",
 "symbol": "PRM.MC",
 "desde": "2005-04-01",
-"hasta": "2026-12-04",
-"n": 5522
+"hasta": "2026-12-07",
+"n": 5523
 },
 {
 "ticker": "PRS",
 "symbol": "PRS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "PSG",
 "symbol": "PSG.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "PUIG",
 "symbol": "PUIG.MC",
 "desde": "2024-05-03",
-"hasta": "2026-12-04",
-"n": 664
+"hasta": "2026-12-07",
+"n": 665
 },
 {
 "ticker": "PVA",
@@ -749,15 +749,15 @@
 "ticker": "R4",
 "symbol": "R4.MC",
 "desde": "2007-11-14",
-"hasta": "2026-12-04",
-"n": 4861
+"hasta": "2026-12-07",
+"n": 4862
 },
 {
 "ticker": "RED",
 "symbol": "RED.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "REN",
@@ -770,8 +770,8 @@
 "ticker": "REP",
 "symbol": "REP.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "RIO",
@@ -784,8 +784,8 @@
 "ticker": "RJF",
 "symbol": "RJF.MC",
 "desde": "2002-11-29",
-"hasta": "2026-12-04",
-"n": 6120
+"hasta": "2026-12-07",
+"n": 6121
 },
 {
 "ticker": "RLIA",
@@ -798,29 +798,29 @@
 "ticker": "ROVI",
 "symbol": "ROVI.MC",
 "desde": "2007-12-05",
-"hasta": "2026-12-04",
-"n": 4846
+"hasta": "2026-12-07",
+"n": 4847
 },
 {
 "ticker": "SAB",
 "symbol": "SAB.MC",
 "desde": "2001-04-18",
-"hasta": "2026-12-04",
-"n": 6533
+"hasta": "2026-12-07",
+"n": 6534
 },
 {
 "ticker": "SAN",
 "symbol": "SAN.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "SCYR",
 "symbol": "SCYR.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "SEC",
@@ -833,8 +833,8 @@
 "ticker": "SLR",
 "symbol": "SLR.MC",
 "desde": "2007-06-19",
-"hasta": "2026-12-04",
-"n": 4964
+"hasta": "2026-12-07",
+"n": 4965
 },
 {
 "ticker": "SNG",
@@ -861,22 +861,22 @@
 "ticker": "TEF",
 "symbol": "TEF.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "TLGO",
 "symbol": "TLGO.MC",
 "desde": "2015-05-07",
-"hasta": "2026-12-04",
-"n": 2966
+"hasta": "2026-12-07",
+"n": 2967
 },
 {
 "ticker": "TRE",
 "symbol": "TRE.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-04",
-"n": 4075
+"hasta": "2026-12-07",
+"n": 4076
 },
 {
 "ticker": "TRG",
@@ -889,15 +889,15 @@
 "ticker": "TSK",
 "symbol": "TSK.MC",
 "desde": "2026-05-13",
-"hasta": "2026-12-04",
-"n": 148
+"hasta": "2026-12-07",
+"n": 149
 },
 {
 "ticker": "TUB",
 "symbol": "TUB.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "UBS",
@@ -910,22 +910,22 @@
 "ticker": "UNI",
 "symbol": "UNI.MC",
 "desde": "2017-06-30",
-"hasta": "2026-12-04",
-"n": 2413
+"hasta": "2026-12-07",
+"n": 2414
 },
 {
 "ticker": "VID",
 "symbol": "VID.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "VIS",
 "symbol": "VIS.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-04",
-"n": 6862
+"hasta": "2026-12-07",
+"n": 6863
 },
 {
 "ticker": "VOC",
@@ -938,191 +938,17 @@
 "ticker": "VYT",
 "symbol": "VYT.MC",
 "desde": "2022-03-15",
-"hasta": "2026-12-04",
-"n": 1210
+"hasta": "2026-12-07",
+"n": 1211
 }
 ],
 "fallos": [],
 "corregidos": [
 {
-"ticker": "ADZ",
-"fecha": "2026-12-04",
-"anterior": 6.5,
-"nuevo": 6.35
-},
-{
-"ticker": "AEDAS",
-"fecha": "2026-12-04",
-"anterior": 23.85,
-"nuevo": 23.8
-},
-{
-"ticker": "AIR",
-"fecha": "2026-12-04",
-"anterior": 200.7,
-"nuevo": 203.0
-},
-{
-"ticker": "APAM",
-"fecha": "2026-12-04",
-"anterior": 32.7,
-"nuevo": 32.84
-},
-{
-"ticker": "ARM",
-"fecha": "2026-12-04",
-"anterior": 13.9,
-"nuevo": 13.8
-},
-{
-"ticker": "CCEP",
-"fecha": "2026-12-04",
-"anterior": 111.6,
-"nuevo": 112.2
-},
-{
-"ticker": "CLR",
-"fecha": "2026-12-04",
-"anterior": 19.75,
-"nuevo": 20.0
-},
-{
-"ticker": "CMO",
-"fecha": "2026-12-04",
-"anterior": 38.0,
-"nuevo": 38.4
-},
-{
-"ticker": "COL",
-"fecha": "2026-12-04",
-"anterior": 5.01,
-"nuevo": 5.015
-},
-{
-"ticker": "ECO",
-"fecha": "2026-12-04",
-"anterior": 3.38,
-"nuevo": 3.31
-},
-{
-"ticker": "EDR",
-"fecha": "2026-12-04",
-"anterior": 4.17,
-"nuevo": 4.165
-},
-{
-"ticker": "GRF",
-"fecha": "2026-12-04",
-"anterior": 9.59,
-"nuevo": 9.594
-},
-{
-"ticker": "IAG",
-"fecha": "2026-12-04",
-"anterior": 5.42,
-"nuevo": 5.416
-},
-{
-"ticker": "IBG",
-"fecha": "2026-12-04",
-"anterior": 17.0,
-"nuevo": 16.95
-},
-{
-"ticker": "IMC",
-"fecha": "2026-12-04",
-"anterior": 3.66,
-"nuevo": 3.65
-},
-{
-"ticker": "LGT",
-"fecha": "2026-12-04",
-"anterior": 5.02,
-"nuevo": 5.08
-},
-{
-"ticker": "LIB",
-"fecha": "2026-12-04",
-"anterior": 3.01,
-"nuevo": 3.03
-},
-{
-"ticker": "LLYC",
-"fecha": "2026-12-04",
-"anterior": 2.9,
-"nuevo": 2.88
-},
-{
-"ticker": "MAP",
-"fecha": "2026-12-04",
-"anterior": 4.06,
-"nuevo": 4.058
-},
-{
-"ticker": "MCM",
-"fecha": "2026-12-04",
-"anterior": 9.84,
-"nuevo": 9.9
-},
-{
-"ticker": "NEA",
-"fecha": "2026-12-04",
-"anterior": 9.82,
-"nuevo": 10.05
-},
-{
-"ticker": "ORY",
-"fecha": "2026-12-04",
-"anterior": 2.38,
-"nuevo": 2.376
-},
-{
-"ticker": "R4",
-"fecha": "2026-12-04",
-"anterior": 21.3,
-"nuevo": 21.4
-},
-{
-"ticker": "SAB",
-"fecha": "2026-12-04",
-"anterior": 3.49,
-"nuevo": 3.492
-},
-{
-"ticker": "SAN",
-"fecha": "2026-12-04",
-"anterior": 10.64,
-"nuevo": 10.644
-},
-{
-"ticker": "SCYR",
-"fecha": "2026-12-04",
-"anterior": 4.38,
-"nuevo": 4.376
-},
-{
 "ticker": "TEF",
-"fecha": "2026-12-04",
-"anterior": 3.4,
-"nuevo": 3.402
-},
-{
-"ticker": "TLGO",
-"fecha": "2026-12-04",
-"anterior": 2.35,
-"nuevo": 2.345
-},
-{
-"ticker": "TUB",
-"fecha": "2026-12-04",
-"anterior": 2.73,
-"nuevo": 2.725
-},
-{
-"ticker": "UNI",
-"fecha": "2026-12-04",
-"anterior": 3.24,
-"nuevo": 3.236
+"fecha": "2026-12-07",
+"anterior": 3.42,
+"nuevo": 3.422
 }
 ],
 "revisar": [],
