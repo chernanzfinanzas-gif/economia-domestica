@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-08",
  "ok": true,
  "sesionIntradia": "2026-12-07",
  "faltaSesion": [],
@@ -288,9 +288,9 @@
   {
    "ticker": "TEF",
    "ultimaBarra": "2026-12-07",
-   "valorHistorico": 3.42,
+   "valorHistorico": 3.422,
    "cierreAntIntradia": 3.403,
-   "difPct": 0.5
+   "difPct": 0.558
   },
   {
    "ticker": "VID",
