@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-09T18:38",
+ "generado": "2026-12-09T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1296,6 +1296,18 @@
    "ticker": "EDR",
    "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-09 08:32)",
    "detalle": "nº 43954: La Sociedad informa de las operaciones llevadas a cabo sobre sus propias acciones en el marco del Programa de Recompra.",
+   "estado": "resuelto",
+   "resuelto": "2026-12-09T18:57",
+   "como": "cerrado solo: la comunicación ya está en la Biblioteca (cruce del 2026-12-09)",
+   "comprobado": null
+  },
+  {
+   "id": "Pdd590cc0",
+   "creado": "2026-12-09T18:58",
+   "origen": "pase de novedades 09-12 18:55",
+   "ticker": "CCEP",
+   "que": "Una comunicación de Alantra se ha guardado también como si fuera de Coca-Cola Europacific",
+   "detalle": "CNMV 09-dic 16:47, registro 43965 (Alantra cierra la venta de su participación en Access Capital Partners). En comunicaciones.json aparece dos veces: con ALNT (bien, registro 43965) y con CCEP (sin número de registro, origen DIA). Hay que quitarla de CCEP y ver por qué la búsqueda de CCEP casa con 'Partners'.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
