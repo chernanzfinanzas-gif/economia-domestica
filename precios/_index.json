@@ -943,14 +943,7 @@
 }
 ],
 "fallos": [],
-"corregidos": [
-{
-"ticker": "SAN",
-"fecha": "2026-12-08",
-"anterior": 10.61,
-"nuevo": 10.612
-}
-],
+"corregidos": [],
 "revisar": [],
 "eventos": []
 }
