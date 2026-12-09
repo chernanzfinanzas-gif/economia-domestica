@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-09T08:46",
+ "generado": "2026-12-09T09:46",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1280,6 +1280,18 @@
    "estado": "resuelto",
    "resuelto": "2026-12-08T12:55",
    "como": "Arreglado el 8-dic (Carlos dio el sí): cruce_cnmv.py acepta la fecha AAAA-MM-DD de la nube y cierra solo los avisos cuya comunicación ya está en la Biblioteca. CCEP 43950, MTS 43947 y BBVA 43944 cerrados al volver a cruzar.",
+   "comprobado": null
+  },
+  {
+   "id": "P3f70c81f",
+   "creado": "2026-12-09T09:00",
+   "origen": "cruce con la nube",
+   "ticker": "EDR",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (2026-12-09 08:32)",
+   "detalle": "nº 43954: La Sociedad informa de las operaciones llevadas a cabo sobre sus propias acciones en el marco del Programa de Recompra.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
    "comprobado": null
   }
  ],
