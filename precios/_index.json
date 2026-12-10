@@ -84,8 +84,8 @@
 "ticker": "ALQ",
 "symbol": "ALQ.MC",
 "desde": "2018-07-11",
-"hasta": "2026-12-08",
-"n": 2154
+"hasta": "2026-12-09",
+"n": 2155
 },
 {
 "ticker": "AMP",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-08",
-"n": 3931
+"hasta": "2026-12-09",
+"n": 3932
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-08",
-"n": 4076
+"hasta": "2026-12-09",
+"n": 4077
 },
 {
 "ticker": "UNI",
@@ -944,6 +944,14 @@
 ],
 "fallos": [],
 "corregidos": [],
-"revisar": [],
+"revisar": [
+{
+"ticker": "BYTE",
+"fecha": "2026-12-09",
+"guardado": 5.4,
+"descartado": 4.0,
+"motivo": "variacion > 25%"
+}
+],
 "eventos": []
 }
