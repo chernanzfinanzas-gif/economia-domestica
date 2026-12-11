@@ -505,7 +505,12 @@
             var m=document.getElementById('nImpMsg'); if(m) m.textContent='✓ Recogidos de tu Drive: '+XS.map(function(x){ return x._f.name; }).join(' · ');
             if(typeof scheduleSave==='function') scheduleSave(); return XS.length; }); })
      .catch(function(e){ var m=document.getElementById('nImpMsg'); if(m) m.innerHTML=(e.message==='permiso')?'Para recoger los extractos solos, la app necesita permiso para <b>leer</b> tu Drive. <button class="btn sm" data-nimp="permiso">Dar permiso</button>':'No pude mirar tu Drive ('+E(e.message)+').'; return 0; })
-     .then(function(n){ _busc=false; return n; });
+     .then(function(n){ _busc=false;
+       /* 10-dic-2026 (Carlos: «no está leyendo el extracto de Santander»): Drive tarda unos segundos en dejar ver un fichero recién
+          subido; el de Santander llegó 9 s antes de la búsqueda y no salió. Si esta búsqueda ha leído algo, otra a los 2 minutos, por si
+          estás subiendo más extractos. */
+       if(n>0){ setTimeout(function(){ _ultB=0; window.nImpDrive(false); },120000); }
+       return n; });
   };
 
   /* ---------- montaje en Movimientos ---------- */

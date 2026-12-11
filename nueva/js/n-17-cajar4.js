@@ -224,7 +224,7 @@
   }
   var o=renderCaja;
   renderCaja=function(){ o.apply(this,arguments); try{ pintar(); }catch(e){ console.error('n-cajar4',e); } };
-  document.addEventListener('click',function(e){ var u=e.target.closest&&e.target.closest('[data-nr4up]'); if(u){ e.preventDefault(); if(typeof nR4XlsSubir==='function') nR4XlsSubir(); return; } var h=e.target.closest&&e.target.closest('[data-nr4blk]'); if(h) h.parentElement.classList.toggle('open'); });
+  document.addEventListener('click',function(e){ var u=e.target.closest&&e.target.closest('[data-nr4up]'); if(u){ e.preventDefault(); if(typeof nR4XlsSubir==='function') nR4XlsSubir(); return; } /* [11-dic-2026 · Carlos: «el primero no se cierra»] el toggle de [data-nr4blk] ya lo hace el manejador general de la Caja (06-main.js); el segundo lo deshacía */ });
   window._nCajaOpen=false;
   document.addEventListener('click',function(e){ var h=e.target.closest&&e.target.closest('[data-nhist]'); if(h){ var bl=h.parentElement; setTimeout(function(){ if(bl.classList.contains('open')===!!window._nCajaHistOpen){ bl.classList.toggle('open'); } window._nCajaHistOpen=bl.classList.contains('open'); },0); return; }
     var t=e.target.closest&&e.target.closest('[data-nhisttodo]'); if(t){ window._nCajaHistTodo=true; if(typeof renderCaja==='function') renderCaja(); } });

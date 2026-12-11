@@ -186,24 +186,50 @@
              ultimoFallo: (typeof window !== 'undefined') ? (window._cierreGoogleFallo || null) : null };
   }
 
-  function sincronizarGoogle() {
+  /* [11-dic-2026] TESTIGO DE CADA INTENTO. La tarde del 10-dic el cierre de Google estaba
+     publicado desde las 18:50 y la app siguió enseñando el precio de las 17:25 hasta las 21:12,
+     sin que se pudiera saber por qué: si no llegó a preguntar (pestaña dormida), si preguntó y
+     no conectó, o si le dijeron que aún no había nada. Ahora cada intento deja escrito cuándo,
+     por qué vía y qué pasó, y Mi cartera lo enseña bajo la banda de cotizaciones. */
+  var _G_CLAVE = 'kh_cierreGoogleIntento';
+  function _anotar(origen, resultado, detalle) {
+    var x = { cuando: Date.now(), origen: origen || '', resultado: resultado, detalle: detalle || '' };
+    try { window._cierreGoogleIntento = x; } catch (e) {}
+    try { localStorage.setItem(_G_CLAVE, JSON.stringify(x)); } catch (e) {}
+  }
+  function ultimoIntento() {
+    try { if (window._cierreGoogleIntento) return window._cierreGoogleIntento; } catch (e) {}
+    try { var t = localStorage.getItem(_G_CLAVE); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+  }
+
+  function sincronizarGoogle(origen) {
     if (typeof fetch !== 'function') return Promise.resolve(null);
     if (typeof window !== 'undefined' && window._demoOn) return Promise.resolve(null);
+    origen = (typeof origen === 'string' && origen) ? origen : 'botón Actualizar';
     _gUltima = Date.now();
     var hoy = _hoy();
     return fetch(URL_GOOGLE + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) {
         if (!r || !r.ok) {
-          try { window._cierreGoogleFallo = { cuando: Date.now(), motivo: r ? ('HTTP ' + r.status) : 'sin respuesta' }; } catch (e) {}
+          var m = r ? ('HTTP ' + r.status) : 'sin respuesta';
+          try { window._cierreGoogleFallo = { cuando: Date.now(), motivo: m }; } catch (e) {}
+          _anotar(origen, 'no conecta', m);
           return null;
         }
         return r.json();
       })
       .then(function (doc) {
-        if (!doc || !doc.precios) return null;
-        if (('' + doc.sesion).slice(0, 10) !== hoy) return null;
+        if (!doc) return null;
+        if (!doc.precios) { _anotar(origen, 'fichero sin precios', ''); return null; }
+        var ses = ('' + doc.sesion).slice(0, 10);
+        if (ses !== hoy) {
+          _anotar(origen, 'aún no publicado', 'el último es del ' + ses.split('-').reverse().join('/'));
+          return null;
+        }
         var res = aplicar(doc);
-        if (res.motivo || !res.ok) return res;
+        if (res.motivo) { _anotar(origen, 'no aplicado', res.motivo); return res; }
+        if (!res.ok) { _anotar(origen, 'nada que cambiar', res.ignorados + ' ya tenían un precio más nuevo'); return res; }
+        _anotar(origen, 'aplicado', res.ok + ' precios');
         _guardarTestigo(doc, (typeof DB !== 'undefined') ? DB : null);
         try { if (typeof saveNow === 'function') saveNow(); } catch (e) {}
         try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
@@ -222,7 +248,9 @@
         return res;
       })
       .catch(function (e) {
-        try { window._cierreGoogleFallo = { cuando: Date.now(), motivo: (e && e.message) || 'error de red' }; } catch (_) {}
+        var m = (e && e.message) || 'error de red';
+        try { window._cierreGoogleFallo = { cuando: Date.now(), motivo: m }; } catch (_) {}
+        _anotar(origen, 'no conecta', m);
         return null;
       });
   }
@@ -230,7 +258,7 @@
   if (typeof document !== 'undefined') {
     setTimeout(function () {
       Promise.resolve()
-        .then(function () { return sincronizarGoogle(); })
+        .then(function () { return sincronizarGoogle('al abrir la app'); })
         .catch(function () { return null; })
         .then(function () { try { verificar(); } catch (e) {} });
     }, 6000);
@@ -239,18 +267,18 @@
       if (typeof window === 'undefined') return;
       if (window._cierreGoogleTimerOn) return;
       window._cierreGoogleTimerOn = true;
-      var tick = function () {
+      var tick = function (via) {
         try {
           if (document.visibilityState !== 'visible') return;
           if (!_googleEnVentana()) return;
           if (_googleYaAplicado()) return;
           if (Date.now() - _gUltima < _G_GUARDA_MS) return;
-          sincronizarGoogle();
+          sincronizarGoogle(typeof via === 'string' ? via : 'reloj de 10 min');
         } catch (e) {}
       };
       setInterval(tick, _G_CADA_MS);
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') tick();
+        if (document.visibilityState === 'visible') tick('al volver a la app');
       });
     })();
   }
@@ -258,6 +286,8 @@
   /* expuesto para pruebas y para la consola */
   if (typeof window !== 'undefined') {
     window.sincronizarCierreGoogle = sincronizarGoogle;
+    window.cierreGoogleUltimoIntento = ultimoIntento;
+    window.cierreGoogleEnVentana = _googleEnVentana;
     window.cierreGoogleEstado = _googleEstado;
     window.cierreGoogleEnEspera = function () { return _googleEnVentana() && !_googleYaAplicado(); };
     window._khCierreGoogleAplicar = aplicar;

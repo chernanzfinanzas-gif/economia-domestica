@@ -948,6 +948,7 @@ function renderMiCartera(){
     +'<a class="mc-refr mc-gh" href="'+_MC_URL_ACTIONS+'" target="_blank" rel="noopener"'
     +' title="Abre GitHub para lanzar un pase nuevo: allí, botón «Run workflow»">⟳ Forzar pase</a>'
     +'</div>'
+    +_mcIntentoGoogleHTML()
     +_mcMaxHTML(valor)
     +_mcCierresHTML(P.map(function(p){ return p.ticker; }))
     +(_mcAviso?('<div class="mc-aviso">'+_mcAviso+'</div>'):'');
@@ -1144,6 +1145,31 @@ function _mcRefrescar(){
    (tarjetas .card/.pos-kpis, variables --panel/--line/--muted, verdes y rojos ya
    usados en Movimientos y Análisis).
    -------------------------------------------------------------------------- */
+/* [11-dic-2026] Línea testigo del cierre de Google: cuándo lo pidió la app por última vez,
+   por qué vía y qué le contestaron. Sale en días de bolsa desde las 17:30 hasta medianoche.
+   Si a partir de las 18:40 no hay NINGÚN intento, lo dice: eso es la app dormida, no Google. */
+function _mcIntentoGoogleHTML(){
+  try{
+    const d=new Date(), dow=d.getDay(), min=d.getHours()*60+d.getMinutes();
+    if(dow===0||dow===6||min<17*60+30) return '';
+    const hoyL=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const hh=function(ms){ const x=new Date(ms); return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); };
+    const x=(typeof cierreGoogleUltimoIntento==='function')?cierreGoogleUltimoIntento():null;
+    let deHoy=false;
+    if(x&&x.cuando){ const f=new Date(x.cuando);
+      deHoy=(f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0'))===hoyL; }
+    let t;
+    if(!deHoy){
+      if(min<18*60+40) return '';
+      t='Cierre de Google: <b>ningún intento hoy</b> desde las 18:40 (la app no ha preguntado)';
+    } else {
+      t='Cierre de Google: último intento a las <b>'+hh(x.cuando)+'</b>'+(x.origen?' ('+x.origen+')':'')
+        +' · <b>'+x.resultado+'</b>'+(x.detalle?' · '+x.detalle:'');
+    }
+    return '<div class="mc-gtest" style="font-size:12px;color:var(--muted,#666);margin:-4px 0 8px 4px">'+t+'</div>';
+  }catch(e){ return ''; }
+}
+
 function _mcCSS(){
   if(document.getElementById('mc-css'))return;
   const s=document.createElement('style'); s.id='mc-css';

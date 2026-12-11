@@ -30,5 +30,8 @@
       var bs=document.querySelector('#nCajaBlk .bsum'); if(bs) bs.textContent=C.n+' movimientos'+(C.prox?' · el próximo: '+C.prox.concepto+' el '+ddmmyyyy(C.prox.fecha):'');
     }catch(e){ console.error('n-caja',e); }
   };
-  document.addEventListener('click',function(e){ var h=e.target.closest&&e.target.closest('[data-ncajablk]'); if(!h) return; var b=h.parentElement; b.classList.toggle('open'); window._nCajaOpen=b.classList.contains('open'); });
+  /* [11-dic-2026 · Carlos: «el de previsión de siempre no se abre»] El clic en el título ya lo abre/cierra el manejador
+     general de la Caja (06-main.js, todo `.pos-blk-h` de #view-caja). Este segundo toggle lo deshacía en el mismo clic.
+     Aquí solo se apunta el estado, después de que el general haya actuado. */
+  document.addEventListener('click',function(e){ var h=e.target.closest&&e.target.closest('[data-ncajablk]'); if(!h) return; var b=h.parentElement; setTimeout(function(){ window._nCajaOpen=b.classList.contains('open'); },0); });
 })();

@@ -2043,9 +2043,13 @@ function cajaDivMes(){ const out=new Array(12).fill(0); const nowY=new Date().ge
     _calEvDiv(t,nowY).forEach(e=>{ if(e.tipo!=='pago')return; const m=parseInt((e.fecha||'').slice(5,7),10)-1; if(m>=0&&m<12) out[m]+=num(e.sh)*num(e.imp); });
   });
   return out; }
+/* [11-dic-2026 · Carlos: «cambia para que llegue a 12 meses vista»] La previsión de la caja llega SIEMPRE, como mínimo,
+   al 31-dic del año que viene (12-24 meses vista). Antes mandaba «Hasta año» tal cual, y la siembra lo deja en el año en
+   curso: cada diciembre la previsión se quedaba sin recorrido. Un año posterior puesto a mano se respeta. */
+function cajaHastaY(cfg){ const cuY=new Date().getFullYear(); return Math.max(num((cfg||{}).hastaY)||0, cuY+1); }
 function cajaMovs(){ const cfg=DB.cajaConfig||{}; const out=[];
   const nowD=new Date(); const cuY=nowD.getFullYear();
-  const desdeY=num(cfg.desdeY)||cuY, desdeM=num(cfg.desdeM)||(nowD.getMonth()+1), hastaY=num(cfg.hastaY)||(cuY+1);
+  const desdeY=num(cfg.desdeY)||cuY, desdeM=num(cfg.desdeM)||(nowD.getMonth()+1), hastaY=cajaHastaY(cfg);
   const defSAN=(cfg.defSAN!=null&&cfg.defSAN!=='')?num(cfg.defSAN):400, defR4=(cfg.defR4!=null&&cfg.defR4!=='')?num(cfg.defR4):700;
   const dia=String(num(cfg.aportDia)||3).padStart(2,'0');
   for(let y=desdeY;y<=hastaY;y++){ const m0=(y===desdeY?desdeM:1); for(let m=m0;m<=12;m++){ const f=`${y}-${String(m).padStart(2,'0')}-${dia}`;
@@ -2092,7 +2096,7 @@ function cajaVsPlan(movs, cfg){
   try{ R=(typeof _planReparto==='function')?_planReparto():null; }catch(e){}
   if(!P) return null;
   var nowD=new Date(), cuY=nowD.getFullYear();
-  var cajaHasta=num(cfg.hastaY)||(cuY+1);                       /* la caja solo proyecta hasta aquí */
+  var cajaHasta=cajaHastaY(cfg);                       /* la caja solo proyecta hasta aquí */
   var y0=Math.max(P.nowY,P.ydesde), y1=P.ycierre;
   if(y1<y0) return null;
   /* entradas del bróker por año, desglosadas */
@@ -2176,7 +2180,7 @@ function renderCaja(){
       +fld('Fecha inicial','fechaIni',(cfg.fechaIni||''),140,'date')
       +fld('Desde año','desdeY',(num(cfg.desdeY)||cuY),70)
       +fld('Desde mes','desdeM',(num(cfg.desdeM)||(nowD.getMonth()+1)),60)
-      +fld('Hasta año','hastaY',(num(cfg.hastaY)||(cuY+1)),70)
+      +fld('Hasta año','hastaY',cajaHastaY(cfg),70)
       +fld('Aport. SAN/mes','defSAN',((cfg.defSAN!=null&&cfg.defSAN!=='')?cfg.defSAN:400),90)
       +fld('Aport. R4/mes','defR4',((cfg.defR4!=null&&cfg.defR4!=='')?cfg.defR4:700),90)
       +fld('Día aport.','aportDia',(num(cfg.aportDia)||3),55);
