@@ -70707,7 +70707,993 @@
     "VIS": 52.9,
     "VYT": 12.45
    },
-   "contraste": {},
+   "contraste": {
+    "A3M": {
+     "google": 6.46,
+     "yahooBarra": 6.46,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 6.45,
+     "quoteVsBarra": -0.1548,
+     "quoteVsGoogle": -0.1548
+    },
+    "ACS": {
+     "google": 85.7,
+     "yahooBarra": 85.7,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 85.55,
+     "quoteVsBarra": -0.175,
+     "quoteVsGoogle": -0.175
+    },
+    "ACX": {
+     "google": 14.27,
+     "yahooBarra": 14.27,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 14.22,
+     "quoteVsBarra": -0.3504,
+     "quoteVsGoogle": -0.3504
+    },
+    "ADZ": {
+     "google": 6.5,
+     "yahooBarra": 6.5,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "AEDAS": {
+     "google": 23.9,
+     "yahooBarra": 23.8,
+     "dif": -0.1,
+     "difPct": -0.4202,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "AENA": {
+     "google": 28.76,
+     "yahooBarra": 28.76,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 28.72,
+     "quoteVsBarra": -0.1391,
+     "quoteVsGoogle": -0.1391
+    },
+    "AIR": {
+     "google": 197.24,
+     "yahooBarra": 201.9,
+     "dif": 4.66,
+     "difPct": 2.3081,
+     "grave": true,
+     "el": "2026-12-11",
+     "yahooQuote": 201.05,
+     "quoteVsBarra": -0.421,
+     "quoteVsGoogle": 1.9317
+    },
+    "ALM": {
+     "google": 10.68,
+     "yahooBarra": 10.68,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ALNT": {
+     "google": 8.9,
+     "yahooBarra": 8.9,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 8.9,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "AMP": {
+     "google": 4.86,
+     "yahooBarra": 4.86,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "AMS": {
+     "google": 62.14,
+     "yahooBarra": 62.14,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 61.96,
+     "quoteVsBarra": -0.2897,
+     "quoteVsGoogle": -0.2897
+    },
+    "ANA": {
+     "google": 193.6,
+     "yahooBarra": 193.6,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 193.4,
+     "quoteVsBarra": -0.1033,
+     "quoteVsGoogle": -0.1033
+    },
+    "ANE": {
+     "google": 20.16,
+     "yahooBarra": 20.16,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 20.2,
+     "quoteVsBarra": 0.1984,
+     "quoteVsGoogle": 0.1984
+    },
+    "APAM": {
+     "google": 31.92,
+     "yahooBarra": 31.96,
+     "dif": 0.04,
+     "difPct": 0.1252,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ARM": {
+     "google": 12.5,
+     "yahooBarra": 12.5,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ART": {
+     "google": 28.1,
+     "yahooBarra": 28.1,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 28.4,
+     "quoteVsBarra": 1.0676,
+     "quoteVsGoogle": 1.0676
+    },
+    "ATRY": {
+     "google": 2.45,
+     "yahooBarra": 2.45,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ATSI": {
+     "google": 3.54,
+     "yahooBarra": 3.54,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "AZK": {
+     "google": 9.92,
+     "yahooBarra": 9.92,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 9.92,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "BBVA": {
+     "google": 21.77,
+     "yahooBarra": 21.77,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 21.79,
+     "quoteVsBarra": 0.0919,
+     "quoteVsGoogle": 0.0919
+    },
+    "BKT": {
+     "google": 13.35,
+     "yahooBarra": 13.35,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 13.365,
+     "quoteVsBarra": 0.1124,
+     "quoteVsGoogle": 0.1124
+    },
+    "CABK": {
+     "google": 11.07,
+     "yahooBarra": 11.065,
+     "dif": -0.005,
+     "difPct": -0.0452,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 11.065,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": -0.0452
+    },
+    "CAF": {
+     "google": 68.0,
+     "yahooBarra": 68.0,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 68.1,
+     "quoteVsBarra": 0.1471,
+     "quoteVsGoogle": 0.1471
+    },
+    "CBAV": {
+     "google": 56.0,
+     "yahooBarra": 55.8,
+     "dif": -0.2,
+     "difPct": -0.3584,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 55.4,
+     "quoteVsBarra": -0.7168,
+     "quoteVsGoogle": -1.0714
+    },
+    "CCEP": {
+     "google": 110.6,
+     "yahooBarra": 113.0,
+     "dif": 2.4,
+     "difPct": 2.1239,
+     "grave": true,
+     "el": "2026-12-11",
+     "yahooQuote": 110.8,
+     "quoteVsBarra": -1.9469,
+     "quoteVsGoogle": 0.1808
+    },
+    "CEV": {
+     "google": 9.1,
+     "yahooBarra": 8.5,
+     "dif": -0.6,
+     "difPct": -7.0588,
+     "grave": true,
+     "el": "2026-12-11"
+    },
+    "CIE": {
+     "google": 28.85,
+     "yahooBarra": 28.85,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 28.95,
+     "quoteVsBarra": 0.3466,
+     "quoteVsGoogle": 0.3466
+    },
+    "CIRSA": {
+     "google": 20.8,
+     "yahooBarra": 20.8,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "CLNX": {
+     "google": 25.02,
+     "yahooBarra": 25.02,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "CLR": {
+     "google": 19.5,
+     "yahooBarra": 19.5,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "CMO": {
+     "google": 39.0,
+     "yahooBarra": 39.0,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "COL": {
+     "google": 4.89,
+     "yahooBarra": 4.892,
+     "dif": 0.002,
+     "difPct": 0.0409,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 4.896,
+     "quoteVsBarra": 0.0818,
+     "quoteVsGoogle": 0.1227
+    },
+    "COXG": {
+     "google": 10.05,
+     "yahooBarra": 10.05,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "DIA": {
+     "google": 47.2,
+     "yahooBarra": 47.2,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "DOM": {
+     "google": 2.72,
+     "yahooBarra": 2.72,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "EBRO": {
+     "google": 17.86,
+     "yahooBarra": 17.86,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 17.9,
+     "quoteVsBarra": 0.224,
+     "quoteVsGoogle": 0.224
+    },
+    "EBROM": {
+     "google": 9.0,
+     "yahooBarra": 9.0,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ECO": {
+     "google": 3.39,
+     "yahooBarra": 3.39,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "EDR": {
+     "google": 4.49,
+     "yahooBarra": 4.485,
+     "dif": -0.005,
+     "difPct": -0.1115,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 4.5,
+     "quoteVsBarra": 0.3344,
+     "quoteVsGoogle": 0.2227
+    },
+    "ELE": {
+     "google": 43.72,
+     "yahooBarra": 43.72,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 43.66,
+     "quoteVsBarra": -0.1372,
+     "quoteVsGoogle": -0.1372
+    },
+    "ENC": {
+     "google": 2.04,
+     "yahooBarra": 2.044,
+     "dif": 0.004,
+     "difPct": 0.1957,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ENG": {
+     "google": 19.19,
+     "yahooBarra": 19.19,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 19.18,
+     "quoteVsBarra": -0.0521,
+     "quoteVsGoogle": -0.0521
+    },
+    "ENO": {
+     "google": 33.4,
+     "yahooBarra": 33.4,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 33.3,
+     "quoteVsBarra": -0.2994,
+     "quoteVsGoogle": -0.2994
+    },
+    "FAE": {
+     "google": 4.92,
+     "yahooBarra": 4.915,
+     "dif": -0.005,
+     "difPct": -0.1017,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 4.91,
+     "quoteVsBarra": -0.1017,
+     "quoteVsGoogle": -0.2033
+    },
+    "FCC": {
+     "google": 10.88,
+     "yahooBarra": 10.88,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 10.9,
+     "quoteVsBarra": 0.1838,
+     "quoteVsGoogle": 0.1838
+    },
+    "FDR": {
+     "google": 18.16,
+     "yahooBarra": 18.16,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 18.19,
+     "quoteVsBarra": 0.1652,
+     "quoteVsGoogle": 0.1652
+    },
+    "FER": {
+     "google": 56.24,
+     "yahooBarra": 56.24,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 56.24,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "GEST": {
+     "google": 3.1,
+     "yahooBarra": 3.1,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 3.095,
+     "quoteVsBarra": -0.1613,
+     "quoteVsGoogle": -0.1613
+    },
+    "GIGA": {
+     "google": 2.22,
+     "yahooBarra": 2.22,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "GRE": {
+     "google": 55.1,
+     "yahooBarra": 55.1,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "GRF": {
+     "google": 9.36,
+     "yahooBarra": 9.36,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "GSJ": {
+     "google": 7.33,
+     "yahooBarra": 7.33,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "HOME": {
+     "google": 20.14,
+     "yahooBarra": 20.14,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 20.1,
+     "quoteVsBarra": -0.1986,
+     "quoteVsGoogle": -0.1986
+    },
+    "IAG": {
+     "google": 5.46,
+     "yahooBarra": 5.46,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 5.462,
+     "quoteVsBarra": 0.0366,
+     "quoteVsGoogle": 0.0366
+    },
+    "IBE": {
+     "google": 23.12,
+     "yahooBarra": 23.12,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 23.14,
+     "quoteVsBarra": 0.0865,
+     "quoteVsGoogle": 0.0865
+    },
+    "IBG": {
+     "google": 17.15,
+     "yahooBarra": 17.15,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 17.0,
+     "quoteVsBarra": -0.8746,
+     "quoteVsGoogle": -0.8746
+    },
+    "IDR": {
+     "google": 67.92,
+     "yahooBarra": 67.92,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 67.84,
+     "quoteVsBarra": -0.1178,
+     "quoteVsGoogle": -0.1178
+    },
+    "IMC": {
+     "google": 3.71,
+     "yahooBarra": 3.71,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 3.71,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "INDXA": {
+     "google": 16.8,
+     "yahooBarra": 16.8,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ISUR": {
+     "google": 17.2,
+     "yahooBarra": 17.2,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ITX": {
+     "google": 58.74,
+     "yahooBarra": 58.74,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 58.84,
+     "quoteVsBarra": 0.1702,
+     "quoteVsGoogle": 0.1702
+    },
+    "IZER": {
+     "google": 7.0,
+     "yahooBarra": 7.0,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "LGT": {
+     "google": 4.9,
+     "yahooBarra": 4.93,
+     "dif": 0.03,
+     "difPct": 0.6085,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "LIB": {
+     "google": 2.98,
+     "yahooBarra": 3.01,
+     "dif": 0.03,
+     "difPct": 0.9967,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "LLYC": {
+     "google": 2.76,
+     "yahooBarra": 2.76,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "LOG": {
+     "google": 40.78,
+     "yahooBarra": 40.78,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 40.58,
+     "quoteVsBarra": -0.4904,
+     "quoteVsGoogle": -0.4904
+    },
+    "MAKS": {
+     "google": 4.56,
+     "yahooBarra": 4.56,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "MAP": {
+     "google": 4.01,
+     "yahooBarra": 4.014,
+     "dif": 0.004,
+     "difPct": 0.0997,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 4.006,
+     "quoteVsBarra": -0.1993,
+     "quoteVsGoogle": -0.0998
+    },
+    "MCM": {
+     "google": 9.8,
+     "yahooBarra": 9.8,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 9.8,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "MEL": {
+     "google": 11.94,
+     "yahooBarra": 11.94,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 11.93,
+     "quoteVsBarra": -0.0838,
+     "quoteVsGoogle": -0.0838
+    },
+    "MRL": {
+     "google": 11.32,
+     "yahooBarra": 11.32,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 11.31,
+     "quoteVsBarra": -0.0883,
+     "quoteVsGoogle": -0.0883
+    },
+    "MTB": {
+     "google": 2.02,
+     "yahooBarra": 2.02,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "MTS": {
+     "google": 56.24,
+     "yahooBarra": 56.24,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 56.3,
+     "quoteVsBarra": 0.1067,
+     "quoteVsGoogle": 0.1067
+    },
+    "MVC": {
+     "google": 11.12,
+     "yahooBarra": 11.12,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "NEA": {
+     "google": 9.96,
+     "yahooBarra": 9.96,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 9.8,
+     "quoteVsBarra": -1.6064,
+     "quoteVsGoogle": -1.6064
+    },
+    "NTGY": {
+     "google": 32.3,
+     "yahooBarra": 32.3,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 32.2,
+     "quoteVsBarra": -0.3096,
+     "quoteVsGoogle": -0.3096
+    },
+    "NTH": {
+     "google": 2.04,
+     "yahooBarra": 2.04,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ORY": {
+     "google": 2.48,
+     "yahooBarra": 2.482,
+     "dif": 0.002,
+     "difPct": 0.0806,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "PHM": {
+     "google": 56.5,
+     "yahooBarra": 56.5,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 56.75,
+     "quoteVsBarra": 0.4425,
+     "quoteVsGoogle": 0.4425
+    },
+    "PRM": {
+     "google": 11.95,
+     "yahooBarra": 12.0,
+     "dif": 0.05,
+     "difPct": 0.4167,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 12.0,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.4184
+    },
+    "PRS": {
+     "google": 2.25,
+     "yahooBarra": 2.25,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "PSG": {
+     "google": 2.96,
+     "yahooBarra": 2.96,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 2.96,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "PUIG": {
+     "google": 22.3,
+     "yahooBarra": 22.3,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 22.34,
+     "quoteVsBarra": 0.1794,
+     "quoteVsGoogle": 0.1794
+    },
+    "R4": {
+     "google": 21.1,
+     "yahooBarra": 21.0,
+     "dif": -0.1,
+     "difPct": -0.4762,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 21.0,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": -0.4739
+    },
+    "RED": {
+     "google": 17.0,
+     "yahooBarra": 17.0,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 16.96,
+     "quoteVsBarra": -0.2353,
+     "quoteVsGoogle": -0.2353
+    },
+    "REP": {
+     "google": 27.53,
+     "yahooBarra": 27.53,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 27.58,
+     "quoteVsBarra": 0.1816,
+     "quoteVsGoogle": 0.1816
+    },
+    "RJF": {
+     "google": 2.64,
+     "yahooBarra": 2.64,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "ROVI": {
+     "google": 64.4,
+     "yahooBarra": 64.4,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 64.45,
+     "quoteVsBarra": 0.0776,
+     "quoteVsGoogle": 0.0776
+    },
+    "SAB": {
+     "google": 3.5,
+     "yahooBarra": 3.498,
+     "dif": -0.002,
+     "difPct": -0.0572,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 3.493,
+     "quoteVsBarra": -0.1429,
+     "quoteVsGoogle": -0.2
+    },
+    "SAN": {
+     "google": 10.55,
+     "yahooBarra": 10.55,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 10.522,
+     "quoteVsBarra": -0.2654,
+     "quoteVsGoogle": -0.2654
+    },
+    "SCYR": {
+     "google": 4.37,
+     "yahooBarra": 4.368,
+     "dif": -0.002,
+     "difPct": -0.0458,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 4.358,
+     "quoteVsBarra": -0.2289,
+     "quoteVsGoogle": -0.2746
+    },
+    "SLR": {
+     "google": 14.31,
+     "yahooBarra": 14.31,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "TEF": {
+     "google": 3.42,
+     "yahooBarra": 3.417,
+     "dif": -0.003,
+     "difPct": -0.0878,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 3.412,
+     "quoteVsBarra": -0.1463,
+     "quoteVsGoogle": -0.2339
+    },
+    "TLGO": {
+     "google": 2.22,
+     "yahooBarra": 2.22,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "TRE": {
+     "google": 33.64,
+     "yahooBarra": 33.64,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "TSK": {
+     "google": 6.19,
+     "yahooBarra": 6.19,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "TUB": {
+     "google": 2.56,
+     "yahooBarra": 2.56,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11"
+    },
+    "UNI": {
+     "google": 3.26,
+     "yahooBarra": 3.262,
+     "dif": 0.002,
+     "difPct": 0.0613,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 3.254,
+     "quoteVsBarra": -0.2452,
+     "quoteVsGoogle": -0.184
+    },
+    "VID": {
+     "google": 94.6,
+     "yahooBarra": 94.6,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 94.8,
+     "quoteVsBarra": 0.2114,
+     "quoteVsGoogle": 0.2114
+    },
+    "VIS": {
+     "google": 52.9,
+     "yahooBarra": 52.9,
+     "dif": 0.0,
+     "difPct": 0.0,
+     "grave": false,
+     "el": "2026-12-11",
+     "yahooQuote": 52.9,
+     "quoteVsBarra": 0.0,
+     "quoteVsGoogle": 0.0
+    },
+    "VYT": {
+     "google": 12.45,
+     "yahooBarra": 12.5,
+     "dif": 0.05,
+     "difPct": 0.4,
+     "grave": false,
+     "el": "2026-12-11"
+    }
+   },
    "yahooQuote": {
     "A3M": 6.45,
     "ACS": 85.55,
@@ -70776,19 +71762,19 @@
  "actualizado": "2026-12-11",
  "resumen": {
   "sesiones": 74,
-  "contrastes": 6565,
+  "contrastes": 6666,
   "medianaAbsPct": 0.0,
   "maxAbsPct": 20.0004,
   "gravesPct": 1.0,
-  "graves": 339,
+  "graves": 342,
   "quoteVsBarra": {
-   "n": 2658,
-   "medianaAbsPct": 0.191,
+   "n": 2717,
+   "medianaAbsPct": 0.1901,
    "maxAbsPct": 3.5088
   },
   "quoteVsGoogle": {
-   "n": 2658,
-   "medianaAbsPct": 0.1901,
+   "n": 2717,
+   "medianaAbsPct": 0.1894,
    "maxAbsPct": 16.6669
   },
   "nota": "Tres numeros para la MISMA sesion: `google` (captura post-subasta de la hoja), `yahooBarra` (la que Yahoo confirma en el T+1 en el historico) y `yahooQuote` (el `cierreAnt` del quote, que es lo que la app usa hoy como cierre de ayer). `difPct` mide google contra la barra confirmada; `quoteVsBarra` mide el quote contra esa misma barra. Si la segunda es mayor que la primera, el raro es el quote. Esto no decide quien gana: mide, que es lo que hacia falta para poder decidirlo."
