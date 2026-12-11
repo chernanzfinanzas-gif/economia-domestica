@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-11",
  "ok": true,
  "sesionIntradia": "2026-12-10",
  "faltaSesion": [],
@@ -18,13 +18,6 @@
    "valorHistorico": 14.27,
    "cierreAntIntradia": 14.53,
    "difPct": -1.789
-  },
-  {
-   "ticker": "AIR",
-   "ultimaBarra": "2026-12-10",
-   "valorHistorico": 197.24,
-   "cierreAntIntradia": 202.0,
-   "difPct": -2.356
   },
   {
    "ticker": "ALNT",
@@ -85,9 +78,9 @@
   {
    "ticker": "CABK",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 11.07,
+   "valorHistorico": 11.065,
    "cierreAntIntradia": 11.3,
-   "difPct": -2.035
+   "difPct": -2.08
   },
   {
    "ticker": "CAF",
@@ -97,25 +90,25 @@
    "difPct": -2.299
   },
   {
-   "ticker": "CBAV",
+   "ticker": "CASH",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 56.0,
-   "cierreAntIntradia": 55.8,
-   "difPct": 0.358
+   "valorHistorico": 0.619,
+   "cierreAntIntradia": 0.642,
+   "difPct": -3.583
   },
   {
    "ticker": "CCEP",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 110.6,
+   "valorHistorico": 113.0,
    "cierreAntIntradia": 111.8,
-   "difPct": -1.073
+   "difPct": 1.073
   },
   {
    "ticker": "CEV",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 9.1,
+   "valorHistorico": 8.5,
    "cierreAntIntradia": 8.7,
-   "difPct": 4.598
+   "difPct": -2.299
   },
   {
    "ticker": "CIE",
@@ -127,9 +120,9 @@
   {
    "ticker": "COL",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 4.89,
+   "valorHistorico": 4.892,
    "cierreAntIntradia": 4.95,
-   "difPct": -1.212
+   "difPct": -1.172
   },
   {
    "ticker": "EBRO",
@@ -141,9 +134,9 @@
   {
    "ticker": "EDR",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 4.49,
+   "valorHistorico": 4.485,
    "cierreAntIntradia": 4.57,
-   "difPct": -1.751
+   "difPct": -1.86
   },
   {
    "ticker": "ELE",
@@ -162,9 +155,9 @@
   {
    "ticker": "FAE",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 4.92,
+   "valorHistorico": 4.915,
    "cierreAntIntradia": 4.965,
-   "difPct": -0.906
+   "difPct": -1.007
   },
   {
    "ticker": "FCC",
@@ -245,10 +238,10 @@
   },
   {
    "ticker": "LDA",
-   "ultimaBarra": "2026-12-09",
-   "valorHistorico": 1.288,
+   "ultimaBarra": "2026-12-10",
+   "valorHistorico": 1.274,
    "cierreAntIntradia": 1.292,
-   "difPct": -0.31
+   "difPct": -1.393
   },
   {
    "ticker": "LOG",
@@ -260,9 +253,9 @@
   {
    "ticker": "MAP",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 4.01,
+   "valorHistorico": 4.014,
    "cierreAntIntradia": 4.08,
-   "difPct": -1.716
+   "difPct": -1.618
   },
   {
    "ticker": "MEL",
@@ -309,9 +302,9 @@
   {
    "ticker": "PRM",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 11.95,
+   "valorHistorico": 12.0,
    "cierreAntIntradia": 11.9,
-   "difPct": 0.42
+   "difPct": 0.84
   },
   {
    "ticker": "PSG",
@@ -330,9 +323,9 @@
   {
    "ticker": "R4",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 21.1,
+   "valorHistorico": 21.0,
    "cierreAntIntradia": 21.3,
-   "difPct": -0.939
+   "difPct": -1.408
   },
   {
    "ticker": "REP",
@@ -351,9 +344,9 @@
   {
    "ticker": "SAB",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 3.5,
+   "valorHistorico": 3.498,
    "cierreAntIntradia": 3.573,
-   "difPct": -2.043
+   "difPct": -2.099
   },
   {
    "ticker": "SAN",
@@ -365,16 +358,16 @@
   {
    "ticker": "SCYR",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 4.37,
+   "valorHistorico": 4.368,
    "cierreAntIntradia": 4.386,
-   "difPct": -0.365
+   "difPct": -0.41
   },
   {
    "ticker": "UNI",
    "ultimaBarra": "2026-12-10",
-   "valorHistorico": 3.26,
+   "valorHistorico": 3.262,
    "cierreAntIntradia": 3.302,
-   "difPct": -1.272
+   "difPct": -1.211
   },
   {
    "ticker": "VID",
@@ -393,5 +386,5 @@
  ],
  "sinDato": [],
  "nota": "`cierreAnt` de intradia.json es el cierre de la sesion ANTERIOR segun Yahoo. Si no cuadra con la ultima barra de precios/, o falta una sesion o las dos fuentes no hablan del mismo dia. Las dos cosas hay que saberlas.",
- "resumen": "0 con sesion ausente, 55 con valores discrepantes, 0 sin fichero"
+ "resumen": "0 con sesion ausente, 54 con valores discrepantes, 0 sin fichero"
 }
