@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-11T18:37",
+ "generado": "2026-12-11T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1317,6 +1317,18 @@
    "ticker": "",
    "que": "31-dic-2027: comparar las predicciones de Renta 4 para 2027 con lo que ha pasado",
    "detalle": "Guardadas en Método v3 › Externos (PDF y «Renta 4 - Estrategia 2027 (predicciones).json»): 35 precios objetivo del Ibex con su precio del 30-nov-2026, objetivo Ibex 22.035, S&P 500 8.700, Stoxx 600 665 y sus escenarios de economía. Comparar contra la cotización a 31-dic-2027, el v3 y «comprar siempre». No marcar como hecho hasta hacer la comparación.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P8c9c3ec1",
+   "creado": "2026-12-11T18:58",
+   "origen": "pase de novedades 11-12 18:55",
+   "ticker": "BKY",
+   "que": "Una comunicación de ENCE se ha guardado también como si fuera de Berkeley Energia",
+   "detalle": "Recogida de las 18:30 del 11-dic: 'Sentencia Tribunal Constitucional' (CNMV OIR 44028, ENCE, 12:52) está en ENC/Comunicaciones y, el mismo fichero (md5 75be505e…), en 'BKY - Berkeley Energia Ltd/Comunicaciones/2026-12-11 OIR Sentencia Tribunal Constitucional.pdf' y en comunicaciones.json como BKY sin número de registro. La nube solo la atribuye a ENCE. Mismo patrón que el aviso abierto de Alantra/CCEP.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
