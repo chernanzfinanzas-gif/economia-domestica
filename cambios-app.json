@@ -162,6 +162,13 @@
    "que": "El dividendo de las empresas que no tienes analizadas salía a 0 aunque pagaran, porque el calendario de dividendos de la app no tiene sus pagos. Ahora, si el calendario no tiene ningún pago apuntado de una empresa, se usa lo que pagó según sus cuentas (dividendos pagados entre lo que vale en bolsa).",
    "efecto": "Cambian 9 notas y ninguna baja. Desa pasa de 56 a 87 (primera del universo), Inmobiliaria del Sur de 55 a 74, Naturhouse de 47 a 71, Cementos Molins de 50 a 66, Global Dominion de 43 a 65, Clínica Baviera de 40 a 56, AmRest de 33 a 47, Libertas 7 de 38 a 46.",
    "donde": "Universo y Radar"
+  },
+  {
+   "fecha": "2026-12-12",
+   "titulo": "Renta 4 Foncuenta: rentabilidad de cada compra y lo que rinde hoy",
+   "que": "En «Lo que tienes dentro», cada compra viva trae su rentabilidad (valor liquidativo de hoy entre el precio de compra) y su equivalente anual. El total da la media ponderada por dinero y días. La tarjeta «Rentabilidad» enseña lo que rinde hoy lo que hay dentro y, al lado, la histórica.",
+   "efecto": "Con el extracto del 12-dic: lo que hay dentro rinde hoy un 2,4 % al año (+0,19 % en 28 días de media); la histórica de 24 meses es 1,95 %. Las cifras van antes de la retención del 19 %, y en compras de menos de 30 días el dato anual es orientativo (marcado con *).",
+   "donde": "Finanzas › Fondo R4"
   }
  ]
 }
