@@ -943,14 +943,7 @@
 }
 ],
 "fallos": [],
-"corregidos": [
-{
-"ticker": "BYTE",
-"fecha": "2026-12-11",
-"anterior": 5.3,
-"nuevo": 4.0
-}
-],
+"corregidos": [],
 "revisar": [
 {
 "ticker": "BYTE",
