@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-11T23:15",
+ "generado": "2026-12-12T21:58",
  "eur_usd": {
   "v": 1.1244,
   "f": "2026-10-16",
@@ -109,9 +109,9 @@
    "per_grupo": 14.926609635299414,
    "per_vs_grupo": 1.5413349866402024,
    "puesto": 23,
-   "puesto_ant": 24,
+   "puesto_ant": 23,
    "puntos_ant": 70.7,
-   "cambio_puesto": 1,
+   "cambio_puesto": 0,
    "cambio_puntos": -0.5
   },
   {
@@ -576,10 +576,10 @@
    "n_grupo": 11,
    "per_grupo": 20.48264228389445,
    "per_vs_grupo": 0.9779539031848418,
-   "puesto": 41,
+   "puesto": 40,
    "puesto_ant": 38,
    "puntos_ant": 61.4,
-   "cambio_puesto": -3,
+   "cambio_puesto": -2,
    "cambio_puntos": 0.0
   },
   {
@@ -882,9 +882,9 @@
    "per_grupo": 15.795083213371457,
    "per_vs_grupo": 1.0876509000276575,
    "puesto": 25,
-   "puesto_ant": 26,
+   "puesto_ant": 25,
    "puntos_ant": 68.8,
-   "cambio_puesto": 1,
+   "cambio_puesto": 0,
    "cambio_puntos": -0.4
   },
   {
@@ -1230,7 +1230,7 @@
    "s1_ben": 2.1650918167231237,
    "s1_ben_signo": "+",
    "precio": 12.5,
-   "fecha_precio": "2026-12-10",
+   "fecha_precio": "2026-12-11",
    "var_1a": 0.6891891891891891,
    "vs_max52": -0.255952380952381,
    "pos52": 0.5425531914893617,
@@ -2103,9 +2103,9 @@
    "per_grupo": 8.830012855999948,
    "per_vs_grupo": 0.8621001854352834,
    "puesto": 24,
-   "puesto_ant": 25,
+   "puesto_ant": 24,
    "puntos_ant": 70.7,
-   "cambio_puesto": 1,
+   "cambio_puesto": 0,
    "cambio_puntos": -2.2
   },
   {
@@ -2413,9 +2413,9 @@
    "per_grupo": 14.926609635299414,
    "per_vs_grupo": 0.93264125704576,
    "puesto": 28,
-   "puesto_ant": 28,
+   "puesto_ant": 27,
    "puntos_ant": 67.3,
-   "cambio_puesto": 0,
+   "cambio_puesto": -1,
    "cambio_puntos": -0.6
   },
   {
@@ -2785,9 +2785,9 @@
    "per_grupo": 25.319924849840184,
    "per_vs_grupo": 1.0482502690368058,
    "puesto": 32,
-   "puesto_ant": 30,
+   "puesto_ant": 29,
    "puntos_ant": 65.2,
-   "cambio_puesto": -2,
+   "cambio_puesto": -3,
    "cambio_puntos": 0.0
   },
   {
@@ -3556,10 +3556,10 @@
    "n_grupo": 7,
    "per_grupo": 21.43764432369055,
    "per_vs_grupo": 0.9058252375297287,
-   "puesto": 42,
+   "puesto": 41,
    "puesto_ant": 43,
    "puntos_ant": 57.9,
-   "cambio_puesto": 1,
+   "cambio_puesto": 2,
    "cambio_puntos": 1.9
   },
   {
@@ -3708,14 +3708,14 @@
    },
    "radar_app": 48.9,
    "grupo_comp": "Materias primas o cíclica",
-   "puesto_grupo": 9,
+   "puesto_grupo": 8,
    "n_grupo": 18,
    "per_grupo": 14.926609635299414,
    "per_vs_grupo": 1.3535096163931442,
-   "puesto": 43,
+   "puesto": 42,
    "puesto_ant": 62,
    "puntos_ant": 48.9,
-   "cambio_puesto": 19,
+   "cambio_puesto": 20,
    "cambio_puntos": 10.9
   },
   {
@@ -3948,9 +3948,9 @@
    "per_grupo": 14.926609635299414,
    "per_vs_grupo": 0.7852750250462228,
    "puesto": 26,
-   "puesto_ant": 27,
+   "puesto_ant": 26,
    "puntos_ant": 67.6,
-   "cambio_puesto": 1,
+   "cambio_puesto": 0,
    "cambio_puntos": 0.0
   },
   {
@@ -4466,37 +4466,37 @@
    "_acc": 10.965,
    "per": 30.759900990099013,
    "pvc": 0.5613171326618186,
-   "dpa_12m": 1.293,
+   "dpa_12m": 0.863,
    "rpd_fuente": "calendario de dividendos de la app (12 meses)",
-   "rpd": 0.07605882352941176,
+   "rpd": 0.05076470588235294,
    "paga_scrip": false,
    "dilucion": -0.0022696401227363383,
-   "payout": 2.339561881188119,
+   "payout": 1.5615173267326734,
    "paga_sin_beneficio": false,
    "recompra": 0.0022696401227363383,
-   "rent_accionista": 0.07719364359077993,
+   "rent_accionista": 0.05189952594372111,
    "ev_ebitda": 3.663503147128246,
    "fcf_yield": 0.020943644215552146,
    "etiquetas": [],
    "estado": "analizada",
    "puntos": {
-    "total": 61.8,
-    "dividendo": 70,
+    "total": 58.5,
+    "dividendo": 61,
     "calidad": 64,
     "valoracion": 50,
     "nota": "reparte más del 85 % del beneficio"
    },
    "radar_app": 68.1,
    "grupo_comp": "Materias primas o cíclica",
-   "puesto_grupo": 8,
+   "puesto_grupo": 9,
    "n_grupo": 18,
    "per_grupo": 14.926609635299414,
    "per_vs_grupo": 2.060742642947934,
-   "puesto": 40,
+   "puesto": 44,
    "puesto_ant": 41,
    "puntos_ant": 58.5,
-   "cambio_puesto": 1,
-   "cambio_puntos": 3.3
+   "cambio_puesto": -3,
+   "cambio_puntos": 0.0
   },
   {
    "ticker": "IDR",
@@ -4950,10 +4950,10 @@
    "per_grupo": 11.541743787629917,
    "per_vs_grupo": 1.3813547706049045,
    "puesto": 29,
-   "puesto_ant": 23,
-   "puntos_ant": 71.3,
-   "cambio_puesto": -6,
-   "cambio_puntos": -4.7
+   "puesto_ant": 30,
+   "puntos_ant": 65.0,
+   "cambio_puesto": 1,
+   "cambio_puntos": 1.6
   },
   {
    "ticker": "LGT",
@@ -5606,8 +5606,8 @@
    "s1_ben": -0.10208333333333332,
    "s1_ben_signo": "+",
    "precio": 2.02,
-   "fecha_precio": "2026-12-10",
-   "var_1a": 0.1882352941176471,
+   "fecha_precio": "2026-12-11",
+   "var_1a": 0.1542857142857143,
    "vs_max52": -0.028846153846153872,
    "pos52": 0.8499999999999999,
    "cap": 64.64,
@@ -6484,10 +6484,10 @@
    "n_grupo": 7,
    "per_grupo": 21.43764432369055,
    "per_vs_grupo": 0.6113753143204746,
-   "puesto": 44,
+   "puesto": 43,
    "puesto_ant": 48,
    "puntos_ant": 56.8,
-   "cambio_puesto": 4,
+   "cambio_puesto": 5,
    "cambio_puntos": 1.9
   },
   {
@@ -8518,9 +8518,9 @@
    "per_grupo": 15.795083213371457,
    "per_vs_grupo": 0.9633785038247411,
    "puesto": 27,
-   "puesto_ant": 29,
+   "puesto_ant": 28,
    "puntos_ant": 66.6,
-   "cambio_puesto": 2,
+   "cambio_puesto": 1,
    "cambio_puntos": 0.9
   },
   {
@@ -8786,7 +8786,7 @@
    "perdidas5": 0,
    "anios5": 5,
    "precio": 30.4,
-   "fecha_precio": "2026-12-10",
+   "fecha_precio": "2026-12-11",
    "var_1a": -0.012987012987013056,
    "vs_max52": -0.04402515723270447,
    "pos52": 0.0,
@@ -8895,7 +8895,7 @@
    },
    "radar_app": 18.3,
    "salto_fase": "Candidata",
-   "salto_anios": 3.0,
+   "salto_anios": 3.1,
    "salto_niif": "si",
    "salto_referencia": false,
    "salto_ultimo": null,
@@ -9088,21 +9088,21 @@
    "roe_med5": null,
    "perdidas5": 0,
    "anios5": 2,
-   "precio": 5.3,
+   "precio": 4.0,
    "fecha_precio": "2026-12-11",
    "var_1a": null,
-   "vs_max52": -0.0701754385964913,
-   "pos52": 0.764705882352941,
-   "cap": 162.5741292,
+   "vs_max52": -0.29824561403508776,
+   "pos52": 0.0,
+   "cap": 122.697456,
    "acciones_fuente": "Avisos de BME Growth: 29.984.127 acciones incorporadas el 3-jul-2026 (paso desde BME Scaleup) + 690.237 de la ampliación incorporada el 27-jul-2026. Las cuentas 2025 traen 3.384.127 acciones de antes del cambio de nominal; no se usan.",
    "_acc": 30.674364,
-   "per": 752.6580055555555,
-   "pvc": 24.53578768487775,
+   "per": 568.0437777777778,
+   "pvc": 18.517575611228494,
    "rpd_fuente": "flujo de caja (dividendos pagados) / capitalización",
    "rpd": null,
    "dilucion": null,
    "recompra": null,
-   "ev_ebitda": 276.07862229965156,
+   "ev_ebitda": 206.60706620209058,
    "fcf_yield": null,
    "payout": null,
    "paga_sin_beneficio": false,
@@ -9122,13 +9122,13 @@
    "salto_referencia": false,
    "salto_ultimo": null,
    "salto": {
-    "Tamaño": true,
+    "Tamaño": false,
     "Años": false,
     "NIIF": false,
     "Intención": false,
     "Pasos": false
    },
-   "salto_n": 1
+   "salto_n": 0
   },
   {
    "ticker": "APG",
@@ -9161,7 +9161,7 @@
    "perdidas5": 0,
    "anios5": 2,
    "precio": 17.7,
-   "fecha_precio": "2026-12-10",
+   "fecha_precio": "2026-12-11",
    "var_1a": 0.1419354838709677,
    "vs_max52": -0.03278688524590172,
    "pos52": 0.8378378378378375,
@@ -9811,7 +9811,7 @@
   "Materias primas o cíclica": {
    "n": 18,
    "per_mediana": 14.926609635299414,
-   "puntos_media": 53.37777777777778
+   "puntos_media": 53.19444444444444
   },
   "Industrial con cartera de pedidos": {
    "n": 19,
@@ -9859,7 +9859,7 @@
    "puntos_media": 76.06666666666666
   }
  },
- "movimientos_desde": "2026-12-04",
+ "movimientos_desde": "2026-12-05",
  "matriz": "Matriz v3 — definitiva (borrador 11)",
  "cartera_fecha": null,
  "n": {
