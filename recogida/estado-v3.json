@@ -1,14 +1,19 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-12T11:45",
+ "generado": "2026-12-12T12:46",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-12T11:45",
+  "cuando": "2026-12-12T12:46",
   "ficheros": [
-   "recogida/publicaciones/PRS.json",
-   "recogida/publicaciones/RIO.json",
+   "recogida/publicaciones/ALQ.json",
+   "recogida/publicaciones/APG.json",
+   "recogida/publicaciones/BYTE.json",
+   "recogida/publicaciones/EAT.json",
+   "recogida/publicaciones/IAG.json",
+   "recogida/publicaciones/INDXA.json",
+   "recogida/publicaciones/_indice.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
@@ -30,7 +35,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 21
+   "dias": 22
   }
  ],
  "pendientes_sistema": [
