@@ -1,7 +1,7 @@
 {
-"actualizado": "2026-12-11",
+"actualizado": "2026-12-12",
 "ventana_dias": 10,
-"ventana_desde": "2026-12-01",
+"ventana_desde": "2026-12-02",
 "tickers": [
 {
 "ticker": "A3M",
@@ -126,15 +126,15 @@
 "ticker": "APG",
 "symbol": "APG.MC",
 "desde": "2022-08-10",
-"hasta": "2026-12-10",
-"n": 1110
+"hasta": "2026-12-11",
+"n": 1111
 },
 {
 "ticker": "ARM",
 "symbol": "ARM.MC",
 "desde": "2018-10-23",
-"hasta": "2026-12-10",
-"n": 2082
+"hasta": "2026-12-11",
+"n": 2083
 },
 {
 "ticker": "ART",
@@ -623,8 +623,8 @@
 "ticker": "MTB",
 "symbol": "MTB.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-10",
-"n": 4079
+"hasta": "2026-12-11",
+"n": 4080
 },
 {
 "ticker": "MTS",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-10",
-"n": 3933
+"hasta": "2026-12-11",
+"n": 3934
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-10",
-"n": 4078
+"hasta": "2026-12-11",
+"n": 4079
 },
 {
 "ticker": "UNI",
@@ -945,166 +945,10 @@
 "fallos": [],
 "corregidos": [
 {
-"ticker": "AIR",
+"ticker": "BYTE",
 "fecha": "2026-12-11",
-"anterior": 201.7,
-"nuevo": 201.95
-},
-{
-"ticker": "BKT",
-"fecha": "2026-12-11",
-"anterior": 13.09,
-"nuevo": 13.085
-},
-{
-"ticker": "CABK",
-"fecha": "2026-12-11",
-"anterior": 10.88,
-"nuevo": 10.875
-},
-{
-"ticker": "CBAV",
-"fecha": "2026-12-11",
-"anterior": 54.8,
-"nuevo": 55.0
-},
-{
-"ticker": "CCEP",
-"fecha": "2026-12-11",
-"anterior": 110.4,
-"nuevo": 110.8
-},
-{
-"ticker": "CLR",
-"fecha": "2026-12-11",
-"anterior": 19.5,
-"nuevo": 19.6
-},
-{
-"ticker": "CMO",
-"fecha": "2026-12-11",
-"anterior": 40.6,
-"nuevo": 39.0
-},
-{
-"ticker": "COXG",
-"fecha": "2026-12-11",
-"anterior": 10.15,
-"nuevo": 10.05
-},
-{
-"ticker": "DOM",
-"fecha": "2026-12-11",
-"anterior": 2.69,
-"nuevo": 2.685
-},
-{
-"ticker": "ENC",
-"fecha": "2026-12-11",
-"anterior": 2.03,
-"nuevo": 2.034
-},
-{
-"ticker": "GIGA",
-"fecha": "2026-12-11",
-"anterior": 2.13,
-"nuevo": 2.1
-},
-{
-"ticker": "GRF",
-"fecha": "2026-12-11",
-"anterior": 9.24,
-"nuevo": 9.242
-},
-{
-"ticker": "IAG",
-"fecha": "2026-12-11",
-"anterior": 5.63,
-"nuevo": 5.626
-},
-{
-"ticker": "IBG",
-"fecha": "2026-12-11",
-"anterior": 16.75,
-"nuevo": 17.0
-},
-{
-"ticker": "IMC",
-"fecha": "2026-12-11",
-"anterior": 3.64,
-"nuevo": 3.68
-},
-{
-"ticker": "ISUR",
-"fecha": "2026-12-11",
-"anterior": 16.85,
-"nuevo": 17.2
-},
-{
-"ticker": "LGT",
-"fecha": "2026-12-11",
-"anterior": 4.84,
-"nuevo": 4.85
-},
-{
-"ticker": "MAP",
-"fecha": "2026-12-11",
-"anterior": 3.89,
-"nuevo": 3.886
-},
-{
-"ticker": "NEA",
-"fecha": "2026-12-11",
-"anterior": 9.84,
-"nuevo": 9.76
-},
-{
-"ticker": "ORY",
-"fecha": "2026-12-11",
-"anterior": 2.41,
-"nuevo": 2.412
-},
-{
-"ticker": "PRS",
-"fecha": "2026-12-11",
-"anterior": 2.23,
-"nuevo": 2.225
-},
-{
-"ticker": "SAB",
-"fecha": "2026-12-11",
-"anterior": 3.39,
-"nuevo": 3.388
-},
-{
-"ticker": "SAN",
-"fecha": "2026-12-11",
-"anterior": 10.34,
-"nuevo": 10.342
-},
-{
-"ticker": "SCYR",
-"fecha": "2026-12-11",
-"anterior": 4.36,
-"nuevo": 4.364
-},
-{
-"ticker": "SLR",
-"fecha": "2026-12-11",
-"anterior": 13.72,
-"nuevo": 13.715
-},
-{
-"ticker": "TEF",
-"fecha": "2026-12-11",
-"anterior": 3.47,
-"nuevo": 3.471
-},
-{
-"ticker": "TLGO",
-"fecha": "2026-12-11",
-"anterior": 2.21,
-"nuevo": 2.205
+"anterior": 5.3,
+"nuevo": 4.0
 }
 ],
 "revisar": [
