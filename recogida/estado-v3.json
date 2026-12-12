@@ -1,15 +1,14 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-12T10:45",
+ "generado": "2026-12-12T11:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-12T10:45",
+  "cuando": "2026-12-12T11:45",
   "ficheros": [
-   "recogida/publicaciones/CAF.json",
-   "recogida/publicaciones/MCM.json",
-   "recogida/publicaciones/VID.json",
+   "recogida/publicaciones/PRS.json",
+   "recogida/publicaciones/RIO.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
