@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-12-07",
+  "generadoEl": "2026-12-13",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
@@ -2663,9 +2663,9 @@
         {
           "id": "soc-otro",
           "abiertoEl": "2026-11-15",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "caducada",
+          "resueltoEl": "2026-12-13",
+          "desenlace": "Caducado: hecho puntual sin continuacion (>30 dias).",
           "resumen": "Dividendo extraordinario con cargo a reservas de 2,89195402 €/acción (251,6 M€) propuesto a la junta extraordinaria del 15-dic (1ª) / 16-dic-2026 (2ª); pago el 23-dic-2026 si se aprueba. Se suma a los 44,3 M€ con cargo a 2025 y supera el compromiso del Plan 2025-2027 (>220 M€). La cotización bajará aproximadamente ese importe al descontarse. Ya recogido en la tesis del 9-nov.",
           "tipo": "otro",
           "naturaleza": "hecho",
@@ -2762,7 +2762,27 @@
       "cobertura": {
         "universo": "2026-12-06"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-litigio-2026-12-11",
+          "abiertoEl": "2026-12-13",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Concesión de Pontevedra: el Pleno del Tribunal Constitucional estima en parte el amparo del Ayuntamiento de Pontevedra contra la sentencia del Supremo de 6-mar-2023 (motivos sin resolver) y devuelve el asunto al Supremo para que dicte nueva sentencia. Confirma la interpretación del art. 32.1 de la Ley de Costas, así que, según Ence, la doctrina sobre la validez de la prórroga no cambia; la compañía y sus asesores ven argumentos sólidos para un resultado favorable (OIR 44028).",
+          "tipo": "litigio",
+          "naturaleza": "hecho",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-13 (semanal)",
+          "fecha": "2026-12-11",
+          "fuente": "https://www.cnmv.es/Portal/Otra-Informacion-Relevante/Resultado-OIR.aspx?nreg=44028",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null,
+          "caducaEl": "2027-01-10"
+        }
+      ]
     },
     "GSJ": {
       "empresa": "GSJ",
@@ -3022,13 +3042,17 @@
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "media",
-          "origen": "barrido universo 2026-11-01 (completo)",
+          "origen": "revisión de alertas 2026-12-13 (semanal)",
           "fecha": "2026-06-29",
-          "fuente": "https://www.cuatrecasas.com/es/global/art/vintae-toma-control-de-bodegas-riojanas-opa-mediante-reestructuracion-homologada",
+          "fuente": "https://www.cnmv.es/Portal/Otra-Informacion-Relevante/Resultado-OIR.aspx?nreg=44014",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "",
-          "precioIntervenidoDesde": null
+          "precioIntervenidoDesde": null,
+          "ultimaNovedad": {
+            "fecha": "2026-06-29",
+            "texto": "Cambio de control consumado: el Tribunal de Instancia de Logroño homologó el 29-jun-2026 el plan de reestructuración; Vintae capitaliza los créditos bancarios que compró y pasa a tener ~90 % del capital, sin OPA (excepción legal). Minoritarios muy diluidos (flotante ~10 %); según prensa seguirá cotizando. No se había registrado en rondas anteriores. A vigilar: liquidez mínima y posible exclusión. Según prensa/despacho. · Novedad 10-dic-2026: la CNMV aprueba el folleto de admisión y las 45.515.790 acciones nuevas (90 % del capital, suscritas por Gevisa Wine Capital, S.L.) cotizan en el Mercado Continuo desde el 11-dic (OIR 44014)."
+          }
         }
       ]
     },
@@ -3323,9 +3347,9 @@
         {
           "id": "soc-otro-2026-11-11",
           "abiertoEl": "2026-11-15",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "caducada",
+          "resueltoEl": "2026-12-13",
+          "desenlace": "Caducado: hecho puntual sin continuacion (>30 dias).",
           "resumen": "El consejo deja sin efecto el Plan de Negocio 2026-2030 (publicado el 15-abr-2026) porque las circunstancias operativas, estratégicas y financieras han cambiado, y aprueba nuevas previsiones solo para 2026: ventas 275-300 M€ y EBITDA 22-25 M€ (avance 9M sin auditar: 201 M€ y 19 M€). Sin nuevo plan a medio plazo.",
           "tipo": "otro",
           "naturaleza": "hecho",
@@ -3579,19 +3603,19 @@
     }
   },
   "resumen": {
-    "empresasConHallazgo": 57,
-    "hallazgosActivos": 75,
+    "empresasConHallazgo": 56,
+    "hallazgosActivos": 74,
     "porTipo": {
       "sancion": 4,
       "coyuntura": 31,
-      "otro": 33,
+      "otro": 31,
       "opa": 4,
-      "litigio": 3
+      "litigio": 4
     },
     "exigenAccion": 0,
     "conPlazoVencido": 0,
     "situacionesAbiertas": 37,
-    "hechosCaducadosHoy": 0
+    "hechosCaducadosHoy": 2
   },
   "reproyectadoEl": "2026-09-26"
 }
