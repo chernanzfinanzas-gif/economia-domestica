@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-14T08:37",
+ "generado": "2026-12-14T09:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -1330,6 +1330,18 @@
    "ticker": "BKY",
    "que": "Una comunicación de ENCE se ha guardado también como si fuera de Berkeley Energia",
    "detalle": "Recogida de las 18:30 del 11-dic: 'Sentencia Tribunal Constitucional' (CNMV OIR 44028, ENCE, 12:52) está en ENC/Comunicaciones y, el mismo fichero (md5 75be505e…), en 'BKY - Berkeley Energia Ltd/Comunicaciones/2026-12-11 OIR Sentencia Tribunal Constitucional.pdf' y en comunicaciones.json como BKY sin número de registro. La nube solo la atribuye a ENCE. Mismo patrón que el aviso abierto de Alantra/CCEP.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "Pd2d16d00",
+   "creado": "2026-12-14T08:57",
+   "origen": "cruce con la nube",
+   "ticker": "TEF",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (14/12/2026 08:40)",
+   "detalle": "nº 44032: Telefónica informa acerca de la decisión de CMA en relación a la adquisición de Netomnia.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
