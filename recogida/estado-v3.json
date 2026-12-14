@@ -1,20 +1,25 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-14T09:45",
+ "generado": "2026-12-14T18:41",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-14T08:37",
+  "cuando": "2026-12-14T18:41",
   "ficheros": [
-   "hallazgos.json",
-   "informes-semanales/Informe Semanal de Cartera - 2026-12-14.pdf",
-   "macro.json",
-   "recogida/publicaciones/LOG.json",
-   "recogida/publicaciones/ORY.json",
+   "recogida/publicaciones/ALM.json",
+   "recogida/publicaciones/AMS.json",
+   "recogida/publicaciones/AZK.json",
+   "recogida/publicaciones/BBVA.json",
+   "recogida/publicaciones/EDR.json",
+   "recogida/publicaciones/INDXA.json",
+   "recogida/publicaciones/IZER.json",
+   "recogida/publicaciones/NTH.json",
+   "recogida/publicaciones/SQRL.json",
+   "recogida/publicaciones/TEF.json",
+   "recogida/publicaciones/VID.json",
    "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-12.json",
-   "_indice.json"
+   "recogida/publicaciones/dias/2026-12.json"
   ]
  },
  "rechazos": [],
