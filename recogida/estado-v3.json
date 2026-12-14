@@ -1,13 +1,20 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-13T23:45",
+ "generado": "2026-12-14T08:37",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-13T23:45",
+  "cuando": "2026-12-14T08:37",
   "ficheros": [
-   "hallazgos.json"
+   "hallazgos.json",
+   "informes-semanales/Informe Semanal de Cartera - 2026-12-14.pdf",
+   "macro.json",
+   "recogida/publicaciones/LOG.json",
+   "recogida/publicaciones/ORY.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-12.json",
+   "_indice.json"
   ]
  },
  "rechazos": [],
@@ -28,7 +35,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 22
+   "dias": 24
   }
  ],
  "pendientes_sistema": [
