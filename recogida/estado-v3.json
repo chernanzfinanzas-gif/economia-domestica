@@ -1,23 +1,17 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-14T19:45",
+ "generado": "2026-12-15T08:41",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-14T18:41",
+  "cuando": "2026-12-15T08:41",
   "ficheros": [
-   "recogida/publicaciones/ALM.json",
-   "recogida/publicaciones/AMS.json",
-   "recogida/publicaciones/AZK.json",
-   "recogida/publicaciones/BBVA.json",
-   "recogida/publicaciones/EDR.json",
-   "recogida/publicaciones/INDXA.json",
-   "recogida/publicaciones/IZER.json",
-   "recogida/publicaciones/NTH.json",
-   "recogida/publicaciones/SQRL.json",
-   "recogida/publicaciones/TEF.json",
-   "recogida/publicaciones/VID.json",
+   "recogida/publicaciones/IAG.json",
+   "recogida/publicaciones/MAKS.json",
+   "recogida/publicaciones/MDF.json",
+   "recogida/publicaciones/PUIG.json",
+   "recogida/publicaciones/SNG.json",
    "recogida/publicaciones/_indice.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
@@ -40,7 +34,7 @@
    "que": "documento de resultados (solo hay anuncios)",
    "carpeta": "Resultados",
    "desde": "2026-11-20",
-   "dias": 24
+   "dias": 25
   }
  ],
  "pendientes_sistema": [
@@ -1365,35 +1359,6 @@
    "comprobado": null
   }
  ],
- "ajustes_capital": [
-  {
-   "ticker": "VID",
-   "empresa": "Vidrala",
-   "proporcion": "1×20",
-   "factor": 1.05,
-   "exDate": "2026-10-29",
-   "fecha_pdf": "2026-10-20",
-   "estado": "aplicada",
-   "aplicada": "2026-11-14 04:05",
-   "antes": {
-    "decision": "MANTENER",
-    "po": 100.75,
-    "bear": 79.8,
-    "techo": 87.61,
-    "stop": 34.27,
-    "cotizacion": 90.2,
-    "margen": 11.69
-   },
-   "despues": {
-    "decision": "MANTENER",
-    "po": 98.53,
-    "bear": 78.19,
-    "techo": 85.68,
-    "stop": 33.67,
-    "cotizacion": 90.2,
-    "margen": 9.24
-   }
-  }
- ],
+ "ajustes_capital": [],
  "decisiones": "recogida/decisiones-v3.json"
 }
