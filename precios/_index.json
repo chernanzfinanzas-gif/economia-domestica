@@ -943,7 +943,32 @@
 }
 ],
 "fallos": [],
-"corregidos": [],
+"corregidos": [
+{
+"ticker": "BKT",
+"fecha": "2026-12-15",
+"anterior": 12.66,
+"nuevo": 12.655
+},
+{
+"ticker": "SAB",
+"fecha": "2026-12-15",
+"anterior": 3.32,
+"nuevo": 3.323
+},
+{
+"ticker": "SAN",
+"fecha": "2026-12-15",
+"anterior": 10.14,
+"nuevo": 10.138
+},
+{
+"ticker": "TEF",
+"fecha": "2026-12-15",
+"anterior": 3.57,
+"nuevo": 3.569
+}
+],
 "revisar": [
 {
 "ticker": "BYTE",
