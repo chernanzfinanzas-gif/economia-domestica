@@ -1,21 +1,14 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-15T18:38",
+ "generado": "2026-12-16T08:36",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-15T18:38",
+  "cuando": "2026-12-16T08:36",
   "ficheros": [
-   "recogida/publicaciones/DESA.json",
-   "recogida/publicaciones/GAM.json",
-   "recogida/publicaciones/IBE.json",
-   "recogida/publicaciones/MCM.json",
-   "recogida/publicaciones/MDF.json",
-   "recogida/publicaciones/R4.json",
-   "recogida/publicaciones/SAN.json",
-   "recogida/publicaciones/VIS.json",
-   "recogida/publicaciones/VOC.json",
+   "recogida/publicaciones/BYTE.json",
+   "recogida/publicaciones/ELE.json",
    "recogida/publicaciones/_indice.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
@@ -30,15 +23,6 @@
    "url": "https://www.cnmv.es/portal/otra-informacion-regulada-corporativa/lealtad-libro-registro.aspx?Nif=A28249977",
    "motivo": "el fichero de dentro no es el de este aviso: es un documento de la propia CNMV, no de la empresa",
    "desde": "2026-11-14"
-  },
-  {
-   "clase": "falta",
-   "ticker": "AEDAS",
-   "empresa": "AEDAS Homes",
-   "que": "documento de resultados (solo hay anuncios)",
-   "carpeta": "Resultados",
-   "desde": "2026-11-20",
-   "dias": 25
   }
  ],
  "pendientes_sistema": [
