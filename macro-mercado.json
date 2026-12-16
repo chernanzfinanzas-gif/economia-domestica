@@ -1,29 +1,29 @@
 {
  "schemaVersion": 1,
- "generadoEl": "2026-12-12",
+ "generadoEl": "2026-12-16",
  "fuente": "mercado-diario",
  "nota": "Escrito por macro_mercado.py (GitHub Actions, un pase diario). Misma forma que macro.json: la app funde los dos y este pisa al del informe solo donde trae dato. Un indicador que falla no aparece; nunca se escribe 0 ni un valor a medias.",
  "ind": {
   "ibex": {
    "n": "IBEX 35",
    "grupo": "bolsa",
-   "v": 19042.4,
+   "v": 19018.4,
    "u": "puntos",
-   "f": "2026-12-11",
-   "d": -1.04,
+   "f": "2026-12-14",
+   "d": -0.13,
    "dU": "%",
    "dPer": "sesión",
    "src": "precios/IBEX.json (serie propia)",
    "slider": "BOLSA",
    "sliderV": 12.8,
-   "nota": "+12,8 % en 12 meses (alimenta el escenario) · +10,0 % en lo que va de año"
+   "nota": "+12,8 % en 12 meses (alimenta el escenario) · +9,9 % en lo que va de año"
   },
   "vix": {
    "n": "VIX · volatilidad implícita",
    "grupo": "otros",
-   "v": 23.25,
-   "f": "2026-12-11",
-   "d": -11.36,
+   "v": 25.4,
+   "f": "2026-12-15",
+   "d": 3.21,
    "dU": "%",
    "dPer": "sesión",
    "src": "yahoo · ^VIX",
@@ -34,9 +34,9 @@
   "oro": {
    "n": "Oro",
    "grupo": "otros",
-   "v": 3743.7,
-   "f": "2026-12-11",
-   "d": -0.06,
+   "v": 3705.7,
+   "f": "2026-12-15",
+   "d": 0.44,
    "dU": "%",
    "dPer": "sesión",
    "src": "yahoo · GC=F",
@@ -46,9 +46,9 @@
   "brent": {
    "n": "Brent",
    "grupo": "energia",
-   "v": 84.77,
-   "f": "2026-12-11",
-   "d": -6.0,
+   "v": 82.14,
+   "f": "2026-12-15",
+   "d": -3.11,
    "dU": "%",
    "dPer": "sesión",
    "src": "yahoo · BZ=F",
@@ -58,9 +58,9 @@
   "eur_usd": {
    "n": "EUR/USD",
    "grupo": "divisas",
-   "v": 1.0762,
-   "f": "2026-12-11",
-   "d": -1.19,
+   "v": 1.0743,
+   "f": "2026-12-15",
+   "d": -0.39,
    "dU": "%",
    "dPer": "sesión",
    "src": "yahoo · EURUSD=X",
@@ -69,20 +69,20 @@
   "latam_cesta": {
    "n": "Cesta LatAm (fuerza)",
    "grupo": "divisas",
-   "v": 4.3,
+   "v": 4.4,
    "u": "%",
-   "f": "2026-12-11",
+   "f": "2026-12-15",
    "slider": "LATAM",
-   "sliderV": 4.3,
-   "nota": "12 meses móviles, a partes iguales, signo invertido (par EUR/XXX al alza = divisa débil). BRL +2,9 % · MXN -1,3 % · CLP -2,0 % · COP +17,5 %. ARS excluido: su tipo mide política cambiaria, no mercado",
+   "sliderV": 4.4,
+   "nota": "12 meses móviles, a partes iguales, signo invertido (par EUR/XXX al alza = divisa débil). BRL +1,9 % · MXN -0,7 % · CLP -1,7 % · COP +17,9 %. ARS excluido: su tipo mide política cambiaria, no mercado",
    "src": "yahoo · EURBRL=X, EURMXN=X, EURCLP=X, EURCOP=X"
   },
   "treasury_10a": {
    "n": "Treasury 10A EE.UU.",
    "grupo": "otros",
-   "v": 4.88,
+   "v": 4.84,
    "u": "%",
-   "f": "2026-12-11",
+   "f": "2026-12-15",
    "src": "yahoo · ^TNX"
   }
  }
