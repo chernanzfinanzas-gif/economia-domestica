@@ -11,6 +11,22 @@
   function pc(v,d){ return v==null||!isFinite(+v)?'—':(v>0?'+':'')+n(v,d==null?1:d)+' %'; }
   function fe(f){ if(!f) return ''; var p=String(f).slice(0,10).split('-'); var M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; return p.length===3?(+p[2])+'-'+M[+p[1]-1]+'-'+p[0]:f; }
   function last(o){ if(!o) return null; var k=Object.keys(o).filter(function(x){return /^\d{4}$/.test(x);}).sort(); return k.length?o[k[k.length-1]]:null; }
+  /* 16-dic-2026 (Carlos: «¿de dónde saca 11,6 % de Naturgy?»): la recompra se mide por la VARIACIÓN REAL del número de acciones,
+     no por el dinero gastado en autocartera (Naturgy 2025: OPA parcial y reventa → 0; Iberdrola 2025: ampliación de 5.000 M€ → resta).
+     OJO: la serie flujos.acciones de la ficha NO es el número de acciones (es dividendo pagado / DPA); no sirve para esto.
+     Se usa la variación de acciones de la CNMV (capital / nominal, media anual de 3 años) que calcula universo/informe.json. */
+  var _UNI=null; function cargarUni(){ if(_UNI) return Promise.resolve(_UNI); return fetch('universo/informe.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(J){ var M={};
+      (function w(o){ if(!o||typeof o!=='object') return; if(Array.isArray(o)){ o.forEach(w); return; } if(o.ticker&&('dilucion' in o)) M[String(o.ticker).toUpperCase()]=o; Object.keys(o).forEach(function(k){ w(o[k]); }); })(J);
+      _UNI=M; return M; }); }
+  function remun(F){ var fl=((F||{}).series||{}).flujos||{}, R=fl.rpd||{};
+    var Y=Object.keys(R).filter(function(x){ return /^\d{4}$/.test(x)&&R[x]!=null&&isFinite(+R[x]); }).sort(); if(!Y.length) return null;
+    var y=Y[Y.length-1], u=F._uni||null, by=(fl.buyback_yield||{})[y], anual=by!=null&&isFinite(+by), rec=anual?+by:((u&&u.dilucion!=null&&isFinite(+u.dilucion))?-u.dilucion*100:null); if(rec!=null&&Math.abs(rec)<0.05) rec=0;
+    return {y:y, rpd:+R[y], rec:rec, rem:rec==null?null:+R[y]+rec, dpa:(fl.dpa||{})[y]!=null?+fl.dpa[y]:null, anual:anual}; }
+  function tsrAnio(t,y){ return Promise.all([preciosDe(t),divsDe(t)]).then(function(a){ var P=(a[0]&&a[0].data)||[], DV=a[1]||[], i0=String(+y-1)+'-12-31', i1=y+'-12-31';
+      var at=function(f){ var lo=0,hi=P.length; while(lo<hi){ var m=(lo+hi)>>1; if(P[m][0]<=f) lo=m+1; else hi=m; } return lo?+P[lo-1][1]:null; };
+      var p0=at(i0), p1=at(i1); if(!(p0>0)||!(p1>0)||!P.length||P[0][0]>i0||P[P.length-1][0]<i1) return null;
+      var u=1; DV.forEach(function(d){ if(d[0]>i0&&d[0]<=i1){ var px=at(d[0]); if(px>0&&d[1]<0.08*px) u*=1+d[1]/px; } });
+      return {tot:(u*p1/p0-1)*100, pre:(p1/p0-1)*100}; }); }
   function cot(t){ try{ var c=(typeof _mcCot==='function')?+_mcCot(t):0; if(c>0) return c; }catch(e){} var v=(DB.valores||{})[t]; return v?+v.precioActual||0:0; }
   function tiene(t){ return window.nTiene?window.nTiene(t):false; }
   var COL={v:['#15803D','#DCFCE7'],a:['#B45309','#FEF3C7'],r:['#B91C1C','#FEE2E2'],n:['#1F4A9A','#EAF1FD']};
@@ -49,7 +65,7 @@
   window._nfHall=null; function cargarHall(){ if(window._nfHall) return Promise.resolve(); return fetch('hallazgos.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ window._nfHall=(j&&j.empresas)||{}; }).catch(function(){ window._nfHall={}; }); }
   function cargar(t){
     if(C[t]) return Promise.resolve(C[t]);
-    return Promise.all([fetch('fichas/'+t+'.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }),cargarHall()]).then(function(a){ var F=a[0]; if(F) rebase(F,t); C[t]=F; return F; });
+    return Promise.all([fetch('fichas/'+t+'.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }),cargarHall(),cargarUni()]).then(function(a){ var F=a[0]; if(F){ rebase(F,t); F._uni=(a[2]||{})[t]||null; } C[t]=F; return F; });
   }
   /* niveles por acción del análisis → acciones de hoy (ampliaciones liberadas y otros eventos de capital posteriores) */
   function rebase(F,t){ if(F._rb) return; F._rb=1; var fe=(F.valoracion&&F.valoracion.fecha_precio)||String((F.tesis||{}).generado||F.generado||'').slice(0,10); var R=function(v){ return window.nfRebase?window.nfRebase(t,v,fe):v; };
@@ -82,7 +98,8 @@
   function hero(F,t){
     var T=F.tesis||{}, V=niveles(F,t), p=V.precio, sc=F.scoring||{}, cm=F.comparativa||{}, ds=F.seguridad_dividendo||{};
     var dec=String(T.veredicto||'').toUpperCase(), dcol={COMPRAR:'#15803D',MANTENER:'#1E40AF',ESPERAR:'#B45309',VENDER:'#B91C1C',REDUCIR:'#B91C1C'}[dec]||'#475569';
-    var sy=last((F.series.flujos||{}).shareholder_yield), rpd=last((F.series.flujos||{}).rpd);
+    var RM=remun(F), rpdHoy=null, remHoy=null;
+    if(RM){ rpdHoy=(RM.dpa!=null&&p>0)?RM.dpa/p*100:RM.rpd; remHoy=RM.rec!=null?rpdHoy+RM.rec:null; }
     var tx=window.nReglaTxt?window.nReglaTxt(V):null;
     var frase=dec?('<b style="color:'+dcol+'">'+dec.charAt(0)+dec.slice(1).toLowerCase()+'.</b> '):'';
     if(p&&V.entMax){ if(p>V.entMax) frase+='Cotiza un <b>'+n((p/V.entMax-1)*100,0)+' % por encima</b> de su entrada máxima ('+eu(V.entMax)+'). Comprar por debajo de '+eu(V.entMax)+'.';
@@ -95,8 +112,8 @@
       (cm.moat_final!=null?'<span class="nf-ch">Foso <b>'+esc(String(cm.rating_moat||'').toLowerCase())+'</b> · '+n(cm.moat_final,0)+'</span>':'')+
       (ds.score!=null?'<span class="nf-ch">Dividendo <b>'+esc(String(ds.banda||'').toLowerCase())+'</b> · '+ds.score+'</span>':'')+
       (tiene(t)?'<span class="nf-ch nf-own">En cartera</span>':'')+'</div></div></div>'+
-      '<div class="nf-hk"><small>Cotización</small><b>'+eu(p)+'</b>'+(rpd!=null?'<small>rentabilidad por dividendo '+n(rpd,1)+' %</small>':'')+
-      '<div class="nf-hk2"><span>Potencial hasta el PO <b>'+(p&&V.poBase?pc((V.poBase/p-1)*100):'—')+'</b></span>'+(sy!=null?'<span>Rentabilidad al accionista <b>'+n(sy,1)+' %</b></span>':'')+'</div>'+
+      '<div class="nf-hk"><small>Cotización</small><b>'+eu(p)+'</b>'+(rpdHoy!=null?'<small>rentabilidad por dividendo '+n(rpdHoy,1)+' %'+(RM.dpa!=null&&p>0?' · dividendo '+RM.y+' al precio de hoy':' · al cierre de '+RM.y)+'</small>':'')+
+      '<div class="nf-hk2"><span>Potencial hasta el PO <b>'+(p&&V.poBase?pc((V.poBase/p-1)*100):'—')+'</b></span>'+(remHoy!=null?'<span title="Dividendo + recompra neta (bajada real del número de acciones emitidas, CNMV). No incluye la subida o bajada del precio.">Remuneración al accionista <b>'+n(remHoy,1)+' %</b></span>':'')+'</div>'+
       '<div class="nf-hb"><a href="dossiers/'+t+'.html" target="_blank" rel="noopener">📄 Dossier</a><a href="dossiers/v3/'+t+'.html" target="_blank" rel="noopener">📊 Datos v3</a><span class="n-prvg" data-nprv="'+t+'">🔍 Pedir revisión</span></div></div>'+
       '<div class="nf-pz"><div class="nf-pzh"><b>Dónde está el precio</b><span>'+frase+'</span></div>'+(window.nRegla?window.nRegla(V,{peq:1}):'')+'</div></div>';
   }
@@ -346,8 +363,17 @@
       var pag=0; for(var i=Y.length-1;i>=0;i--){ if((+fl.dpa[Y[i]]||0)>0) pag++; else break; }
       var sube=0; for(var j=1;j<Y.length;j++) if((+fl.dpa[Y[j]]||0)>(+fl.dpa[Y[j-1]]||0)+1e-9) sube++;
       h+=card('Historia del dividendo','por ejercicio · serie del método','<div class="nf-chips2"><span>'+pag+' años pagando</span><span>Sube '+sube+' de '+(Y.length-1)+' años</span></div>'+sv+leg([['Ordinario','#8B5CF6'],['Extraordinario','#C4B5FD']]))+'<div class="nf-card" id="nfIpcHost" style="display:none"></div><div class="nf-card" id="nfTrHost" style="display:none"></div>'; }
-    var k=[['Payout sobre beneficio',last(fl.payout_bn),'%'],['Payout sobre caja libre',last(fl.payout_fcl),'%'],['Veces que lo cubre la caja',last(fl.cobertura),'x'],['Rentabilidad por dividendo',last(fl.rpd),'%'],['Rentabilidad total al accionista',last(fl.shareholder_yield),'%']].filter(function(x){ return x[1]!=null; });
-    if(k.length) h+=card('Lo que vuelve al accionista','último ejercicio','<div class="nf-kv">'+k.map(function(x){ return '<span>'+x[0]+'</span><b>'+n(x[1],x[2]==='x'?2:1)+(x[2]==='x'?'x':' %')+'</b>'; }).join('')+'</div>');
+    var RM=remun(F);
+    if(RM){ var y=RM.y, g=function(o){ return o&&o[y]!=null&&isFinite(+o[y])?+o[y]:null; }, sd=function(tx){ return '<b style="font-weight:400;color:#94A3B8">'+tx+'</b>'; }, k=[];
+      var pfc=g(fl.payout_fcl), fcl=g(fl.fcl);
+      k.push(['Payout sobre beneficio',g(fl.payout_bn)!=null?'<b>'+n(g(fl.payout_bn),1)+' %</b>':sd('sin dato de '+y)]);
+      k.push(['Payout sobre caja libre',pfc!=null?'<b>'+n(pfc,1)+' %</b>':sd(fcl!=null&&fcl<0?'no aplica: la caja libre de '+y+' fue negativa':'sin dato de '+y)]);
+      k.push(['Veces que lo cubre la caja',g(fl.cobertura)!=null?'<b>'+n(g(fl.cobertura),2)+'x</b>'+(g(fl.cobertura)<0?' <small style="color:#B91C1C">la caja no lo cubrió</small>':''):sd('sin dato de '+y)]);
+      k.push(['Rentabilidad por dividendo','<b>'+n(RM.rpd,1)+' %</b>']);
+      k.push(['Recompra neta',RM.rec!=null?'<b>'+pc(RM.rec,1)+'</b> <small style="color:#64748B">'+(RM.rec<-0.05?'emitió acciones: resta':(RM.rec>0.05?'bajó el número de acciones':'el número de acciones no bajó'))+(RM.anual?' · acciones emitidas, CNMV':' · CNMV, media anual de 3 años')+'</small>':sd('sin dato de acciones de la CNMV')]);
+      k.push(['Remuneración al accionista',RM.rem!=null?'<b>'+n(RM.rem,1)+' %</b> <small style="color:#64748B">dividendo + recompra neta</small>':sd('sin dato')]);
+      k.push(['Rentabilidad total del año','<b id="nfTsrY">…</b> <small style="color:#64748B">precio + dividendos</small>']);
+      h+=card('Lo que vuelve al accionista','ejercicio '+y+' · a precio de cierre de '+y,'<div class="nf-kv">'+k.map(function(x){ return '<span>'+x[0]+'</span>'+x[1]; }).join('')+'</div>'); }
     return h||card('Dividendo','',vd('a','Sin datos de dividendo.'));
   }
 
@@ -900,6 +926,7 @@
       if(tab==='neg') try{ montarEv(F,t); }catch(e){ console.error('n-ficha ev',e); }
       if(tab==='div') try{ montarIpc(F,t); }catch(e){ console.error('n-ficha ipc',e); }
       if(tab==='div') try{ montarTr(F,t); }catch(e){ console.error('n-ficha tr',e); }
+      if(tab==='div') try{ var RM_=remun(F); if(RM_) tsrAnio(t,RM_.y).then(function(r){ var el=document.getElementById('nfTsrY'); if(!el||cur!==t) return; if(!r){ el.style.fontWeight='400'; el.style.color='#94A3B8'; el.textContent='sin histórico de precios'; return; } el.textContent=pc(r.tot,1); el.style.color=r.tot<0?'#B91C1C':''; el.title='Precio '+pc(r.pre,1)+' + dividendos reinvertidos'; }); }catch(e){ console.error('n-ficha tsr',e); }
     });
   }
   window.nfAbrir=function(t){ if(t) cur=String(t).toUpperCase(); tab='res'; if(typeof activarVista==='function') activarVista('fichaemp'); pintar(); window.scrollTo(0,0); };
