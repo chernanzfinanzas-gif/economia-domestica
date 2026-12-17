@@ -1,8 +1,101 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-17T18:45",
+ "generado": "2026-12-17T19:46",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
+  {
+   "carpeta": "ANA señales 2026-12-17",
+   "ticker": "ANA",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-12-17T18:00",
+   "semaforo": null,
+   "frase": "EXT · AJUSTA PO propuesta. Estructural: cambia el número de acciones de Acciona y su participación en la filial de renovables, y la valoración vigente (PO bear 172,32 €, base 218,58 €, bull 289,95 €, generada el 20-nov) no recoge el canje. ",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 17-12-2026: Acciona aprueba absorber a Acciona Energía con un canje de 0,1067 acciones de Acciona (nuevas o de autocartera) por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027 (CNMV IP 3450 y 3451, 17-dic-2026)",
+     "desde": "2026-12-17",
+     "origen": "pase de novedades 17-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "AJUSTA PO",
+     "motivo": "Estructural: cambia el número de acciones de Acciona y su participación en la filial de renovables, y la valoración vigente (PO bear 172,32 €, base 218,58 €, bull 289,95 €, generada el 20-nov) no recoge el canje. Sigue en MANTENER; propongo rehacer la valoración con las cifras del proyecto común de fusión (acciones a emitir) cuando estén en la Biblioteca. No hay cifra nueva de resultados. Propuesta de pase de novedades 17-12-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: MANTENER",
+    "Cotización 191,50 € · PO bear 172,32 € · PO 218,58 € · PO bull 289,95 € · -12,4 % sobre el PO",
+    "Banda de entrada 172,32–190,07 € · stop 133,61 €",
+    "Semáforo de empresa: ÁMBAR · revisado hasta 2026-S1",
+    "Tesis escrita el 2026-11-20 · valoración generada el 2026-11-20"
+   ]
+  },
+  {
+   "carpeta": "ANE señales 2026-12-17",
+   "ticker": "ANE",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-12-17T18:00",
+   "semaforo": null,
+   "frase": "EXT · AJUSTA PO propuesta. Estructural: si se aprueba, la acción de ANE deja de cotizar y su valor pasa a depender del de Acciona por el canje fijo de 0,1067. La valoración vigente (PO bear 16,34 €, base 20,16 €, bull 29,85 €, generada el 2",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 17-12-2026: Los consejos de Acciona y Acciona Energía aprueban la fusión por absorción de Acciona Energía por Acciona: canje de 0,1067 acciones de Acciona por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027; Acciona Energía se disuelve (CNMV IP 3450 y 3451, 17-dic-2026)",
+     "desde": "2026-12-17",
+     "origen": "pase de novedades 17-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "AJUSTA PO",
+     "motivo": "Estructural: si se aprueba, la acción de ANE deja de cotizar y su valor pasa a depender del de Acciona por el canje fijo de 0,1067. La valoración vigente (PO bear 16,34 €, base 20,16 €, bull 29,85 €, generada el 21-nov) es la de ANE independiente y no recoge el canje. Sigue en MANTENER; propongo rehacer la valoración con el canje cuando se publiquen el proyecto común y el informe del experto. Propuesta de pase de novedades 17-12-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: MANTENER",
+    "Cotización 18,69 € · PO bear 16,34 € · PO 20,16 € · PO bull 29,85 € · -7,3 % sobre el PO",
+    "Banda de entrada 16,34–17,53 € · stop 12,77 €",
+    "Semáforo de empresa: ÁMBAR · revisado hasta 2026-S1",
+    "Tesis escrita el 2026-11-21 · valoración generada el 2026-11-21"
+   ]
+  },
+  {
+   "carpeta": "AZK señales 2026-12-17",
+   "ticker": "AZK",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-12-17T18:00",
+   "semaforo": null,
+   "frase": "EXT · REAFIRMAR propuesta. Estructural en el control: Ohmnia pasa a tener la mayoría y el resto (40,37 %) sigue cotizando. La tesis sigue en MANTENER y el PO base (11,13 €, valoración del 1-dic) está por encima de la oferta de 10,00 €; no h",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 17-12-2026: La OPA de Ohmnia Electronics a 10,00 € sobre el 100 % de Azkoyen ha tenido resultado positivo: aceptada por 14.580.541 acciones, el 59,63 % del capital (mínimo exigido 12.225.001); se publica en el boletín del 18-dic (CNMV OIR 44112, 17-dic-2026)",
+     "desde": "2026-12-17",
+     "origen": "pase de novedades 17-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "REAFIRMAR",
+     "motivo": "Estructural en el control: Ohmnia pasa a tener la mayoría y el resto (40,37 %) sigue cotizando. La tesis sigue en MANTENER y el PO base (11,13 €, valoración del 1-dic) está por encima de la oferta de 10,00 €; no hay dato nuevo que mueva la valoración. Hay que vigilar lo que el nuevo accionista anuncie sobre dividendo, consejo y permanencia en bolsa: la tesis tendrá que reescribirse si cambia la política o se plantea la exclusión. Propuesta de pase de novedades 17-12-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: MANTENER",
+    "Cotización 10,25 € · PO bear 8,74 € · PO 11,13 € · PO bull 13,49 € · -7,9 % sobre el PO",
+    "Banda de entrada 8,74–9,68 € · stop 8,00 €",
+    "Semáforo de empresa: ROJO · revisado hasta 2026-S1",
+    "Tesis escrita el 2026-10-27 · valoración generada el 2026-12-01"
+   ]
+  },
   {
    "carpeta": "FCC señales 2026-12-17",
    "ticker": "FCC",
@@ -35,7 +128,7 @@
    ]
   }
  ],
- "n_pendientes": 1,
+ "n_pendientes": 4,
  "ultima_subida": {
   "cuando": "2026-12-17T18:40",
   "ficheros": [
