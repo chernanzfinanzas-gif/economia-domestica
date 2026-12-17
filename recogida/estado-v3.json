@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-17T09:45",
+ "generado": "2026-12-17T10:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -37,20 +37,9 @@
  ],
  "n_pendientes": 1,
  "ultima_subida": {
-  "cuando": "2026-12-17T08:37",
+  "cuando": "2026-12-17T10:45",
   "ficheros": [
-   "recogida/publicaciones/ACS.json",
-   "recogida/publicaciones/CCEP.json",
-   "recogida/publicaciones/COXG.json",
-   "recogida/publicaciones/FCC.json",
-   "recogida/publicaciones/FER.json",
-   "recogida/publicaciones/OLE.json",
-   "recogida/publicaciones/REP.json",
-   "recogida/publicaciones/TEF.json",
-   "recogida/publicaciones/TRE.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-11.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "fichas/_evolucion.json"
   ]
  },
  "rechazos": [],
