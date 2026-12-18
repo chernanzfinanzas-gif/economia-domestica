@@ -84,8 +84,8 @@
 "ticker": "ALQ",
 "symbol": "ALQ.MC",
 "desde": "2018-07-11",
-"hasta": "2026-12-16",
-"n": 2160
+"hasta": "2026-12-17",
+"n": 2161
 },
 {
 "ticker": "AMP",
@@ -287,8 +287,8 @@
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-16",
-"n": 4084
+"hasta": "2026-12-17",
+"n": 4085
 },
 {
 "ticker": "DIA",
@@ -567,8 +567,8 @@
 "ticker": "LLYC",
 "symbol": "LLYC.MC",
 "desde": "2021-07-22",
-"hasta": "2026-12-16",
-"n": 1384
+"hasta": "2026-12-17",
+"n": 1385
 },
 {
 "ticker": "LOG",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-16",
-"n": 3937
+"hasta": "2026-12-17",
+"n": 3938
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-16",
-"n": 4082
+"hasta": "2026-12-17",
+"n": 4083
 },
 {
 "ticker": "UNI",
@@ -955,6 +955,13 @@
 {
 "ticker": "BYTE",
 "fecha": "2026-12-10",
+"guardado": 5.4,
+"descartado": 4.0,
+"motivo": "variacion > 25%"
+},
+{
+"ticker": "BYTE",
+"fecha": "2026-12-17",
 "guardado": 5.4,
 "descartado": 4.0,
 "motivo": "variacion > 25%"
