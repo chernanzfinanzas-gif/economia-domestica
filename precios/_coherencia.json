@@ -29,9 +29,9 @@
   {
    "ticker": "AIR",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 199.5,
+   "valorHistorico": 199.24,
    "cierreAntIntradia": 196.78,
-   "difPct": 1.382
+   "difPct": 1.25
   },
   {
    "ticker": "ALNT",
@@ -85,9 +85,9 @@
   {
    "ticker": "BKT",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 12.91,
+   "valorHistorico": 12.905,
    "cierreAntIntradia": 12.75,
-   "difPct": 1.255
+   "difPct": 1.216
   },
   {
    "ticker": "CABK",
@@ -105,10 +105,10 @@
   },
   {
    "ticker": "CASH",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 0.614,
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 0.617,
    "cierreAntIntradia": 0.611,
-   "difPct": 0.491
+   "difPct": 0.982
   },
   {
    "ticker": "CIE",
@@ -127,9 +127,9 @@
   {
    "ticker": "EDR",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 4.51,
+   "valorHistorico": 4.515,
    "cierreAntIntradia": 4.44,
-   "difPct": 1.577
+   "difPct": 1.689
   },
   {
    "ticker": "ELE",
@@ -162,9 +162,9 @@
   {
    "ticker": "GEST",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 3.09,
+   "valorHistorico": 3.085,
    "cierreAntIntradia": 3.07,
-   "difPct": 0.651
+   "difPct": 0.489
   },
   {
    "ticker": "HOME",
@@ -176,9 +176,9 @@
   {
    "ticker": "IAG",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 5.46,
+   "valorHistorico": 5.456,
    "cierreAntIntradia": 5.414,
-   "difPct": 0.85
+   "difPct": 0.776
   },
   {
    "ticker": "IBE",
@@ -190,9 +190,9 @@
   {
    "ticker": "IBG",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 16.35,
+   "valorHistorico": 16.2,
    "cierreAntIntradia": 16.55,
-   "difPct": -1.208
+   "difPct": -2.115
   },
   {
    "ticker": "IDR",
@@ -200,13 +200,6 @@
    "valorHistorico": 67.52,
    "cierreAntIntradia": 66.84,
    "difPct": 1.017
-  },
-  {
-   "ticker": "IMC",
-   "ultimaBarra": "2026-12-18",
-   "valorHistorico": 3.8,
-   "cierreAntIntradia": 3.77,
-   "difPct": 0.796
   },
   {
    "ticker": "ITX",
@@ -217,10 +210,10 @@
   },
   {
    "ticker": "LDA",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 1.25,
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 1.276,
    "cierreAntIntradia": 1.254,
-   "difPct": -0.319
+   "difPct": 1.754
   },
   {
    "ticker": "LOG",
@@ -232,9 +225,9 @@
   {
    "ticker": "MAP",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 3.96,
+   "valorHistorico": 3.958,
    "cierreAntIntradia": 3.902,
-   "difPct": 1.486
+   "difPct": 1.435
   },
   {
    "ticker": "MEL",
@@ -316,30 +309,30 @@
   {
    "ticker": "SAB",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 3.34,
+   "valorHistorico": 3.342,
    "cierreAntIntradia": 3.293,
-   "difPct": 1.427
+   "difPct": 1.488
   },
   {
    "ticker": "SAN",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 10.25,
+   "valorHistorico": 10.252,
    "cierreAntIntradia": 10.126,
-   "difPct": 1.225
+   "difPct": 1.244
   },
   {
    "ticker": "SCYR",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 4.42,
+   "valorHistorico": 4.418,
    "cierreAntIntradia": 4.392,
-   "difPct": 0.638
+   "difPct": 0.592
   },
   {
    "ticker": "TEF",
    "ultimaBarra": "2026-12-18",
-   "valorHistorico": 3.64,
+   "valorHistorico": 3.637,
    "cierreAntIntradia": 3.575,
-   "difPct": 1.818
+   "difPct": 1.734
   },
   {
    "ticker": "VID",
@@ -358,5 +351,5 @@
  ],
  "sinDato": [],
  "nota": "`cierreAnt` de intradia.json es el cierre de la sesion ANTERIOR segun Yahoo. Si no cuadra con la ultima barra de precios/, o falta una sesion o las dos fuentes no hablan del mismo dia. Las dos cosas hay que saberlas.",
- "resumen": "0 con sesion ausente, 50 con valores discrepantes, 0 sin fichero"
+ "resumen": "0 con sesion ausente, 49 con valores discrepantes, 0 sin fichero"
 }
