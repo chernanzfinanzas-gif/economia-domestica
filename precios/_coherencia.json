@@ -1,383 +1,362 @@
 {
  "schemaVersion": 1,
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-18",
  "ok": true,
- "sesionIntradia": "2026-12-17",
+ "sesionIntradia": "2026-12-18",
  "faltaSesion": [],
  "discrepan": [
   {
-   "ticker": "A3M",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 5.1,
-   "cierreAntIntradia": 5.16,
-   "difPct": -1.163
-  },
-  {
    "ticker": "ACS",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 85.9,
-   "cierreAntIntradia": 83.7,
-   "difPct": 2.628
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 85.05,
+   "cierreAntIntradia": 85.8,
+   "difPct": -0.874
   },
   {
    "ticker": "ACX",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 14.5,
-   "cierreAntIntradia": 14.3,
-   "difPct": 1.399
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 14.81,
+   "cierreAntIntradia": 14.51,
+   "difPct": 2.068
   },
   {
    "ticker": "AENA",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 27.68,
-   "cierreAntIntradia": 27.88,
-   "difPct": -0.717
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 27.92,
+   "cierreAntIntradia": 27.68,
+   "difPct": 0.867
   },
   {
    "ticker": "AIR",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 196.04,
-   "cierreAntIntradia": 195.38,
-   "difPct": 0.338
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 199.5,
+   "cierreAntIntradia": 196.78,
+   "difPct": 1.382
   },
   {
    "ticker": "ALNT",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 8.88,
-   "cierreAntIntradia": 8.84,
-   "difPct": 0.452
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 9.04,
+   "cierreAntIntradia": 8.82,
+   "difPct": 2.494
   },
   {
    "ticker": "AMS",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 61.2,
-   "cierreAntIntradia": 60.22,
-   "difPct": 1.627
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 61.82,
+   "cierreAntIntradia": 61.22,
+   "difPct": 0.98
   },
   {
    "ticker": "ANA",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 176.7,
-   "cierreAntIntradia": 183.4,
-   "difPct": -3.653
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 180.4,
+   "cierreAntIntradia": 177.2,
+   "difPct": 1.806
   },
   {
    "ticker": "ANE",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 18.65,
-   "cierreAntIntradia": 19.48,
-   "difPct": -4.261
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 19.01,
+   "cierreAntIntradia": 18.78,
+   "difPct": 1.225
   },
   {
    "ticker": "ART",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 27.6,
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 27.7,
    "cierreAntIntradia": 27.3,
-   "difPct": 1.099
+   "difPct": 1.465
   },
   {
    "ticker": "AZK",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 9.18,
-   "cierreAntIntradia": 9.0,
-   "difPct": 2.0
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 9.62,
+   "cierreAntIntradia": 9.32,
+   "difPct": 3.219
   },
   {
    "ticker": "BBVA",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 20.74,
-   "cierreAntIntradia": 20.27,
-   "difPct": 2.319
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 20.91,
+   "cierreAntIntradia": 20.73,
+   "difPct": 0.868
   },
   {
    "ticker": "BKT",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 12.775,
-   "cierreAntIntradia": 12.54,
-   "difPct": 1.874
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 12.91,
+   "cierreAntIntradia": 12.75,
+   "difPct": 1.255
   },
   {
    "ticker": "CABK",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 10.395,
-   "cierreAntIntradia": 10.32,
-   "difPct": 0.727
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 10.47,
+   "cierreAntIntradia": 10.38,
+   "difPct": 0.867
   },
   {
    "ticker": "CAF",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 70.2,
-   "cierreAntIntradia": 69.0,
-   "difPct": 1.739
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 70.0,
+   "cierreAntIntradia": 70.4,
+   "difPct": -0.568
   },
   {
    "ticker": "CASH",
    "ultimaBarra": "2026-12-17",
    "valorHistorico": 0.614,
-   "cierreAntIntradia": 0.609,
-   "difPct": 0.821
-  },
-  {
-   "ticker": "CBAV",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 54.4,
-   "cierreAntIntradia": 51.8,
-   "difPct": 5.019
-  },
-  {
-   "ticker": "CCEP",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 109.2,
-   "cierreAntIntradia": 110.4,
-   "difPct": -1.087
-  },
-  {
-   "ticker": "CIE",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 28.5,
-   "cierreAntIntradia": 29.05,
-   "difPct": -1.893
-  },
-  {
-   "ticker": "EDR",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 4.46,
-   "cierreAntIntradia": 4.4,
-   "difPct": 1.364
-  },
-  {
-   "ticker": "ELE",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 43.31,
-   "cierreAntIntradia": 43.02,
-   "difPct": 0.674
-  },
-  {
-   "ticker": "ENG",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 18.75,
-   "cierreAntIntradia": 18.81,
-   "difPct": -0.319
-  },
-  {
-   "ticker": "ENO",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 32.75,
-   "cierreAntIntradia": 32.85,
-   "difPct": -0.304
-  },
-  {
-   "ticker": "FAE",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 4.89,
-   "cierreAntIntradia": 4.865,
-   "difPct": 0.514
-  },
-  {
-   "ticker": "FCC",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 10.98,
-   "cierreAntIntradia": 10.48,
-   "difPct": 4.771
-  },
-  {
-   "ticker": "FDR",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 18.32,
-   "cierreAntIntradia": 18.14,
-   "difPct": 0.992
-  },
-  {
-   "ticker": "FER",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 56.1,
-   "cierreAntIntradia": 56.78,
-   "difPct": -1.198
-  },
-  {
-   "ticker": "GEST",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 3.07,
-   "cierreAntIntradia": 3.055,
+   "cierreAntIntradia": 0.611,
    "difPct": 0.491
   },
   {
+   "ticker": "CIE",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 28.95,
+   "cierreAntIntradia": 28.55,
+   "difPct": 1.401
+  },
+  {
+   "ticker": "COL",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 5.0,
+   "cierreAntIntradia": 4.906,
+   "difPct": 1.916
+  },
+  {
+   "ticker": "EDR",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 4.51,
+   "cierreAntIntradia": 4.44,
+   "difPct": 1.577
+  },
+  {
+   "ticker": "ELE",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 43.61,
+   "cierreAntIntradia": 43.3,
+   "difPct": 0.716
+  },
+  {
+   "ticker": "ENG",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 18.99,
+   "cierreAntIntradia": 18.76,
+   "difPct": 1.226
+  },
+  {
+   "ticker": "ENO",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 32.9,
+   "cierreAntIntradia": 32.75,
+   "difPct": 0.458
+  },
+  {
+   "ticker": "FDR",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 18.52,
+   "cierreAntIntradia": 18.28,
+   "difPct": 1.313
+  },
+  {
+   "ticker": "GEST",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.09,
+   "cierreAntIntradia": 3.07,
+   "difPct": 0.651
+  },
+  {
+   "ticker": "HOME",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 19.73,
+   "cierreAntIntradia": 19.62,
+   "difPct": 0.561
+  },
+  {
+   "ticker": "IAG",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 5.46,
+   "cierreAntIntradia": 5.414,
+   "difPct": 0.85
+  },
+  {
    "ticker": "IBE",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 23.3,
-   "cierreAntIntradia": 23.04,
-   "difPct": 1.128
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 23.48,
+   "cierreAntIntradia": 23.3,
+   "difPct": 0.773
   },
   {
    "ticker": "IBG",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 16.55,
-   "cierreAntIntradia": 16.5,
-   "difPct": 0.303
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 16.35,
+   "cierreAntIntradia": 16.55,
+   "difPct": -1.208
   },
   {
    "ticker": "IDR",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 66.74,
-   "cierreAntIntradia": 66.32,
-   "difPct": 0.633
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 67.52,
+   "cierreAntIntradia": 66.84,
+   "difPct": 1.017
+  },
+  {
+   "ticker": "IMC",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.8,
+   "cierreAntIntradia": 3.77,
+   "difPct": 0.796
   },
   {
    "ticker": "ITX",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 58.24,
-   "cierreAntIntradia": 57.68,
-   "difPct": 0.971
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 59.16,
+   "cierreAntIntradia": 58.24,
+   "difPct": 1.58
   },
   {
    "ticker": "LDA",
    "ultimaBarra": "2026-12-17",
    "valorHistorico": 1.25,
-   "cierreAntIntradia": 1.236,
-   "difPct": 1.133
+   "cierreAntIntradia": 1.254,
+   "difPct": -0.319
   },
   {
    "ticker": "LOG",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 39.1,
-   "cierreAntIntradia": 39.6,
-   "difPct": -1.263
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 39.76,
+   "cierreAntIntradia": 39.12,
+   "difPct": 1.636
   },
   {
    "ticker": "MAP",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 3.902,
-   "cierreAntIntradia": 3.846,
-   "difPct": 1.456
-  },
-  {
-   "ticker": "MCM",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 9.92,
-   "cierreAntIntradia": 9.62,
-   "difPct": 3.119
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.96,
+   "cierreAntIntradia": 3.902,
+   "difPct": 1.486
   },
   {
    "ticker": "MEL",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 11.4,
-   "cierreAntIntradia": 11.59,
-   "difPct": -1.639
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 11.49,
+   "cierreAntIntradia": 11.42,
+   "difPct": 0.613
   },
   {
    "ticker": "MRL",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 11.1,
-   "cierreAntIntradia": 10.69,
-   "difPct": 3.835
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 11.17,
+   "cierreAntIntradia": 11.1,
+   "difPct": 0.631
   },
   {
    "ticker": "MTS",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 53.12,
-   "cierreAntIntradia": 52.42,
-   "difPct": 1.335
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 53.44,
+   "cierreAntIntradia": 53.14,
+   "difPct": 0.565
   },
   {
    "ticker": "NEA",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 9.66,
-   "cierreAntIntradia": 9.6,
-   "difPct": 0.625
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 9.68,
+   "cierreAntIntradia": 9.72,
+   "difPct": -0.412
   },
   {
    "ticker": "NTGY",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 31.32,
-   "cierreAntIntradia": 31.0,
-   "difPct": 1.032
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 31.5,
+   "cierreAntIntradia": 31.3,
+   "difPct": 0.639
   },
   {
    "ticker": "PHM",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 52.7,
-   "cierreAntIntradia": 52.2,
-   "difPct": 0.958
-  },
-  {
-   "ticker": "PRM",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 12.0,
-   "cierreAntIntradia": 11.9,
-   "difPct": 0.84
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 52.15,
+   "cierreAntIntradia": 52.6,
+   "difPct": -0.856
   },
   {
    "ticker": "PSG",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 2.92,
-   "cierreAntIntradia": 2.95,
-   "difPct": -1.017
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.0,
+   "cierreAntIntradia": 2.91,
+   "difPct": 3.093
   },
   {
    "ticker": "PUIG",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 21.66,
-   "cierreAntIntradia": 21.9,
-   "difPct": -1.096
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 21.9,
+   "cierreAntIntradia": 21.64,
+   "difPct": 1.201
   },
   {
    "ticker": "R4",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 21.6,
-   "cierreAntIntradia": 21.5,
-   "difPct": 0.465
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 21.9,
+   "cierreAntIntradia": 21.6,
+   "difPct": 1.389
   },
   {
    "ticker": "REP",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 26.82,
-   "cierreAntIntradia": 26.1,
-   "difPct": 2.759
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 27.27,
+   "cierreAntIntradia": 26.83,
+   "difPct": 1.64
   },
   {
    "ticker": "ROVI",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 66.4,
-   "cierreAntIntradia": 64.3,
-   "difPct": 3.266
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 66.65,
+   "cierreAntIntradia": 66.25,
+   "difPct": 0.604
   },
   {
    "ticker": "SAB",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 3.305,
-   "cierreAntIntradia": 3.269,
-   "difPct": 1.101
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.34,
+   "cierreAntIntradia": 3.293,
+   "difPct": 1.427
   },
   {
    "ticker": "SAN",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 10.17,
-   "cierreAntIntradia": 9.949,
-   "difPct": 2.221
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 10.25,
+   "cierreAntIntradia": 10.126,
+   "difPct": 1.225
   },
   {
    "ticker": "SCYR",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 4.39,
-   "cierreAntIntradia": 4.34,
-   "difPct": 1.152
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 4.42,
+   "cierreAntIntradia": 4.392,
+   "difPct": 0.638
   },
   {
    "ticker": "TEF",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 3.58,
-   "cierreAntIntradia": 3.543,
-   "difPct": 1.044
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 3.64,
+   "cierreAntIntradia": 3.575,
+   "difPct": 1.818
   },
   {
-   "ticker": "UNI",
-   "ultimaBarra": "2026-12-17",
-   "valorHistorico": 3.0,
-   "cierreAntIntradia": 2.96,
-   "difPct": 1.351
+   "ticker": "VID",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 92.2,
+   "cierreAntIntradia": 91.9,
+   "difPct": 0.326
+  },
+  {
+   "ticker": "VIS",
+   "ultimaBarra": "2026-12-18",
+   "valorHistorico": 52.1,
+   "cierreAntIntradia": 52.3,
+   "difPct": -0.382
   }
  ],
  "sinDato": [],
  "nota": "`cierreAnt` de intradia.json es el cierre de la sesion ANTERIOR segun Yahoo. Si no cuadra con la ultima barra de precios/, o falta una sesion o las dos fuentes no hablan del mismo dia. Las dos cosas hay que saberlas.",
- "resumen": "0 con sesion ausente, 53 con valores discrepantes, 0 sin fichero"
+ "resumen": "0 con sesion ausente, 50 con valores discrepantes, 0 sin fichero"
 }
