@@ -154,8 +154,8 @@
 "ticker": "ATSI",
 "symbol": "ATSI.MC",
 "desde": "2024-10-03",
-"hasta": "2026-12-17",
-"n": 564
+"hasta": "2026-12-18",
+"n": 565
 },
 {
 "ticker": "AZK",
@@ -231,8 +231,8 @@
 "ticker": "CEV",
 "symbol": "CEV.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-17",
-"n": 4085
+"hasta": "2026-12-18",
+"n": 4086
 },
 {
 "ticker": "CIE",
@@ -287,8 +287,8 @@
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-17",
-"n": 4085
+"hasta": "2026-12-18",
+"n": 4086
 },
 {
 "ticker": "DIA",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-17",
-"n": 3938
+"hasta": "2026-12-18",
+"n": 3939
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-17",
-"n": 4083
+"hasta": "2026-12-18",
+"n": 4084
 },
 {
 "ticker": "UNI",
@@ -943,7 +943,14 @@
 }
 ],
 "fallos": [],
-"corregidos": [],
+"corregidos": [
+{
+"ticker": "BYTE",
+"fecha": "2026-12-18",
+"anterior": 5.3,
+"nuevo": 4.0
+}
+],
 "revisar": [
 {
 "ticker": "BYTE",
