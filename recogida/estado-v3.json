@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-19T12:53",
+ "generado": "2026-12-20T09:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -267,102 +267,6 @@
    "estado": "resuelto",
    "resuelto": "2026-11-05T10:19",
    "como": "No se pudo saber la causa: aquella búsqueda no dejó registro. Lo que se ha cambiado es que ahora toda búsqueda, a mano o programada, escribe en el registro, también si se corta. Si vuelve a pasar, se verá por qué.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P187af1d4",
-   "creado": "2026-11-05T09:11",
-   "origen": "pase de novedades 5-nov",
-   "ticker": "",
-   "que": "El cruce da falsos avisos con el fichero de la nube del 2-nov (sin números de registro)",
-   "detalle": "Endesa, Vidrala y Merlin del 2-nov salían como «no bajadas» y sí lo están: ese fichero de la nube es antiguo y no trae números de registro.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:20",
-   "como": "La comparación ya no tiene en cuenta los avisos sin número de registro. Repetida con los ficheros del 2 al 5-nov: ningún falso aviso.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P3d3c4e0f",
-   "creado": "2026-11-05T09:11",
-   "origen": "pase de novedades 5-nov",
-   "ticker": "",
-   "que": "Los fallos que no son revisión (como Rovi 9M dado por visto) no llegaban a Carlos",
-   "detalle": "El aviso del 5-nov lo dejó escrito en la bitácora sin decírtelo. Todo fallo debe entrar en esta lista.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:21",
-   "como": "Creada esta lista (Sistema › Tareas en la app). Los programas apuntan solos sus fallos (búsqueda fallida, documentos que el lector no lee, comunicaciones que no se han bajado) y el aviso automático apunta el resto. Al móvil solo llega una línea con cuántos avisos nuevos hay.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Pd5fa58ac",
-   "creado": "2026-11-05T09:11",
-   "origen": "pase de novedades 5-nov",
-   "ticker": "ROVI",
-   "que": "9M-2026 dado por visto sin leer (nombres de fichero cortados)",
-   "detalle": "Publicado el 5-nov 7:38; el pase lo tomó por «documentos sin cifras».",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:11",
-   "como": "Ahora todo documento que parezca de resultados se lee, y si el lector no saca el periodo te sale aviso de «falta documento» en vez de darlo por visto. Revisión de Rovi 9M con cifras comprobadas en la nota de prensa; aprobada por ti el 5-nov a las 9:11.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P3c266024",
-   "creado": "2026-11-05T09:11",
-   "origen": "Carlos 4-nov",
-   "ticker": "GEST",
-   "que": "La recogida de las 20:00 del 4-nov falló y no buscó los 9M de Gestamp",
-   "detalle": "Se rompió al arrancar por un dato raro de Cox en el calendario de resultados.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:11",
-   "como": "Arreglada la recogida (no se rompe por un dato raro; si el calendario falla, busca igual las 35) y el cruce con la nube avisa de lo que falte. GEST 9M recogida a las 22:59, revisada y aprobada (publicada a las 23:45).",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P4aa00ee9",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "",
-   "que": "La comparación con la nube confundía nombres (BBVA Argentina, Banco Sabadell, filiales de emisión)",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:11",
-   "como": "Ahora solo cuenta el nombre exacto; los parecidos se apuntan aparte sin avisarte. Probado con 45 nombres.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P98c21f04",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "",
-   "que": "La búsqueda de la nube a dos pasadas tiraba una de las dos listas del día",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:11",
-   "como": "Ahora junta las dos pasadas por número de registro y comprueba la cuenta sobre el conjunto.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P73696d00",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "",
-   "que": "La búsqueda lanzada a mano no dejaba nada en el registro",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:11",
-   "como": "Ahora escribe en la ventana y en el registro, también lo que hacen los programas que lanza. Probado.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P3dbe20b0",
-   "creado": "2026-11-05T09:24",
-   "origen": "Carlos 5-nov",
-   "ticker": "",
-   "que": "La recogida se paraba entera si fallaba una empresa o un paso, y si se cortaba no avisaba",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:24",
-   "como": "Ahora, si una empresa falla, se apunta y la búsqueda sigue con las demás. Si falla un paso entero, se apunta, se sube igual lo aprobado y se pasa el pase de novedades. Si una pasada se corta, la siguiente lo dice. Todo acaba en esta lista. Probado forzando un error.",
    "comprobado": "2026-11-05T16:19"
   },
   {
