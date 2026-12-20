@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T20:45",
+ "generado": "2026-12-20T23:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -130,10 +130,9 @@
  ],
  "n_pendientes": 4,
  "ultima_subida": {
-  "cuando": "2026-12-19T12:53",
+  "cuando": "2026-12-20T23:45",
   "ficheros": [
-   "recogida/publicaciones/SQRL.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "hallazgos.json"
   ]
  },
  "rechazos": [],
