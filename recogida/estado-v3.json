@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T14:45",
+ "generado": "2026-12-20T20:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -149,30 +149,6 @@
   }
  ],
  "pendientes_sistema": [
-  {
-   "id": "P372479c6",
-   "creado": "2026-11-05T18:55",
-   "origen": "pase de novedades",
-   "ticker": "",
-   "que": "Error en el pase de novedades",
-   "detalle": "MCM trimestral: SystemExit:                     ^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n                             cwd,\n                             ^^^^\n                             startupinfo)\n                             ^^^^^^^^^^^^\nFileNotFoundError: [WinError 2] El sistema no puede encontrar el archivo especificado\n",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T20:09",
-   "como": "Faltaba pdftotext en el PC. Instalado Poppler para Windows (v26.09.0, con permiso de Carlos) en Herramientas y el método lo encuentra solo. La subida de cada hora comprueba que funciona y, si no, lo apunta aquí. La revisión de MCM 9M se preparó a mano desde Claude.",
-   "comprobado": null
-  },
-  {
-   "id": "Pd62b9236",
-   "creado": "2026-11-05T20:08",
-   "origen": "subida",
-   "ticker": "",
-   "que": "pdftotext no funciona en el PC: los resultados nuevos no se pueden leer solos",
-   "detalle": "poppler=None",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T20:09",
-   "como": "Falsa alarma de mi primera prueba (buscaba el nombre de la empresa en la página 1 y está en la 2). Corregida; si en el PC falla de verdad, se apuntará de nuevo.",
-   "comprobado": null
-  },
   {
    "id": "P8760e3a2",
    "creado": "2026-11-06T08:58",
