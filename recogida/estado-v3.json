@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T11:45",
+ "generado": "2026-12-20T14:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -149,18 +149,6 @@
   }
  ],
  "pendientes_sistema": [
-  {
-   "id": "P8b1e90ce",
-   "creado": "2026-11-05T10:58",
-   "origen": "lector",
-   "ticker": "ACS",
-   "que": "ACS: lo guardado de 1T/9M no coincide con lo que lee hoy el lector",
-   "detalle": "Ejemplo: beneficio 1T-2026 guardado 232, el lector lee 239; varias cifras del año anterior guardadas como escritas en el documento, el lector hoy las despejaría del %. No se ha reescrito ACS: se queda lo guardado hasta comprobarlo con el documento.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T13:51",
-   "como": "Las 11 cuentas de 1T y 9M de ACS (2021-2026) leídas a mano en sus documentos y guardadas con su fuente. Lo guardado estaba bien en 2026 (232 es el beneficio neto; 239 es el «operativo»). Completados los huecos de 2021-2025; 2024-3M ahora compara contra el 1T-2023 reexpresado que usa ACS. Ningún semáforo cambia.",
-   "comprobado": "2026-11-05T16:19"
-  },
   {
    "id": "P372479c6",
    "creado": "2026-11-05T18:55",
