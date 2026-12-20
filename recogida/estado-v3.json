@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T10:45",
+ "generado": "2026-12-20T11:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -149,18 +149,6 @@
   }
  ],
  "pendientes_sistema": [
-  {
-   "id": "P174dc943",
-   "creado": "2026-11-05T09:55",
-   "origen": "Claude 5-nov",
-   "ticker": "",
-   "que": "Decisión tuya: unas 69 cifras de «año anterior» de trimestres pasados están calculadas a partir del porcentaje de variación, no escritas en el documento",
-   "detalle": "El lector lo hace así desde el 29-oct (por ejemplo, Prim 1T-2025: 61,5 ÷ 1,094 = 56,2157). Afecta a AENA, RED, VID, PRM, ACX, ITX, VIS, ROVI, AMS, ACS y ELE. Choca con la regla de no calcular cifras por otra vía. Opciones: dejarlas, o quitarlas y que esos periodos queden sin año anterior. Desde hoy, las cifras que leo a mano no se calculan.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T11:23",
-   "como": "Carlos eligió dejarlas (5-nov). Se quedan, y su fuente dice que están despejadas del % del propio informe. En la ficha llevan un * junto al % y la tabla lo explica. Las del lector se marcan solas desde ahora.",
-   "comprobado": "2026-11-05T16:19"
-  },
   {
    "id": "P8b1e90ce",
    "creado": "2026-11-05T10:58",
