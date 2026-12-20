@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T09:45",
+ "generado": "2026-12-20T10:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -150,150 +150,6 @@
  ],
  "pendientes_sistema": [
   {
-   "id": "P9c315054",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "ACX",
-   "que": "Revisión 9M-2026 aprobada sin nota y con solo ingresos y EBITDA",
-   "detalle": "Aprobada el 30-oct. EBIT, beneficio y deuda neta están en «2026-10-30 Resultados Tercer Trimestre 2026.pdf» pero el lector no los leyó. Rehacer la revisión con el documento y que Carlos la apruebe de nuevo.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Revisión ACX 9M-2026 rehecha con las cuatro cifras (EBIT 315/176 y beneficio 162/7 leídos a mano en la tabla de cinco columnas del informe, que el lector no lee entera) y con nota. Queda en «Revisión» para que la apruebes.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Pcc87789a",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "AMS",
-   "que": "El lector no ha leído el 1T-2026",
-   "detalle": "El documento está en la Biblioteca (información financiera del primer trimestre, 8-may-2026).",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "El lector lo leía bien; nadie lo había pasado porque el documento es de mayo, antes del método nuevo. Corregido a mano el EBIT (el lector cogía el ajustado, 500,0; el bueno es 474,9). Revisión AMS 1T-2026 en «Revisión» para que la apruebes.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P6373adf2",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "FAE",
-   "que": "El lector no ha leído el 1T-2025 ni el 1T-2026",
-   "detalle": "Documentos en la Biblioteca: «Informe de negocio del primer trimestre» de 2025 (6-may) y 2026 (30-abr).",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "La tabla estaba en la columna derecha de la página. Arreglado el lector (comprobado que las otras 18 empresas leen igual que antes). Revisión FAE con el 1T-2025 y el 1T-2026, cifras comprobadas en los documentos, en «Revisión» para que la apruebes.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Pcd5c2b7b",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "TEF",
-   "que": "El lector no ha leído el 1T-2025",
-   "detalle": "Documentos en la Biblioteca: informe y presentación de resultados del 14-may-2025.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "El lector la leía pero no podía confirmarla con otro informe (cambio de perímetro). Cifras comprobadas a mano en el documento y apuntadas. Revisión TEF 1T-2025 en «Revisión» para que la apruebes.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Paa5923bf",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "NTGY",
-   "que": "El lector no ha leído el 1T-2026",
-   "detalle": "Documentos en la Biblioteca: informe y presentación de resultados 1T26 (29-abr-2026).",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Igual que Telefónica: sin otro informe con el que cruzarla. Cifras comprobadas a mano. Revisión NTGY 1T-2026 en «Revisión»; ojo, al aprobar la decisión pasa a MANTENER por la bajada del precio tras el dividendo.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P7fef3dd4",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "PRM",
-   "que": "El lector no ha leído el 9M-2024, el 9M-2025 ni el 1T-2026",
-   "detalle": "Prim publica 1T y 3T como presentación (4-nov-2024, 28-oct-2025, 4-may-2026); su web tiene además un «Informe Financiero Trimestral» del 1T-2026. El 3T-2026 aún no se ha publicado.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:55",
-   "como": "Leídos a mano el 9M-2024, el 9M-2025 y el 1T-2026 en sus presentaciones (cifras en texto); solo lo que el documento escribe, sin calcular nada a partir de porcentajes. Revisión PRM en «Revisión» para que la apruebes, con el 1T-2026 propuesto en ámbar (el EBITDA baja un 13,8 % según el documento).",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P67c6a1b8",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "",
-   "que": "A3M, ENG y VIS: 9M aprobados sin la marca de fecha de revisión",
-   "detalle": "Se aprobaron el 28-oct, pero sin la marca de fecha que usa la app para saber cuándo se analizó por última vez.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Puesta la marca de fecha (aprobados el 28-oct) y rehechas sus tres fichas; suben en la próxima subida.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P70c383ab",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "MRL",
-   "que": "Falta la nota del analista del 1S-2026",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Nota del 1S-2026 escrita con la nota de prensa de Merlin. En «Revisión» como «MRL nota 1S-2026» para que la apruebes.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P6d7904a7",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "GEST",
-   "que": "Texto automático del semáforo mal formado («margen EBITDA +11,1 %»)",
-   "detalle": "Sale en el resumen de la revisión 9M; la cifra del margen está bien (11,1 %), el texto la repite como si fuera una variación.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "El margen EBITDA es un nivel, no una variación, y en Gestamp e Iberdrola faltaba marcarlo así. Corregido; ahora sale «Margen EBITDA: 11,1 %». Fichas de las dos rehechas.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Pcf9aa037",
-   "creado": "2026-11-05T09:11",
-   "origen": "auditoría 4-nov",
-   "ticker": "GEST",
-   "que": "La recogida a mano del 4-nov bajó los 9M pero no preparó la revisión",
-   "detalle": "No se sabe por qué: la búsqueda a mano no dejaba constancia de lo que hacía (ya la deja). La revisión la preparé yo a mano.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T10:19",
-   "como": "No se pudo saber la causa: aquella búsqueda no dejó registro. Lo que se ha cambiado es que ahora toda búsqueda, a mano o programada, escribe en el registro, también si se corta. Si vuelve a pasar, se verá por qué.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P7a3bfeac",
-   "creado": "2026-11-05T09:52",
-   "origen": "Claude 5-nov",
-   "ticker": "",
-   "que": "El lector reescribía cada vez todos los trimestres y borraba las correcciones a mano",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Ahora las cifras comprobadas a mano quedan en un fichero por empresa, con su fuente, y mandan sobre lo que lea el lector en cada pasada.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "Pca3873c0",
-   "creado": "2026-11-05T09:52",
-   "origen": "Claude 5-nov",
-   "ticker": "",
-   "que": "El arreglo de Viscofan 2019 daba por vistos huecos de trimestres dentro de la serie",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T09:52",
-   "como": "Solo se dan por vistos los periodos anteriores al inicio de la serie trimestral de cada empresa; dentro de la serie, un hueco es un aviso.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
    "id": "P174dc943",
    "creado": "2026-11-05T09:55",
    "origen": "Claude 5-nov",
@@ -303,30 +159,6 @@
    "estado": "resuelto",
    "resuelto": "2026-11-05T11:23",
    "como": "Carlos eligió dejarlas (5-nov). Se quedan, y su fuente dice que están despejadas del % del propio informe. En la ficha llevan un * junto al % y la tabla lo explica. Las del lector se marcan solas desde ahora.",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P1676adde",
-   "creado": "2026-11-05T10:09",
-   "origen": "app",
-   "ticker": "",
-   "que": "Caja bróker: 1.209,79 € de una orden de compra de Foncuenta en vuelo salían como «intereses» negativos",
-   "detalle": "Visto por Carlos el 5-nov. R4 sacó el efectivo el 04/11 y el extracto aún no lo pone dentro del fondo.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T10:09",
-   "como": "La caja cuenta ese dinero como «en camino al fondo» y lo suma al disponible. Cuando el extracto lo muestre dentro del Plan Easy, la línea desaparece sola. Publicar con el .bat (build 20261105b).",
-   "comprobado": "2026-11-05T16:19"
-  },
-  {
-   "id": "P312761cd",
-   "creado": "2026-11-05T10:19",
-   "origen": "aprobar",
-   "ticker": "",
-   "que": "Aprobar un trimestre atrasado rebajaba la fecha de «revisado hasta» (TEF, NTGY, PRM, AMS, FAE el 5-nov)",
-   "detalle": "Visto al comprobar las siete aprobaciones del 5-nov.",
-   "estado": "resuelto",
-   "resuelto": "2026-11-05T10:19",
-   "como": "Restauradas las cinco fechas (TEF y PRM y AMS: S1-2026; NTGY y FAE: 9M-2026), rehechas sus fichas y sin señales abiertas. El programa de aprobar se queda ahora con el periodo más reciente.",
    "comprobado": "2026-11-05T16:19"
   },
   {
