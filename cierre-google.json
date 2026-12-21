@@ -1,119 +1,119 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-18T22:11:30",
- "sesion": "2026-12-18",
+ "generado": "2026-12-21T17:50:17",
+ "sesion": "2026-12-21",
  "tipo": "cierre",
  "bloqueOrigen": "cierre",
- "selloUTC": "2026-12-18 18:31:07",
+ "selloUTC": "2026-12-21 18:31:08",
  "fuente": "Google Finance · hoja «Cierres KH» · captura post-subasta",
  "umbralEur": 2.0,
  "precisionEur": 0.005,
  "n": 98,
  "precios": {
-  "A3M": 5.06,
-  "ACS": 85.05,
-  "ACX": 14.81,
-  "ADZ": 6.35,
-  "AEDAS": 23.85,
-  "AENA": 27.92,
-  "AIR": 199.5,
-  "ALM": 10.48,
-  "ALNT": 9.04,
-  "AMP": 4.81,
-  "AMS": 61.82,
-  "ANA": 180.4,
-  "ANE": 19.01,
-  "APAM": 32.22,
-  "ARM": 12.4,
-  "ART": 27.7,
-  "AZK": 9.62,
-  "BBVA": 20.91,
-  "BKT": 12.91,
-  "CABK": 10.47,
-  "CAF": 70.0,
-  "CCEP": 109.4,
-  "CIE": 28.95,
-  "CIRSA": 21.05,
-  "CLNX": 26.58,
-  "COL": 5.0,
-  "COXG": 9.96,
-  "DIA": 48.6,
-  "EBRO": 17.88,
-  "ECO": 3.38,
-  "ELE": 43.61,
-  "ENC": 2.02,
-  "ENG": 18.99,
-  "ENO": 32.9,
-  "FAE": 4.89,
-  "FCC": 10.82,
-  "FDR": 18.52,
-  "FER": 56.02,
-  "GEST": 3.09,
-  "GRE": 55.8,
-  "GRF": 9.56,
-  "GSJ": 7.43,
-  "HOME": 19.73,
-  "IAG": 5.46,
-  "IBE": 23.48,
+  "A3M": 5.15,
+  "ACS": 86.25,
+  "ACX": 15.24,
+  "ADZ": 6.3,
+  "AEDAS": 23.8,
+  "AENA": 28.0,
+  "AIR": 206.6,
+  "ALM": 10.56,
+  "ALNT": 8.96,
+  "AMP": 4.94,
+  "AMS": 62.08,
+  "ANA": 181.3,
+  "ANE": 19.11,
+  "APAM": 32.84,
+  "ART": 27.8,
+  "AZK": 10.05,
+  "BBVA": 21.29,
+  "BKT": 12.99,
+  "CABK": 10.63,
+  "CAF": 70.3,
+  "CCEP": 106.8,
+  "CIE": 29.4,
+  "CIRSA": 20.9,
+  "CLNX": 26.51,
+  "COL": 5.01,
+  "COXG": 10.0,
+  "DIA": 48.5,
+  "EBRO": 18.04,
+  "ECO": 3.35,
+  "ELE": 43.42,
+  "ENC": 2.01,
+  "ENG": 17.66,
+  "ENO": 28.75,
+  "FAE": 4.91,
+  "FCC": 10.88,
+  "FDR": 18.59,
+  "FER": 56.5,
+  "GEST": 3.19,
+  "GRE": 56.3,
+  "GRF": 9.7,
+  "GSJ": 7.85,
+  "HOME": 19.75,
+  "IAG": 5.5,
+  "IBE": 23.47,
   "IBG": 16.35,
-  "IDR": 67.52,
-  "ITX": 59.16,
-  "LGT": 4.7,
-  "LOG": 39.76,
-  "MAKS": 4.32,
-  "MAP": 3.96,
-  "MCM": 9.8,
-  "MEL": 11.49,
-  "MRL": 11.17,
-  "MTS": 53.44,
-  "MVC": 10.84,
-  "NEA": 9.68,
-  "NTGY": 31.5,
-  "ORY": 2.46,
-  "PHM": 52.15,
+  "IDR": 69.86,
+  "ITX": 58.94,
+  "LGT": 4.71,
+  "LOG": 36.1,
+  "MAKS": 4.08,
+  "MAP": 3.98,
+  "MCM": 9.84,
+  "MEL": 11.61,
+  "MRL": 11.15,
+  "MTS": 56.08,
+  "MVC": 10.0,
+  "NEA": 9.7,
+  "NTGY": 31.26,
+  "ORY": 2.44,
+  "PHM": 52.45,
   "PRM": 12.05,
-  "PRS": 2.0,
+  "PRS": 2.05,
   "PSG": 3.0,
-  "PUIG": 21.9,
-  "R4": 21.9,
-  "RED": 16.94,
-  "REP": 27.27,
+  "PUIG": 21.38,
+  "R4": 21.6,
+  "RED": 16.8,
+  "REP": 27.9,
   "RJF": 2.63,
-  "ROVI": 66.65,
-  "SAB": 3.34,
-  "SAN": 10.25,
-  "SCYR": 4.42,
-  "SLR": 14.14,
-  "TEF": 3.64,
-  "TLGO": 2.19,
-  "TRE": 33.7,
-  "TUB": 2.52,
-  "UNI": 3.0,
-  "VID": 92.2,
-  "VIS": 52.1,
-  "ATRY": 2.31,
+  "ROVI": 67.75,
+  "SAB": 3.37,
+  "SAN": 10.43,
+  "SCYR": 4.46,
+  "SLR": 14.18,
+  "TEF": 3.6,
+  "TLGO": 2.14,
+  "TRE": 34.9,
+  "TUB": 2.6,
+  "UNI": 3.03,
+  "VID": 93.0,
+  "VIS": 52.5,
+  "ATRY": 2.15,
+  "ATSI": 3.5,
   "CBAV": 54.0,
-  "CLR": 19.2,
-  "CMO": 40.2,
-  "DOM": 2.82,
-  "EBROM": 8.15,
-  "EDR": 4.51,
-  "IMC": 3.8,
-  "INDXA": 16.3,
-  "ISUR": 16.6,
-  "IZER": 7.08,
-  "LIB": 2.91,
-  "LLYC": 2.72,
-  "MTB": 2.0,
-  "NTH": 2.05,
-  "TSK": 6.48,
-  "VYT": 12.8
+  "CLR": 19.05,
+  "CMO": 38.8,
+  "DESA": 18.7,
+  "DOM": 2.85,
+  "EBROM": 8.05,
+  "EDR": 4.57,
+  "IMC": 3.79,
+  "INDXA": 16.2,
+  "ISUR": 16.9,
+  "IZER": 6.98,
+  "LIB": 2.9,
+  "LLYC": 2.96,
+  "NTH": 2.03,
+  "TSK": 6.5,
+  "VYT": 12.6
  },
  "descartados": [
   {
    "ticker": "ADX",
-   "precio": 1.03,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.49% de error"
+   "precio": 1.01,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.50% de error"
   },
   {
    "ticker": "AI",
@@ -121,9 +121,14 @@
    "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 8.33% de error"
   },
   {
+   "ticker": "ARM",
+   "precio": 12.4,
+   "motivo": "ultima operacion del 2026-12-18, no de hoy"
+  },
+  {
    "ticker": "BKY",
-   "precio": 0.44,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.14% de error"
+   "precio": 0.51,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.98% de error"
   },
   {
    "ticker": "CEV",
@@ -141,22 +146,22 @@
   },
   {
    "ticker": "GIGA",
-   "precio": 1.74,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.29% de error"
+   "precio": 1.65,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.30% de error"
   },
   {
    "ticker": "LDA",
-   "precio": 1.28,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.39% de error"
+   "precio": 1.26,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.40% de error"
   },
   {
    "ticker": "LLN",
-   "precio": 0.84,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.60% de error"
+   "precio": 0.86,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.58% de error"
   },
   {
    "ticker": "NXT",
-   "precio": 0.94,
+   "precio": 0.95,
    "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.53% de error"
   },
   {
@@ -165,8 +170,8 @@
   },
   {
    "ticker": "OHLA",
-   "precio": 0.39,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.28% de error"
+   "precio": 0.4,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.25% de error"
   },
   {
    "ticker": "OLE",
@@ -180,8 +185,8 @@
   },
   {
    "ticker": "REN",
-   "precio": 0.55,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.91% de error"
+   "precio": 0.56,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.89% de error"
   },
   {
    "ticker": "RIO",
@@ -208,13 +213,8 @@
   },
   {
    "ticker": "VOC",
-   "precio": 0.78,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.64% de error"
-  },
-  {
-   "ticker": "ATSI",
-   "precio": 3.5,
-   "motivo": "ultima operacion del 2026-12-17, no de hoy"
+   "precio": 0.76,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.66% de error"
   },
   {
    "ticker": "CASH",
@@ -222,24 +222,19 @@
    "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.81% de error"
   },
   {
-   "ticker": "DESA",
-   "precio": 20.8,
-   "motivo": "ultima operacion del 2026-12-14, no de hoy"
-  },
-  {
    "ticker": "EAT",
-   "precio": 1.96,
+   "precio": 1.9,
    "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.26% de error"
   },
   {
    "ticker": "GAM",
-   "precio": 1.34,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.37% de error"
+   "precio": 1.33,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.38% de error"
   },
   {
    "ticker": "GGR",
-   "precio": 1.08,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.46% de error"
+   "precio": 1.0,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.50% de error"
   },
   {
    "ticker": "MDF",
@@ -247,19 +242,24 @@
    "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 2.63% de error"
   },
   {
+   "ticker": "MTB",
+   "precio": 1.94,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.26% de error"
+  },
+  {
    "ticker": "NAT",
-   "precio": 0.49,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.02% de error"
+   "precio": 0.48,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.04% de error"
   },
   {
    "ticker": "SNG",
-   "precio": 1.41,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.35% de error"
+   "precio": 1.53,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 0.33% de error"
   },
   {
    "ticker": "SOL",
-   "precio": 0.43,
-   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.16% de error"
+   "precio": 0.42,
+   "motivo": "por debajo de 2.00 EUR: el redondeo a 2 decimales mete hasta un 1.19% de error"
   },
   {
    "ticker": "SQRL",
