@@ -1,25 +1,57 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T21:45",
+ "generado": "2026-12-21T22:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
    "carpeta": "ANA valoración por la fusión con Acciona Energía",
    "ticker": "ANA",
    "periodos": [],
-   "tipo": "metodo",
+   "tipo": "senales",
    "creada": "2026-12-21T20:31",
    "semaforo": null,
-   "frase": "la fusión apenas cambia el valor por acción de Acciona: el precio objetivo pasa de 218,58 € a 216,80 € (−0,8 %). Sí baja el escenario bueno, de 289,95 € a 244,31 €, porque se apoyaba en vender parte de Acciona Energía y ahora Acciona se la "
+   "frase": "la fusión apenas cambia el valor por acción de Acciona: el precio objetivo pasa de 218,58 € a 216,80 € (−0,8 %). Sí baja el escenario bueno, de 289,95 € a 244,31 €, porque se apoyaba en vender parte de Acciona Energía y ahora Acciona se la ",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 17-12-2026: Acciona aprueba absorber a Acciona Energía con un canje de 0,1067 acciones de Acciona (nuevas o de autocartera) por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027 (CNMV IP 3450 y 3451, 17-dic-2026)",
+     "desde": "2026-12-17",
+     "origen": "pase de novedades 17-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "AJUSTA PO",
+     "motivo": "Fusión por absorción de Acciona Energía (canje 0,1067, proyecto común del 17-dic-2026, CNMV IP 3450): Acciona se queda el 100 % de la filial al precio del canje (19,63 € por acción) y entrega 3,09 M de acciones. PO 218,58 → 216,80 €; bear 172,32 → 173,02 €; bull 289,95 → 244,31 € (la venta de parte de Acciona Energía queda descartada). Decisión: MANTENER, sin cambio. Revisión extraordinaria del método v3, pedida por Carlos el 21-dic-2026."
+    }
+   ],
+   "datos": []
   },
   {
    "carpeta": "ANE valoración por el canje con Acciona",
    "ticker": "ANE",
    "periodos": [],
-   "tipo": "metodo",
+   "tipo": "senales",
    "creada": "2026-12-21T20:31",
    "semaforo": null,
-   "frase": "desde el 17-dic, una acción de Acciona Energía es 0,1067 acciones de Acciona en espera. Su precio objetivo pasa a ser 0,1067 × el de Acciona: de 20,16 € a 23,13 €, con bear de 18,46 € y bull de 26,07 €. La decisión no cambia: MANTENER."
+   "frase": "desde el 17-dic, una acción de Acciona Energía es 0,1067 acciones de Acciona en espera. Su precio objetivo pasa a ser 0,1067 × el de Acciona: de 20,16 € a 23,13 €, con bear de 18,46 € y bull de 26,07 €. La decisión no cambia: MANTENER.",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 17-12-2026: Los consejos de Acciona y Acciona Energía aprueban la fusión por absorción de Acciona Energía por Acciona: canje de 0,1067 acciones de Acciona por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027; Acciona Energía se disuelve (CNMV IP 3450 y 3451, 17-dic-2026)",
+     "desde": "2026-12-17",
+     "origen": "pase de novedades 17-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "AJUSTA PO",
+     "motivo": "Fusión por absorción de Acciona Energía por Acciona (canje 0,1067, proyecto común del 17-dic-2026, CNMV IP 3451): una acción de Acciona Energía vale lo que 0,1067 de Acciona. PO 20,16 → 23,13 € (0,1067 × 216,80 €); bear 16,34 → 18,46 €; bull 29,85 → 26,07 €; riesgos y catalizadores, los de Acciona. Decisión: MANTENER, sin cambio. Revisión extraordinaria del método v3, pedida por Carlos el 21-dic-2026."
+    }
+   ],
+   "datos": []
   },
   {
    "carpeta": "AZK señales 2026-12-17",
@@ -102,8 +134,8 @@
    "propuesta": [
     {
      "senal": "EXT",
-     "decision": "AJUSTA PO",
-     "motivo": "Es estructural: Agua es el 17 % de las ventas y el 29 % del EBITDA de FCC (perfil.md, 2025) y el catalizador 1 de la tesis cuenta con Agua creciendo un 15 %; la valoración actual (PO base 13,61 €, bear 11,31 €, bull 15,84 €) y el veto por desacuerdo DCF +58 % / múltiplos −13 % incluyen Aqualia entera y no recogen ni la caja de 2.900 M€ ni la deuda de 806,5 M€ que desaparece. Propongo rehacer la valoración con la operación, al menos cuando se convoque la junta; sigue en MANTENER, sin posición, y los tres últimos semáforos (S1, 2025-S2… 9M-2026) son verdes. Propuesta de pase de novedades 17-12-2026 (método v3)."
+     "decision": "REAFIRMAR",
+     "motivo": "Venta del 51 % de Aqualia a IFM (2.900 M€ en efectivo + 806,5 M€ del préstamo que asume IFM; CNMV IP 3448 y 3449, 17-dic-2026), pendiente de una junta extraordinaria aún sin convocar y de autorizaciones. Medido el 21-dic: con la venta, el PO pasaría de 13,61 € a unos 18,77 € y la decisión a COMPRAR, pero el stop saldría por encima de la cotización. Por indicación de Carlos (21-dic: «no movemos el stop todavía, pero sí tenemos que vigilar esa operación y actuar a tiempo si se concreta»), se queda la valoración y el stop como están; vigilancia abierta (Pendiente revisión P86907421) para rehacer el PO en cuanto se convoque la junta. Revisión extraordinaria del método v3."
     }
    ],
    "datos": [
@@ -1034,6 +1066,18 @@
    "ticker": "ENO",
    "que": "El aviso de caídas bruscas no descuenta los dividendos: Elecnor sale con −12,6 % el día que cotiza sin dividendo",
    "detalle": "21-dic-2026 es la fecha ex de 2,97028382 € (dividendo con cargo a reservas) + 0,09923809 € (a cuenta 2026) por acción (CNMV OIR 44091, 16-dic). Cierre 28,75 €; sin dividendo la caída real ronda el −3,6 %. Lo mismo pasó con A3M (−20,1 % por 0,83 €) en el informe semanal del 21-dic.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P86907421",
+   "creado": "2026-12-21T22:12",
+   "origen": "Carlos (chat, 21-dic-2026)",
+   "ticker": "FCC",
+   "que": "VIGILAR la venta del 51 % de Aqualia a IFM y rehacer el PO de FCC en cuanto se concrete",
+   "detalle": "Carlos, 21-dic 22:15: «no movemos el stop todavía, pero sí tenemos que vigilar esa operación y actuar a tiempo si se concreta». Disparadores (comunicaciones de FCC a la CNMV, que el pase de novedades lee dos veces al día): (1) convocatoria de la junta extraordinaria; (2) su aprobación; (3) autorizaciones o cierre de la venta; (4) cualquier cambio del precio (2.900 M€ + 806,5 M€ del préstamo). En cuanto salga la (1): montar el paquete «FCC valoración por la venta de Aqualia» con la medición del 21-dic (PO 13,61 → ≈18,77 €; COMPRAR), avisar a Carlos y preguntarle el stop (sale 13,85 €, por encima de la cotización) y si se cuentan los 806,5 M€ (sin ellos ≈17,06 €). Detalle y cálculo en la bitácora del 21-dic 22:10. Se cierra cuando la venta se cierre o se abandone.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
