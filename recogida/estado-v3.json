@@ -1,69 +1,25 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T19:45",
+ "generado": "2026-12-21T21:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
-   "carpeta": "ANA señales 2026-12-17",
+   "carpeta": "ANA valoración por la fusión con Acciona Energía",
    "ticker": "ANA",
    "periodos": [],
-   "tipo": "senales",
-   "creada": "2026-12-17T18:00",
+   "tipo": "metodo",
+   "creada": "2026-12-21T20:31",
    "semaforo": null,
-   "frase": "EXT · AJUSTA PO propuesta. Estructural: cambia el número de acciones de Acciona y su participación en la filial de renovables, y la valoración vigente (PO bear 172,32 €, base 218,58 €, bull 289,95 €, generada el 20-nov) no recoge el canje. ",
-   "senales": [
-    {
-     "senal": "EXT",
-     "motivo": "pase de novedades 17-12-2026: Acciona aprueba absorber a Acciona Energía con un canje de 0,1067 acciones de Acciona (nuevas o de autocartera) por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027 (CNMV IP 3450 y 3451, 17-dic-2026)",
-     "desde": "2026-12-17",
-     "origen": "pase de novedades 17-12-2026"
-    }
-   ],
-   "propuesta": [
-    {
-     "senal": "EXT",
-     "decision": "AJUSTA PO",
-     "motivo": "Estructural: cambia el número de acciones de Acciona y su participación en la filial de renovables, y la valoración vigente (PO bear 172,32 €, base 218,58 €, bull 289,95 €, generada el 20-nov) no recoge el canje. Sigue en MANTENER; propongo rehacer la valoración con las cifras del proyecto común de fusión (acciones a emitir) cuando estén en la Biblioteca. No hay cifra nueva de resultados. Propuesta de pase de novedades 17-12-2026 (método v3)."
-    }
-   ],
-   "datos": [
-    "Decisión vigente de la tesis: MANTENER",
-    "Cotización 191,50 € · PO bear 172,32 € · PO 218,58 € · PO bull 289,95 € · -12,4 % sobre el PO",
-    "Banda de entrada 172,32–190,07 € · stop 133,61 €",
-    "Semáforo de empresa: ÁMBAR · revisado hasta 2026-S1",
-    "Tesis escrita el 2026-11-20 · valoración generada el 2026-11-20"
-   ]
+   "frase": "la fusión apenas cambia el valor por acción de Acciona: el precio objetivo pasa de 218,58 € a 216,80 € (−0,8 %). Sí baja el escenario bueno, de 289,95 € a 244,31 €, porque se apoyaba en vender parte de Acciona Energía y ahora Acciona se la "
   },
   {
-   "carpeta": "ANE señales 2026-12-17",
+   "carpeta": "ANE valoración por el canje con Acciona",
    "ticker": "ANE",
    "periodos": [],
-   "tipo": "senales",
-   "creada": "2026-12-17T18:00",
+   "tipo": "metodo",
+   "creada": "2026-12-21T20:31",
    "semaforo": null,
-   "frase": "EXT · AJUSTA PO propuesta. Estructural: si se aprueba, la acción de ANE deja de cotizar y su valor pasa a depender del de Acciona por el canje fijo de 0,1067. La valoración vigente (PO bear 16,34 €, base 20,16 €, bull 29,85 €, generada el 2",
-   "senales": [
-    {
-     "senal": "EXT",
-     "motivo": "pase de novedades 17-12-2026: Los consejos de Acciona y Acciona Energía aprueban la fusión por absorción de Acciona Energía por Acciona: canje de 0,1067 acciones de Acciona por cada acción de Acciona Energía, sin efectivo; juntas previstas en abril de 2027; Acciona Energía se disuelve (CNMV IP 3450 y 3451, 17-dic-2026)",
-     "desde": "2026-12-17",
-     "origen": "pase de novedades 17-12-2026"
-    }
-   ],
-   "propuesta": [
-    {
-     "senal": "EXT",
-     "decision": "AJUSTA PO",
-     "motivo": "Estructural: si se aprueba, la acción de ANE deja de cotizar y su valor pasa a depender del de Acciona por el canje fijo de 0,1067. La valoración vigente (PO bear 16,34 €, base 20,16 €, bull 29,85 €, generada el 21-nov) es la de ANE independiente y no recoge el canje. Sigue en MANTENER; propongo rehacer la valoración con el canje cuando se publiquen el proyecto común y el informe del experto. Propuesta de pase de novedades 17-12-2026 (método v3)."
-    }
-   ],
-   "datos": [
-    "Decisión vigente de la tesis: MANTENER",
-    "Cotización 18,69 € · PO bear 16,34 € · PO 20,16 € · PO bull 29,85 € · -7,3 % sobre el PO",
-    "Banda de entrada 16,34–17,53 € · stop 12,77 €",
-    "Semáforo de empresa: ÁMBAR · revisado hasta 2026-S1",
-    "Tesis escrita el 2026-11-21 · valoración generada el 2026-11-21"
-   ]
+   "frase": "desde el 17-dic, una acción de Acciona Energía es 0,1067 acciones de Acciona en espera. Su precio objetivo pasa a ser 0,1067 × el de Acciona: de 20,16 € a 23,13 €, con bear de 18,46 € y bull de 26,07 €. La decisión no cambia: MANTENER."
   },
   {
    "carpeta": "AZK señales 2026-12-17",
@@ -192,21 +148,9 @@
  ],
  "n_pendientes": 6,
  "ultima_subida": {
-  "cuando": "2026-12-21T18:39",
+  "cuando": "2026-12-21T21:45",
   "ficheros": [
-   "recogida/publicaciones/AZK.json",
-   "recogida/publicaciones/BBVA.json",
-   "recogida/publicaciones/CLNX.json",
-   "recogida/publicaciones/EDR.json",
-   "recogida/publicaciones/IMC.json",
-   "recogida/publicaciones/INDXA.json",
-   "recogida/publicaciones/IZER.json",
-   "recogida/publicaciones/PRM.json",
-   "recogida/publicaciones/REP.json",
-   "recogida/publicaciones/ROVI.json",
-   "recogida/publicaciones/VIS.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-12.json"
+   "hallazgos.json"
   ]
  },
  "rechazos": [],

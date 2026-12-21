@@ -784,6 +784,28 @@
       },
       "hallazgos": [
         {
+          "id": "soc-otro-imperial-venta",
+          "abiertoEl": "2026-12-21",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Venta del accionista de control. Altria y Japan Tobacco quieren comprar Imperial Brands, dueña del 50,01 % de Logista (cuatro propuestas no vinculantes entre el 12 y el 21-dic: £36,40, £37,40, £38,00 y £38,50 por acción; Imperial las ha rechazado todas, aunque sigue dispuesta a negociar). Si hay compra, Altria venderá en torno al 20 % de Logista (≈960 M€) para quedarse por debajo del 30 % y NO lanzar OPA sobre Logista: no hay prima para los minoritarios y hay un paquete grande pendiente de colocar. Riesgo para el beneficio: el préstamo de caja a Imperial (Imperial debía unos £2.300 M a Logista a 30-sep) dio 74,7 M€ de intereses en 2026, el 19 % del beneficio antes de impuestos; Altria no ha dicho qué hará con él. Plazo: Altria anuncia oferta firme o se retira el 24-dic a las 18:00 de Madrid, salvo prórroga. Si hay oferta firme y el préstamo se cancela, proponer revisión extraordinaria de Valoración y Tesis.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "alta",
+          "origen": "chat 2026-12-21 (petición de Carlos: hecho a vigilar)",
+          "fecha": "2026-11-26",
+          "fuente": "https://www.nasdaq.com/press-release/altria-response-media-speculation-possible-offer-imperial-brands-plc-2026-11-26",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null,
+          "ultimaNovedad": {
+            "fecha": "2026-12-21",
+            "texto": "21-dic: cuarta propuesta (£38,50 + dividendos) rechazada por unanimidad por Imperial; Altria confirma que bajaría su parte en Logista por debajo del 30 % para evitar la OPA. Logista cierra a 36,10 € (−9,21 %)."
+          }
+        },
+        {
           "id": "soc-otro",
           "abiertoEl": "2026-07-23",
           "estado": "activa",
@@ -3825,17 +3847,17 @@
   },
   "resumen": {
     "empresasConHallazgo": 61,
-    "hallazgosActivos": 82,
+    "hallazgosActivos": 83,
     "porTipo": {
       "sancion": 4,
       "coyuntura": 34,
-      "otro": 35,
+      "otro": 36,
       "opa": 4,
       "litigio": 5
     },
     "exigenAccion": 0,
     "conPlazoVencido": 0,
-    "situacionesAbiertas": 43,
+    "situacionesAbiertas": 44,
     "hechosCaducadosHoy": 0
   },
   "reproyectadoEl": "2026-09-26"
