@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T09:46",
+ "generado": "2026-12-21T15:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -262,18 +262,6 @@
    "estado": "resuelto",
    "resuelto": "2026-11-06T17:27",
    "como": "Ficha con todos los años desde 2016 (paso historico_bloques.py, solo para ver; los cálculos siguen con 10 años). Dossier con los 10 últimos. Falta que Carlos publique n-50-ficha.js con el .bat.",
-   "comprobado": null
-  },
-  {
-   "id": "P63207d05",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "LOG",
-   "que": "Comprobar la subida de las 14:45: dossier FY2026 definitivo de Logista en la app (a las 13:45 subió una versión intermedia)",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T14:49",
-   "como": "Comprobado a las 14:50 en la web publicada: dossier FY2026 de Logista con los 12 recuadros «Qué cambia» y «Revisiones anuales» (1.114.133 bytes) y el FY2025 en dossiers/anteriores (1.128.463 bytes, idéntico al guardado). La publicación de GitHub tardó unos 5 minutos en reflejar las subidas de las 14:45-14:46.",
    "comprobado": null
   },
   {
