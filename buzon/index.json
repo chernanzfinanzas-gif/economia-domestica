@@ -1,16 +1,16 @@
 {
-  "actualizado": "2026-12-15T02:35:55+01:00",
+  "actualizado": "2026-12-21T16:02:15+01:00",
   "ficheros": [
     {
       "clave": "agenda",
       "titulo": "Agenda confirmada (resultados y ex-dividend)",
       "archivo": "agenda.json",
-      "generadoEl": "2026-12-15T02:28:12+01:00",
+      "generadoEl": "2026-12-21T16:02:15+01:00",
       "destinoApp": [
         "calendario",
         "avisos"
       ],
-      "resumen": "49 resultados · 9 ex-dividend confirmados"
+      "resumen": "49 resultados · 10 ex-dividend confirmados"
     },
     {
       "clave": "radar",
