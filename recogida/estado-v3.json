@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T16:46",
+ "generado": "2026-12-21T17:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -205,18 +205,6 @@
    "comprobado": null
   },
   {
-   "id": "Pf50f427a",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "AMS",
-   "que": "Lector de Amadeus: deja vacía la deuda neta y toma el EBIT ajustado en vez del beneficio de explotación (9M se corrigió a mano)",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T16:52",
-   "como": "El lector común cogía el «EBIT ajustado» de la tabla porque el beneficio de explotación de Amadeus solo viene en el texto. Ahora, en Amadeus, descarta las líneas de EBIT ajustado/recurrente y lee el beneficio de explotación del texto: 2025-3M 478,5 → 461,8 y 2025-9M 1.470,6 → 1.419,6, que cuadran con el «año anterior» de los informes de 2026. Ficha rehecha. La deuda neta de los trimestres solo la leen los lectores de Gestamp e Iberdrola; en las demás el método no la usa en 1T/9M (va con el semestre y el año): no es un fallo de Amadeus.",
-   "comprobado": null
-  },
-  {
    "id": "P32e86d9a",
    "creado": "2026-11-06T14:02",
    "origen": "revisión-anual-6nov",
@@ -226,42 +214,6 @@
    "estado": "resuelto",
    "resuelto": "2026-11-08T20:03",
    "como": "8-nov: el dividendo del ejercicio ya no depende de nada hecho a la medida de Logista. lector_dpa_ejercicio.py lo lee en cualquier empresa: el calendario si está completo; si no, la frase del total o lo pagado + el complementario propuesto. Con Logista 2026 da 2,17 sin nada propio. El crédito a Imperial sigue siendo solo de Logista, porque solo existe allí.",
-   "comprobado": null
-  },
-  {
-   "id": "Pa150fcb4",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "LOG",
-   "que": "Perfil Corporativo de Logista: poner al día las tablas de gobernanza (autocartera, accionistas) con el informe de gobierno 2026; hoy solo lleva «Novedades del ejercicio 2026»",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T17:08",
-   "como": "Gobernanza 2026 (consejo, autocartera, participaciones, retribución) puesta en las piezas de fondo del dossier FY2026, marcada como cambio del año.",
-   "comprobado": null
-  },
-  {
-   "id": "P0b2a8e26",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "",
-   "que": "Enseñar en las tablas de los bloques todos los años desde 2016 (los cálculos siguen con los últimos 10); hoy solo la cuenta de resultados del dossier llega a 2016",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T17:27",
-   "como": "Ficha con todos los años desde 2016 (paso historico_bloques.py, solo para ver; los cálculos siguen con 10 años). Dossier con los 10 últimos. Falta que Carlos publique n-50-ficha.js con el .bat.",
-   "comprobado": null
-  },
-  {
-   "id": "Pdb6c26b0",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "LOG",
-   "que": "Al llegar el informe semestral de la CNMV (ya publicado), completar los 6 datos de 2026 que no traen las cuentas: autocartera, DPA pagado, fondos propios, otros gastos, resultado financiero y variación del circulante",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T17:08",
-   "como": "Los seis datos de Logista 2026 están en 2026.json (fondos propios, otros gastos, resultado financiero, circulante, DPA, autocartera). El circulante faltaba y cambió la decisión a ESPERAR (PO 37,65); corregido todo y añadida la comprobación de cifras clave antes de cualquier veredicto.",
    "comprobado": null
   },
   {
