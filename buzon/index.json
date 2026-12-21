@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T16:02:15+01:00",
+  "actualizado": "2026-12-21T16:13:46+01:00",
   "ficheros": [
     {
       "clave": "agenda",
@@ -27,7 +27,7 @@
       "clave": "vigia",
       "titulo": "Vigía de informes trimestrales",
       "archivo": "vigia.json",
-      "generadoEl": "2026-12-15T02:35:55+01:00",
+      "generadoEl": "2026-12-21T16:13:46+01:00",
       "destinoApp": [
         "avisos",
         "calendario"
