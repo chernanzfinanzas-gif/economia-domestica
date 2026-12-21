@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T18:39",
+ "generado": "2026-12-21T19:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -97,6 +97,37 @@
    ]
   },
   {
+   "carpeta": "ENG señales 2026-12-21",
+   "ticker": "ENG",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-12-21T17:58",
+   "semaforo": null,
+   "frase": "EXT · REAFIRMAR propuesta. Toca el riesgo dominante de la tesis («el marco 2027-2032 no compensa el vaciado de la base», PO bear 16,27 €) y el catalizador 1 (marco de la CNMC). Es una propuesta, no la resolución final, y la cifra del recort",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 21-12-2026: Cae un 7,0 % el 21-dic (cierre 17,66 €): la CNMC, en una propuesta de resolución en segundo trámite de audiencia, cambia el cálculo de la retribución del gas para 2027 y excluye los ahorros de 2015-2020 del incentivo de productividad; según la prensa, 29,74 M€ menos para Enagás Transporte (El Periódico de la Energía, Forbes, El Español, 21-dic). Enagás no ha comunicado nada a la CNMV.",
+     "desde": "2026-12-21",
+     "origen": "pase de novedades 21-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "REAFIRMAR",
+     "motivo": "Toca el riesgo dominante de la tesis («el marco 2027-2032 no compensa el vaciado de la base», PO bear 16,27 €) y el catalizador 1 (marco de la CNMC). Es una propuesta, no la resolución final, y la cifra del recorte solo está en prensa: no se puede rehacer la valoración sin documento. La decisión ya es ESPERAR; con 17,66 € cotiza un 4,7 % bajo el PO de 18,53 € y aún por encima de la banda de entrada (14,18-16,11 €). Los dos últimos semáforos son rojos por el marco regulatorio (S1-2026 y 9M-2026). Se mira de nuevo con la resolución definitiva de la CNMC o una comunicación de Enagás con la cifra. Propuesta de pase de novedades 21-12-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: ESPERAR",
+    "Cotización 17,72 € · PO bear 16,27 € · PO 18,53 € · PO bull 22,26 € · -4,4 % sobre el PO",
+    "Banda de entrada 14,18–16,11 € · stop 12,57 €",
+    "Semáforo de empresa: ROJO · revisado hasta 2026-9M",
+    "Tesis escrita el 2026-10-26 · valoración generada el 2026-11-20"
+   ]
+  },
+  {
    "carpeta": "FCC señales 2026-12-17",
    "ticker": "FCC",
    "periodos": [],
@@ -126,9 +157,40 @@
     "Semáforo de empresa: VERDE · revisado hasta 2026-9M",
     "Tesis escrita el 2026-11-19 · valoración generada el 2026-11-20"
    ]
+  },
+  {
+   "carpeta": "ROVI señales 2026-12-21",
+   "ticker": "ROVI",
+   "periodos": [],
+   "tipo": "senales",
+   "creada": "2026-12-21T17:58",
+   "semaforo": null,
+   "frase": "EXT · REAFIRMAR propuesta. Toca el catalizador 1 de la tesis («arranca el contrato de jeringas», disparador ventas del CDMO por encima de 323 M€), que queda debilitado: menos volumen comprometido. La empresa no da cifras y dice que el efect",
+   "senales": [
+    {
+     "senal": "EXT",
+     "motivo": "pase de novedades 21-12-2026: Rovi modifica el contrato de fabricación de jeringas precargadas con una farmacéutica global (el de abril de 2024): bajan los volúmenes anuales comprometidos y se libera en gran medida la reserva de capacidad; la empresa dice que el efecto económico es «sustancialmente neutro» (CNMV IP 3458, 21-dic 17:48).",
+     "desde": "2026-12-21",
+     "origen": "pase de novedades 21-12-2026"
+    }
+   ],
+   "propuesta": [
+    {
+     "senal": "EXT",
+     "decision": "REAFIRMAR",
+     "motivo": "Toca el catalizador 1 de la tesis («arranca el contrato de jeringas», disparador ventas del CDMO por encima de 323 M€), que queda debilitado: menos volumen comprometido. La empresa no da cifras y dice que el efecto es neutro, así que no hay dato con el que rehacer la valoración. La decisión ya es ESPERAR (PO 61,45 €, banda de entrada 49,94-53,43 €); el último semáforo es verde (9M-2026: ingresos +18,6 %). Al reescribir la tesis con las cuentas de 2026, revisar el catalizador 1 y el PO bull, que suponía ventas un 13,5 % más altas. Propuesta de pase de novedades 21-12-2026 (método v3)."
+    }
+   ],
+   "datos": [
+    "Decisión vigente de la tesis: ESPERAR",
+    "Cotización 63,75 € · PO bear 49,94 € · PO 61,45 € · PO bull 69,39 € · 3,7 % sobre el PO",
+    "Banda de entrada 49,94–53,43 € · stop 41,38 €",
+    "Semáforo de empresa: VERDE · revisado hasta 2026-9M",
+    "Tesis escrita el 2026-10-27 · valoración generada el 2026-11-20"
+   ]
   }
  ],
- "n_pendientes": 4,
+ "n_pendientes": 6,
  "ultima_subida": {
   "cuando": "2026-12-21T18:39",
   "ficheros": [
@@ -992,6 +1054,42 @@
    "ticker": "A3M",
    "que": "El aviso de caídas bruscas no descuenta los dividendos: Atresmedia salta como caída del 16,75 % el día que cotiza sin su dividendo extraordinario",
    "detalle": "A3M cierre 14-12-2026 5,27 €; ex-date 14-12 del dividendo a cuenta de 0,83 €/acción (0,16 ordinario + 0,67 por la venta de Fever; comunicación CNMV 43726 del 19-11). Descontado el dividendo, la variación es ≈ -3,6 %, por debajo del umbral del 6 %. caidas_bruscas.py no mira _dividendos.json ni _ajustes_precio.json (A3M no está en ninguno de los dos).",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "Pffb0dfd0",
+   "creado": "2026-12-21T18:56",
+   "origen": "cruce con la nube",
+   "ticker": "AENA",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (21/12/2026 18:37)",
+   "detalle": "nº 44178: Comunicación de Operación vinculada aprobada por el Consejo de Administración",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P5012d390",
+   "creado": "2026-12-21T18:56",
+   "origen": "cruce con la nube",
+   "ticker": "MCM",
+   "que": "La CNMV registró una comunicación que la recogida no ha bajado (21/12/2026 18:36)",
+   "detalle": "nº 44177: Adquisición de acciones propias",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P6b1cf4b4",
+   "creado": "2026-12-21T18:58",
+   "origen": "pase de novedades 21-12 18:55",
+   "ticker": "ENO",
+   "que": "El aviso de caídas bruscas no descuenta los dividendos: Elecnor sale con −12,6 % el día que cotiza sin dividendo",
+   "detalle": "21-dic-2026 es la fecha ex de 2,97028382 € (dividendo con cargo a reservas) + 0,09923809 € (a cuenta 2026) por acción (CNMV OIR 44091, 16-dic). Cierre 28,75 €; sin dividendo la caída real ronda el −3,6 %. Lo mismo pasó con A3M (−20,1 % por 0,83 €) en el informe semanal del 21-dic.",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
