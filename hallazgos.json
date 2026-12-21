@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-12-20",
+  "generadoEl": "2026-12-21",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
       "empresa": "Atresmedia",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -86,11 +86,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. El dividendo de 0,83 € (0,16 a cuenta + 0,67 extraordinario) cotiza sin derecho desde hoy, 14-dic, y se paga el 16-dic. Sigue dentro de su zona de compra. Cotiza a 6,330 €, dentro de su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Cotiza sin el dividendo de 0,83 € (ex 14-dic, pagado el 16-dic): baja un 20,1 % en la semana, en torno a −7 % si se suma el dividendo, y queda por debajo de su zona de compra. Cotiza a 5,060 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -117,7 +117,7 @@
     "ACS": {
       "empresa": "ACS",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "trimestral": "2026-07-29",
         "universo": "2026-12-20"
       },
@@ -145,7 +145,7 @@
     "AENA": {
       "empresa": "Aena",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -178,11 +178,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue cumplida la señal del escenario A (DORA III a +0,33 % anual), revisada el 2-nov con REAFIRMAR, y aplazado el Plan Estratégico 2027-2031 hasta que haya Gobierno. Cotiza a 28,62 €, un 74 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue cumplida la señal del escenario A (DORA III a +0,33 % anual), revisada el 2-nov con REAFIRMAR, y aplazado el Plan Estratégico 2027-2031 hasta que haya Gobierno. Cotiza a 27,92 €, un 70 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -194,7 +194,7 @@
     "AMS": {
       "empresa": "Amadeus",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -278,7 +278,7 @@
     "AZK": {
       "empresa": "Azkoyen",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -311,11 +311,11 @@
           "severidad": "alta",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Rojo de situación, no de negocio: el plazo de aceptación de la OPA de Ohmnia a 10,00 € terminó el 11-dic; el resultado aún no está en la lista de comunicaciones (Pte. Revisión). El viernes cerró a 9,84 €, por debajo del precio de la oferta. Revisión del 1-dic: REAFIRMAR. Cotiza a 9,84 € (precio intervenido por la OPA), con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Rojo · Rojo de situación, no de negocio: la OPA de Ohmnia a 10,00 € sale adelante con el 59,63 % del capital (CNMV OIR 44112, 17-dic); Ohmnia ya ha desembolsado y firmado su pacto de socios (OIR 44154, 18-dic) y entra un consejero dominical (OIR 44056). Revisión extraordinaria pendiente de decidir (REAFIRMAR). Cotiza a 9,62 € (precio intervenido por la OPA), con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -327,7 +327,7 @@
     "BKT": {
       "empresa": "Bankinter",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [],
@@ -338,7 +338,7 @@
     "CIE": {
       "empresa": "CIE",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -366,7 +366,7 @@
     "EBRO": {
       "empresa": "Ebro Foods",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "trimestral": "2026-08-23",
         "universo": "2026-12-20"
       },
@@ -397,11 +397,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV ni tramo arancelario nuevo. Sigue el deterioro de la pasta de los 9M (EBITDA-A −15,0 %). Cotiza a 17,80 €, un 25 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Propone un dividendo de 0,78 € con cargo a 2026, en tres pagos de 0,26 € (1-abr, 30-jun y 1-oct de 2027) (IP 3446, 16-dic). Sigue el deterioro de la pasta de los 9M (EBITDA-A −15,0 %). Cotiza a 17,88 €, un 25 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -421,7 +421,7 @@
     "ELE": {
       "empresa": "Endesa",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -491,7 +491,7 @@
     "ENG": {
       "empresa": "Enagas",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -571,11 +571,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; el dividendo a cuenta de 0,40 € se paga el 16-dic. Sigue abierta la deuda (~4,6x) y la financiación de Teréga. Cotiza a 19,04 €, un 3 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue abierta la deuda (~4,6x) y la financiación de Teréga. Cotiza a 18,99 €, un 2 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -602,7 +602,7 @@
     "FAE": {
       "empresa": "Faes Farma",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -645,7 +645,7 @@
     "FDR": {
       "empresa": "Fluidra",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -671,11 +671,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. El Euríbor 12M (3,298 %, 11-dic) sigue por encima del 3 % de su riesgo 5. Cotiza a 18,51 €, un 1 % sobre su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. El Euríbor 12M (3,348 %, 18-dic) sigue por encima del 3 % de su riesgo 5 y el BCE sube al 2,75 %. Cotiza a 18,52 €, un 1 % sobre su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -687,7 +687,7 @@
     "IBE": {
       "empresa": "Iberdrola",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -768,7 +768,7 @@
     "ITX": {
       "empresa": "Inditex",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [],
@@ -779,7 +779,7 @@
     "LOG": {
       "empresa": "Logista",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -837,7 +837,7 @@
     "MAP": {
       "empresa": "Mapfre",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -886,11 +886,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; baja un 4,2 %. Siguen abiertas las catástrofes de los 9M. Cotiza a 3,886 €, un 16 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; sube un 1,9 %. Siguen abiertas las catástrofes de los 9M. Cotiza a 3,958 €, un 18 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -910,7 +910,7 @@
     "MCM": {
       "empresa": "Miquel y Costas",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -944,11 +944,11 @@
           "severidad": "alta",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Rojo · Sin novedad de negocio tras los 9M (cuarto periodo seguido en rojo; REBAJA a MANTENER del 5-nov). Fija el importe definitivo del segundo dividendo a cuenta (OIR, 9-dic), ex 14-dic y pago 16-dic. El gas TTF baja a ≈76 €/MWh (9-dic). Cotiza a 9,720 €, por debajo de su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Rojo · Sin novedad de negocio tras los 9M (cuarto periodo seguido en rojo; REBAJA a MANTENER del 5-nov). Solo trámite (recompra). El gas TTF baja de 70 €/MWh. Cotiza a 9,800 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -968,7 +968,7 @@
     "NTGY": {
       "empresa": "Naturgy",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1030,7 +1030,7 @@
     "PRM": {
       "empresa": "Prim",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1092,21 +1092,6 @@
           }
         },
         {
-          "id": "coyuntura",
-          "tipo": "coyuntura",
-          "naturaleza": "estado",
-          "severidad": "alta",
-          "estado": "activa",
-          "exigeAccion": false,
-          "resumen": "Rojo · Semana sin comunicaciones a la CNMV. Sigue el segundo rojo de los 9M (EBITDA −18,5 %) con la decisión rebajada a REDUCIR el 2-dic (sin posición) y la fusión con Teyder aprobada. Cotiza a 11,90 €, un 5 % sobre el PO, con REDUCIR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
-          "resueltoEl": null,
-          "desenlace": null
-        },
-        {
           "id": "soc-otro-newpath",
           "abiertoEl": "2026-12-20",
           "estado": "activa",
@@ -1120,6 +1105,21 @@
           "fecha": "2026-12-18",
           "fuente": "CNMV IP 3456 (18-dic-2026)",
           "exigeAccion": false
+        },
+        {
+          "id": "coyuntura",
+          "tipo": "coyuntura",
+          "naturaleza": "estado",
+          "severidad": "alta",
+          "estado": "activa",
+          "exigeAccion": false,
+          "resumen": "Rojo · Negocia comprar la mayoría de Newpath Med (Bemed y Jemed, distribución de implantes de traumatología), sin acuerdo vinculante (CNMV IP 3456, 18-dic), y aprueba un dividendo a cuenta. Sigue el segundo rojo de los 9M (EBITDA −18,5 %) con la decisión rebajada a REDUCIR el 2-dic (sin posición). Cotiza a 12,05 €, un 6 % sobre el PO, con REDUCIR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
+          "resueltoEl": null,
+          "desenlace": null
         }
       ],
       "revisiones": [
@@ -1137,7 +1137,7 @@
     "RED": {
       "empresa": "Redeia",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1228,11 +1228,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. El expediente del apagón sigue sin resolución con cuantía (R5). Cotiza a 17,09 €, un 7 % sobre su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. El expediente del apagón sigue sin resolución con cuantía (R5). Cotiza a 16,94 €, un 6 % sobre su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1244,7 +1244,7 @@
     "REP": {
       "empresa": "Repsol",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1340,11 +1340,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Solo trámite (recompra). El Brent cae a 84,77 $ (11-dic, −7,5 % en la semana, mínimo desde agosto) y la acción baja un 8,3 %. El nuevo Gobierno puede cambiar el gravamen energético (R3). Siguen los 983 M€ de deterioros de los 9M. Cotiza a 26,37 €, un 21 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Solo trámite: recompra y retribución de enero de 2027 (0,56 €, ex 12-ene; OIR 44103). El Brent vuelve a ≈90 $ (18-dic, +6,2 % en la semana) y la acción sube un 3,4 %. Siguen los 983 M€ de deterioros de los 9M y el gravamen energético con el nuevo Gobierno (R3). Cotiza a 27,27 €, un 26 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1372,7 +1372,7 @@
       "empresa": "Banco Sabadell",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -1412,11 +1412,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; baja un 3,0 %. Sigue el CET1 del 13,1 %, a 10 pb del 13 % de su alarma (R3). Cotiza a 3,388 €, un 22 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue el CET1 del 13,1 %, a 10 pb del 13 % de su alarma (R3); según prensa (14-15 dic), un ciberataque a Redsys, la pasarela de pagos de la banca española, expuso datos de unas 500.000 tarjetas (hasta 3 millones según los bancos); sin comunicación del banco a la CNMV. Cotiza a 3,342 €, un 20 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1425,7 +1425,7 @@
     "SAN": {
       "empresa": "Santander",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1508,11 +1508,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Junta extraordinaria del canje de Brasil el 14/15-dic. El real pierde otro 0,8 % (EUR/BRL 6,2078 el 11-dic). Sigue el CET1 del 12,7 % bajo el 13 % (R6, una pata). Cotiza a 10,34 €, un 49 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Prevé superar los 15.000 M€ de beneficio ordinario en 2026 (≈14.500 M€ sin M&A, sobre el objetivo de ≥14.100 M€) con un CET1 del 12,8-13 % (OIR 44073), y su junta extraordinaria aprueba el canje de Santander Brasil (OIR 44077). El real recupera (EUR/BRL 6,1274 el 17-dic). Según prensa (14-15 dic), un ciberataque a Redsys, la pasarela de pagos de la banca española, expuso datos de unas 500.000 tarjetas (hasta 3 millones según los bancos); sin comunicación del banco a la CNMV (R8). Cotiza a 10,25 €, un 48 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1532,7 +1532,7 @@
     "TEF": {
       "empresa": "Telefónica",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1609,11 +1609,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue por debajo del stop (S1 y S2 revisadas el 23-nov: REAFIRMAR). El real pierde otro 0,8 % (EUR/BRL 6,2078 el 11-dic), un 6,4 % desde el 20-may, sin llegar al 10 % de la señal del riesgo 2. Cotiza a 3,471 €, por debajo del stop de 3,56 €, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Cierra la venta de Telefónica México (valor 450 M$, 100 M$ en efectivo; OIR 44106), recibe la decisión de la CMA sobre Netomnia y gana provisionalmente derechos de la Segunda División. Sube un 4,8 % y sale de debajo del stop (S1 y S2 revisadas el 23-nov: REAFIRMAR). El real recupera (EUR/BRL 6,1274 el 17-dic): el euro queda un 5,0 % sobre el 20-may, lejos del 10 % del riesgo 2. Cotiza a 3,637 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1659,7 +1659,7 @@
     "VID": {
       "empresa": "Vidrala",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1685,11 +1685,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · El gas sigue por encima de 50 €/MWh (TTF ≈76 €/MWh el 9-dic (ICE)). El real (EUR/BRL 6,2078) sigue por debajo de 6,5 (R7). Amortiza 1.101.244 acciones propias (reducción de capital, 10-dic) y sigue la recompra. Cotiza a 93,50 €, un 9 % sobre su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Paga un dividendo a cuenta (OIR 44139) y sigue la recompra. El gas baja de 70 €/MWh pero sigue por encima de 50 (R2). El real (EUR/BRL 6,1274) sigue por debajo de 6,5 (R7). Cotiza a 92,20 €, un 8 % sobre su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1701,7 +1701,7 @@
     "VIS": {
       "empresa": "Viscofan",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "trimestral": "2026-07-29",
         "universo": "2026-12-20"
       },
@@ -1747,11 +1747,11 @@
           "severidad": "alta",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Rojo · El negocio sigue igual (margen EBITDA del 3T 21,8 %, bajo el 22 % de R1). Semana sin comunicaciones a la CNMV. Cotiza a 52,90 €, un 14 % sobre su zona de compra, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Rojo · El negocio sigue igual (margen EBITDA del 3T 21,8 %, bajo el 22 % de R1). Dividendo flexible: el 38,983 % pide efectivo, a 1,434 € por acción (OIR 44064); inscritas la reducción y la ampliación de capital. Cotiza a 52,10 €, un 13 % sobre su zona de compra, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1778,7 +1778,7 @@
     "LDA": {
       "empresa": "Línea Directa",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [],
@@ -1789,7 +1789,7 @@
     "BBVA": {
       "empresa": "BBVA",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1816,11 +1816,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Solo trámite (recompra). Sigue el coste del riesgo del 1,44 %, a 6 pb de su alarma, y el juicio de Cenyt. Cotiza a 21,25 €, un 46 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Fija su capital tras la amortización (5.470.660.457 acciones, OIR 44101) y sigue la recompra; según prensa (14-15 dic), un ciberataque a Redsys, la pasarela de pagos de la banca española, expuso datos de unas 500.000 tarjetas (hasta 3 millones según los bancos); sin comunicación del banco a la CNMV. Sigue el coste del riesgo del 1,44 %, a 6 pb de su alarma. Cotiza a 20,91 €, un 43 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1832,7 +1832,7 @@
     "MRL": {
       "empresa": "Merlin Properties",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1880,11 +1880,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; baja un 4,0 %. Sigue el real decreto de centros de datos (20-nov) y, según prensa, Arasur 4 y 5 suspendidas; BIO-ARA 02 sigue para diciembre. Cotiza a 11,18 €, un 5 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Sigue el real decreto de centros de datos (20-nov) y, según prensa, Arasur 4 y 5 suspendidas. Cotiza a 11,17 €, un 5 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -1904,7 +1904,7 @@
     "CABK": {
       "empresa": "CaixaBank",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [],
@@ -1915,7 +1915,7 @@
     "ART": {
       "empresa": "Arteche",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1943,7 +1943,7 @@
     "GEST": {
       "empresa": "Gestamp",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -1982,7 +1982,7 @@
     "ROVI": {
       "empresa": "Rovi",
       "cobertura": {
-        "semanal": "2026-12-14",
+        "semanal": "2026-12-21",
         "universo": "2026-12-20"
       },
       "hallazgos": [
@@ -2052,7 +2052,7 @@
       "empresa": "Acciona Energía",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2078,21 +2078,6 @@
           "precioIntervenidoDesde": null
         },
         {
-          "id": "coyuntura",
-          "tipo": "coyuntura",
-          "naturaleza": "estado",
-          "severidad": "media",
-          "estado": "activa",
-          "exigeAccion": false,
-          "resumen": "Ámbar · Su último periodo (S1) salió en ámbar. Semana sin comunicaciones a la CNMV; baja un 3,2 %. Según prensa (11-dic), sale del IBEX 35 y entra Técnicas Reunidas. Cotiza a 19,99 €, un 14 % sobre su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
-          "resueltoEl": null,
-          "desenlace": null
-        },
-        {
           "id": "soc-otro-fusion-ana",
           "abiertoEl": "2026-12-20",
           "estado": "activa",
@@ -2109,6 +2094,21 @@
           "precioIntervenido": "canje-con-ecuacion-fija",
           "precioIntervenidoPorque": "Proyecto de fusión con canje fijo de 0,1067 acciones de Acciona por acción de Acciona Energía (IP 3451): su cotización pasa a seguir a la de Acciona.",
           "precioIntervenidoDesde": "2026-12-17"
+        },
+        {
+          "id": "coyuntura",
+          "tipo": "coyuntura",
+          "naturaleza": "estado",
+          "severidad": "media",
+          "estado": "activa",
+          "exigeAccion": false,
+          "resumen": "Ámbar · Acciona la absorberá: 0,1067 acciones de Acciona por cada acción, sin efectivo, juntas en abril de 2027 (CNMV IP 3451 y 3454, 17-dic); su precio queda ligado al de Acciona por la ecuación de canje (180,40 € × 0,1067 = 19,25 €; cotiza a 19,01 €, un 1,2 % por debajo). Revisión extraordinaria pendiente de decidir (AJUSTA PO). Baja un 4,9 %. Cotiza a 19,01 € (precio ligado al canje con Acciona), con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
+          "resueltoEl": null,
+          "desenlace": null
         }
       ]
     },
@@ -2293,7 +2293,7 @@
       "empresa": "Meliá Hotels",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2319,11 +2319,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Su último periodo (9M) salió en ámbar. Semana sin comunicaciones a la CNMV. Cotiza a 12,00 €, un 25 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Su último periodo (9M) salió en ámbar. Semana sin comunicaciones a la CNMV; baja un 4,2 %. Cotiza a 11,49 €, un 20 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2384,7 +2384,7 @@
       "empresa": "Cevasa",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2410,11 +2410,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Sube un 14,1 % en la semana sin comunicación a la CNMV (valor poco líquido; causa Pte. Revisión). El Euríbor 12M baja a 3,298 % (11-dic), a 20 pb del 3,5 % de su alarma de deuda variable (R3). Cotiza a 9,700 €, un 7 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; baja un 5,2 % tras subir un 14,1 % la anterior (valor poco líquido). El Euríbor 12M sube a 3,348 % (18-dic), a 15 pb del 3,5 % de su alarma de deuda variable (R3), con el BCE subiendo al 2,75 %. Cotiza a 9,200 €, un 2 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2424,7 +2424,7 @@
       "empresa": "Renta 4 Banco",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -2435,7 +2435,7 @@
       "empresa": "Sacyr",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -2443,7 +2443,7 @@
       "empresa": "FCC",
       "cobertura": {
         "universo": "2026-12-06",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2463,6 +2463,21 @@
           "precioIntervenido": null,
           "precioIntervenidoPorque": "FCC es la que vende un activo; no hay oferta sobre FCC.",
           "precioIntervenidoDesde": null
+        },
+        {
+          "id": "coyuntura",
+          "tipo": "coyuntura",
+          "naturaleza": "estado",
+          "severidad": "media",
+          "estado": "activa",
+          "exigeAccion": false,
+          "resumen": "Ámbar · Propone a una junta extraordinaria vender el 51 % de Aqualia a IFM por 2.900 M€ en efectivo, que además asume el préstamo de 806,5 M€ (CNMV IP 3448, 17-dic): sale del agua, el 17 % de las ventas y el 29 % del EBITDA de 2025. Revisión extraordinaria pendiente de decidir (AJUSTA PO). Cotiza a 10,82 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
+          "resueltoEl": null,
+          "desenlace": null
         }
       ]
     },
@@ -2470,7 +2485,7 @@
       "empresa": "Unicaja",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2504,7 +2519,7 @@
       "empresa": "Acciona",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2526,21 +2541,6 @@
           "precioIntervenidoDesde": null
         },
         {
-          "id": "coyuntura",
-          "tipo": "coyuntura",
-          "naturaleza": "estado",
-          "severidad": "media",
-          "estado": "activa",
-          "exigeAccion": false,
-          "resumen": "Ámbar · Su último periodo (S1) salió en ámbar. Semana sin comunicaciones a la CNMV. Filiales en bolsa: con Nordex a 38,10 € y Acciona Energía a 19,99 € (11-dic) el PO pasaría de 218,58 a 220,47 € (+0,9 %), sin cambio de decisión. Cotiza a 190,30 €, un 0 % sobre su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
-          "resueltoEl": null,
-          "desenlace": null
-        },
-        {
           "id": "soc-otro-fusion-ane",
           "abiertoEl": "2026-12-20",
           "estado": "activa",
@@ -2557,6 +2557,21 @@
           "precioIntervenido": null,
           "precioIntervenidoPorque": "Acciona es la sociedad absorbente; su cotización sigue siendo propia.",
           "precioIntervenidoDesde": null
+        },
+        {
+          "id": "coyuntura",
+          "tipo": "coyuntura",
+          "naturaleza": "estado",
+          "severidad": "media",
+          "estado": "activa",
+          "exigeAccion": false,
+          "resumen": "Ámbar · Aprueba el proyecto común de fusión por absorción de Acciona Energía: 0,1067 acciones de Acciona por cada acción de la filial, juntas en abril de 2027 (CNMV IP 3450, 17-dic). Revisión extraordinaria pendiente de decidir (AJUSTA PO). Baja un 5,2 %. Filiales en bolsa: con Nordex a 39,22 € y Acciona Energía a 19,01 € (18-dic) el PO pasaría de 218,58 a 217,74 € (−0,4 %), sin cambio de decisión. Cotiza a 180,40 €, dentro de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
+          "resueltoEl": null,
+          "desenlace": null
         }
       ]
     },
@@ -2564,7 +2579,7 @@
       "empresa": "Acerinox",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -2575,7 +2590,7 @@
       "empresa": "Airbus",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -2583,7 +2598,7 @@
       "empresa": "Ferrovial",
       "cobertura": {
         "universo": "2026-12-06",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2600,6 +2615,21 @@
           "fecha": "2026-12-16",
           "fuente": "CNMV IP 3447 (16-dic-2026), visto en la recogida de la nube",
           "exigeAccion": false
+        },
+        {
+          "id": "coyuntura",
+          "tipo": "coyuntura",
+          "naturaleza": "estado",
+          "severidad": "media",
+          "estado": "activa",
+          "exigeAccion": false,
+          "resumen": "Ámbar · Comunica un deterioro preliminar de unos 330 M€ (27 % del valor en libros) de su inversión en la New Terminal One del JFK por menos tráfico, sin efecto en caja (CNMV IP 3447, 16-dic; la cifra, según prensa: el documento no está en la Biblioteca). La señal del riesgo 5 (retraso sobre marzo de 2027 o más capital) no consta cumplida; su PO valora el JFK a coste (976 M€) y el deterioro equivale a unos 0,4 € por acción (≈1 % del PO, cálculo sobre la suma de partes). Filiales en bolsa: PO 37,04 → 37,08 € (+0,1 %). Cotiza a 56,02 €, un 51 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
+          "resueltoEl": null,
+          "desenlace": null
         }
       ]
     },
@@ -2607,7 +2637,7 @@
       "empresa": "ArcelorMittal",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -2615,7 +2645,7 @@
       "empresa": "Indra",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2640,11 +2670,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Solo trámite (recompra). Sigue el aviso por las diligencias de Anticorrupción y la presidencia con el nuevo Gobierno. Cotiza a 67,38 €, un 237 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Solo trámite (recompra). Sigue el aviso por las diligencias de Anticorrupción y la presidencia con el nuevo Gobierno. Cotiza a 67,52 €, un 238 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2678,7 +2708,7 @@
       "empresa": "Inmobiliaria Colonial",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2688,11 +2718,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; sigue por debajo del stop (S1 revisada el 13-nov: REAFIRMAR, sin posición). Cotiza a 4,970 €, por debajo del stop de 5,95 €, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; sigue por debajo del stop (S1 revisada el 13-nov: REAFIRMAR, sin posición). Cotiza a 5,000 €, por debajo del stop de 5,95 €, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2709,7 +2739,7 @@
       "empresa": "Puig",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2737,11 +2767,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. La compra de Artessence (~1.200 M€) cumplió la señal del riesgo 7 y su revisión se decidió el 1-dic: REAFIRMAR. Cotiza a 22,32 €, un 18 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Convoca para el 20-ene-2027 la junta extraordinaria que debe autorizar la compra de Artessence (OIR 44059 y 44062). Esa compra (~1.200 M€) cumplió la señal del riesgo 7 y se revisó el 1-dic: REAFIRMAR. Cotiza a 21,90 €, un 16 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2758,7 +2788,7 @@
       "empresa": "Elecnor",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2786,7 +2816,7 @@
       "empresa": "CAF",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -2801,7 +2831,7 @@
       "empresa": "Neinor Homes",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2811,11 +2841,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; sigue en trámite su OPA de exclusión sobre AEDAS a 24 €. El Euríbor 12M (3,298 %) sigue por encima del 3 % de su riesgo 2. Cotiza a 20,08 €, un 20 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; sigue en trámite su OPA de exclusión sobre AEDAS a 24 €. El Euríbor 12M (3,348 %) sigue por encima del 3 % de su riesgo 2. Cotiza a 19,73 €, un 18 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2846,7 +2876,7 @@
       "empresa": "PharmaMar",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2856,11 +2886,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Baja un 9,2 % en la semana sin comunicación a la CNMV ni noticia localizada; la causa, Pte. Revisión. Sigue dentro de su zona de compra con MANTENER. Cotiza a 54,60 €, dentro de su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; vuelve a bajar un 4,5 % (−9,2 % la semana anterior) sin noticia localizada: causa Pte. Revisión. Sigue dentro de su zona de compra con MANTENER. Cotiza a 52,15 €, dentro de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -2870,7 +2900,7 @@
       "empresa": "Prosegur",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -2943,7 +2973,7 @@
       "empresa": "Alantra Partners",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -2953,11 +2983,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Su último periodo (9M) salió en ámbar. Cierra la venta de toda su participación en Access Capital Partners (OIR 43965, 9-dic): desinversión ya anunciada. Cotiza a 8,980 €, un 13 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Su último periodo (9M) salió en ámbar. Semana sin comunicaciones a la CNMV. Cotiza a 9,040 €, un 14 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -3004,7 +3034,7 @@
       "empresa": "Nicolás Correa",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -3014,11 +3044,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Su último semestre (S1) salió en rojo (EBITDA −11,4 %) y está revisado (REAFIRMAR, 9-nov). Cotiza a 9,760 €, un 9 % sobre su zona de compra, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Su último semestre (S1) salió en rojo (EBITDA −11,4 %) y está revisado (REAFIRMAR, 9-nov). Cotiza a 9,680 €, un 8 % sobre su zona de compra, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -3056,7 +3086,7 @@
       "empresa": "Coca-Cola Europacific",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -3090,7 +3120,7 @@
       "empresa": "Iberpapel",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -3100,11 +3130,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV. Su último periodo (9M) salió en rojo y sigue por debajo de su zona de compra con MANTENER. Cotiza a 17,00 €, por debajo de su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Semana sin comunicaciones a la CNMV; baja un 4,7 %. Su último periodo (9M) salió en rojo. Cotiza a 16,20 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -3301,31 +3331,15 @@
       "empresa": "Prosegur Cash",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
-      "hallazgos": [
-        {
-          "id": "coyuntura",
-          "tipo": "coyuntura",
-          "naturaleza": "estado",
-          "severidad": "media",
-          "estado": "activa",
-          "exigeAccion": false,
-          "resumen": "Ámbar · Baja un 7,7 % en la semana sin comunicación a la CNMV; la causa, Pte. Revisión. Cotiza aún sobre su zona de compra. Cotiza a 0,611 €, un 8 % sobre su zona de compra, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
-          "resueltoEl": null,
-          "desenlace": null
-        }
-      ]
+      "hallazgos": []
     },
     "IMC": {
       "empresa": "Inmocemento",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -3371,7 +3385,7 @@
       "empresa": "Clínica Baviera",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": []
     },
@@ -3432,7 +3446,7 @@
       "empresa": "eDreams Odigeo",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -3442,11 +3456,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Solo trámite (recompra). Su semáforo de empresa sigue en ámbar; sube un 7,8 % (causa Pte. Revisión) y sigue por debajo de su zona de compra con MANTENER. Cotiza a 4,490 €, por debajo de su zona de compra, con MANTENER.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Solo trámite (recompra). Su semáforo de empresa sigue en ámbar y sigue por debajo de su zona de compra con MANTENER. Cotiza a 4,515 €, por debajo de su zona de compra, con MANTENER.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -3547,7 +3561,7 @@
       "empresa": "IAG",
       "cobertura": {
         "universo": "2026-12-20",
-        "semanal": "2026-12-14"
+        "semanal": "2026-12-21"
       },
       "hallazgos": [
         {
@@ -3557,11 +3571,11 @@
           "severidad": "media",
           "estado": "activa",
           "exigeAccion": false,
-          "resumen": "Ámbar · Su último periodo (9M) salió en rojo. Fallece el consejero dominical Bruno Matheu (8-dic) y sigue la recompra. El crudo cae un 7,5 % en la semana (alivio en combustible); sube un 3,9 %. Sin posición. Cotiza a 5,626 €, un 58 % sobre el PO, con ESPERAR.",
-          "origen": "informe-semanal 2026-12-14",
-          "fecha": "2026-12-14",
-          "abiertoEl": "2026-12-14",
-          "vigenteHasta": "2026-12-19",
+          "resumen": "Ámbar · Su último periodo (9M) salió en rojo. Solo trámite (recompra). El crudo vuelve a subir (Brent ≈90 $ el 18-dic (+6,2 % en la semana)); baja un 3,0 %. Sin posición. Cotiza a 5,456 €, un 54 % sobre el PO, con ESPERAR.",
+          "origen": "informe-semanal 2026-12-21",
+          "fecha": "2026-12-21",
+          "abiertoEl": "2026-12-21",
+          "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
         }
@@ -3810,11 +3824,11 @@
     }
   },
   "resumen": {
-    "empresasConHallazgo": 62,
-    "hallazgosActivos": 81,
+    "empresasConHallazgo": 61,
+    "hallazgosActivos": 82,
     "porTipo": {
       "sancion": 4,
-      "coyuntura": 33,
+      "coyuntura": 34,
       "otro": 35,
       "opa": 4,
       "litigio": 5
@@ -3822,7 +3836,7 @@
     "exigenAccion": 0,
     "conPlazoVencido": 0,
     "situacionesAbiertas": 43,
-    "hechosCaducadosHoy": 2
+    "hechosCaducadosHoy": 0
   },
   "reproyectadoEl": "2026-09-26"
 }

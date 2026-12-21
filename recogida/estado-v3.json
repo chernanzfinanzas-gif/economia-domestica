@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-20T23:45",
+ "generado": "2026-12-21T08:38",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -130,9 +130,20 @@
  ],
  "n_pendientes": 4,
  "ultima_subida": {
-  "cuando": "2026-12-20T23:45",
+  "cuando": "2026-12-21T08:38",
   "ficheros": [
-   "hallazgos.json"
+   "hallazgos.json",
+   "informes-semanales/Informe Semanal de Cartera - 2026-12-21.pdf",
+   "macro.json",
+   "recogida/publicaciones/BKY.json",
+   "recogida/publicaciones/CABK.json",
+   "recogida/publicaciones/LLN.json",
+   "recogida/publicaciones/NXT.json",
+   "recogida/publicaciones/SAB.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-11.json",
+   "recogida/publicaciones/dias/2026-12.json",
+   "_indice.json"
   ]
  },
  "rechazos": [],
@@ -145,6 +156,15 @@
    "url": "https://www.cnmv.es/portal/otra-informacion-regulada-corporativa/lealtad-libro-registro.aspx?Nif=A28249977",
    "motivo": "el fichero de dentro no es el de este aviso: es un documento de la propia CNMV, no de la empresa",
    "desde": "2026-11-14"
+  },
+  {
+   "clase": "falta",
+   "ticker": "EZE",
+   "empresa": "Ezentis",
+   "que": "documento de resultados (comunicado a la CNMV: Actualización del capital social, número de acciones y derechos de voto como resultado de )",
+   "carpeta": "Resultados",
+   "desde": "2026-12-17",
+   "dias": 4
   }
  ],
  "pendientes_sistema": [

@@ -1,43 +1,46 @@
 {
  "schemaVersion": 1,
- "generadoEl": "2026-12-14",
+ "generadoEl": "2026-12-21",
  "fuente": "informe-semanal-cartera",
- "nota": "Informe semanal del 14-dic-2026: refresca 7 de 18 (Euríbor 12M y 3M, bono 10A, prima de riesgo, Fed, gas TTF y EUR/BRL). No se refrescan (conservan valor y fecha): bce_deposito (reunión el 17-dic), bund_10a (sin dato directo), pool_omie, ipc (el definitivo de noviembre aún no localizado), pib, ventas_minoristas, wacc_cnmc, hipoteca_30a_us, afiliacion, consumo_discrecional y consumo_defensivo.",
+ "nota": "Informe semanal del 21-dic-2026: refresca 8 de 18 (BCE, Euríbor 12M y 3M, bono 10A, prima de riesgo, gas TTF, IPC definitivo de noviembre y EUR/BRL). No se refrescan (conservan valor y fecha): bund_10a, wacc_cnmc, pool_omie, pib, ventas_minoristas, consumo_discrecional, consumo_defensivo, fed (sin reunión), hipoteca_30a_us y afiliacion.",
  "ind": {
   "bce_deposito": {
    "n": "BCE · facilidad de depósito",
    "grupo": "tipos",
-   "v": 2.5,
+   "v": 2.75,
    "u": "%",
-   "f": "2026-10-29",
+   "f": "2026-12-17",
    "src": "ecb.europa.eu",
-   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+   "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mp261217.pdf",
    "slider": "TIPOS",
-   "nota": "29-oct: mantiene los tres tipos (depósito 2,50 %, MRO 2,65 %, marginal 2,90 %); «los precios de la energía siguen subiendo y suponen riesgos al alza para la inflación»; sin compromiso de senda, reunión a reunión"
+   "nota": "17-dic: sube los tres tipos 25 pb (depósito 2,75 %, MRO 2,90 %, marginal 3,15 %), efectivos el 23-dic; tercera subida del año por el choque energético; reunión a reunión",
+   "d": 25,
+   "dU": "pb",
+   "dPer": "reunión"
   },
   "euribor_12m": {
    "n": "Euríbor 12M",
    "grupo": "tipos",
-   "v": 3.298,
+   "v": 3.348,
    "u": "%",
-   "f": "2026-12-11",
+   "f": "2026-12-18",
    "src": "euribor.com.es",
-   "url": "https://www.euribor.com.es/dia/2026-12-11/",
-   "nota": "11-dic (EMMI); media de diciembre 3,317 %",
-   "d": -6.1,
+   "url": "https://www.euribor.com.es/dia/2026-12-18/",
+   "nota": "18-dic (EMMI); media de diciembre 3,318 %",
+   "d": 5.0,
    "dU": "pb",
    "dPer": "semana"
   },
   "euribor_3m": {
    "n": "Euríbor 3M",
    "grupo": "tipos",
-   "v": 2.843,
+   "v": 2.931,
    "u": "%",
-   "f": "2026-12-11",
+   "f": "2026-12-18",
    "src": "euribor.com.es",
-   "url": "https://www.euribor.com.es/dia/2026-12-11/?plazo=3m",
-   "nota": "11-dic (EMMI)",
-   "d": 9.8,
+   "url": "https://www.euribor.com.es/dia/2026-12-18/",
+   "nota": "18-dic (EMMI)",
+   "d": 8.8,
    "dU": "pb",
    "dPer": "semana"
   },
@@ -45,11 +48,11 @@
    "n": "Bono 10A España",
    "grupo": "tipos",
    "u": "%",
-   "v": 3.67,
-   "f": "2026-12-11",
-   "src": "democrata.es",
-   "url": "https://www.democrata.es/en/economy/the-ibex-35-falls-2-18-over-the-week-and-maintains-the-level-of-19-000-points/",
-   "nota": "cierre del 11-dic según la crónica de mercado (fuente secundaria); 3,688 % el 10-dic"
+   "v": 3.719,
+   "f": "2026-12-18",
+   "src": "articulo14.es",
+   "url": "https://www.articulo14.es/economia/ibex-semana-19000-puntos-20261218.html",
+   "nota": "cierre del 18-dic según la crónica de mercado (fuente secundaria); 3,729 % el 17-dic"
   },
   "bund_10a": {
    "n": "Bund 10A Alemania",
@@ -69,12 +72,12 @@
    "grupo": "tipos",
    "u": "pb",
    "slider": "CRED",
-   "v": 54.5,
-   "sliderV": 0.545,
-   "f": "2026-12-11",
-   "src": "democrata.es",
-   "url": "https://www.democrata.es/en/economy/the-ibex-35-falls-2-18-over-the-week-and-maintains-the-level-of-19-000-points/",
-   "nota": "54,5 pb al cierre del 11-dic según la crónica de mercado (fuente secundaria)"
+   "v": 54.0,
+   "sliderV": 0.54,
+   "f": "2026-12-18",
+   "src": "articulo14.es",
+   "url": "https://www.articulo14.es/economia/ibex-semana-19000-puntos-20261218.html",
+   "nota": "54,04 pb al cierre del 18-dic según la crónica de mercado (fuente secundaria)"
   },
   "wacc_cnmc": {
    "v": 6.58,
@@ -93,12 +96,12 @@
    "grupo": "energia",
    "u": "€/MWh",
    "slider": "GAS",
-   "v": 76.02,
-   "f": "2026-12-09",
-   "src": "euribor.com.es",
-   "url": "https://www.euribor.com.es/precio-gas/",
-   "nota": "ICE TTF, 9-dic 12:52, −4,31 % en la sesión; ≈79,1 el 4-dic",
-   "d": -3.9,
+   "v": 68.9,
+   "f": "2026-12-16",
+   "src": "oenergetice.cz",
+   "url": "https://oenergetice.cz/en/commodity-markets/gas-prices-in-europe-have-fallen-by-a-third-but-storage-levels-remain-low",
+   "nota": "16-dic antes de las 10:00 CET, contrato de enero en el TTF (ČTK); por debajo de 69 por primera vez desde septiembre; sin cierre del 18-dic",
+   "d": -9.4,
    "dU": "%",
    "dPer": "semana"
   },
@@ -117,11 +120,11 @@
    "grupo": "inflacion",
    "u": "% i.a.",
    "caduca": 45,
-   "v": 4.1,
+   "v": 4.0,
    "f": "2026-11-01",
    "src": "ine.es",
-   "url": "https://www.ine.es/dyngs/Prensa/adIPC1126.htm",
-   "nota": "noviembre ADELANTADO (27-nov): 4,1 % (4,9 % en octubre); −0,6 % mensual; subyacente 2,6 %; baja por los carburantes"
+   "url": "https://www.ine.es/dyngs/Prensa/IPC1126.htm",
+   "nota": "noviembre, dato definitivo (INE 15-dic): 4,0 % (adelantado 4,1 %); subyacente 2,6 %"
   },
   "pib": {
    "n": "PIB España",
@@ -173,11 +176,11 @@
   "eur_brl": {
    "n": "EUR/BRL",
    "grupo": "divisas",
-   "v": 6.2078,
-   "f": "2026-12-11",
+   "v": 6.1274,
+   "f": "2026-12-17",
    "src": "ecb.europa.eu",
-   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
-   "nota": "referencia BCE del 11-dic; +0,8 % en la semana (6,1604 el 4-dic); +6,4 % desde el 20-may (5,8347)"
+   "url": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-A-2026-26570.pdf",
+   "nota": "cambio de referencia del BCE del 17-dic (publicado en el BOE del 18-dic)"
   },
   "fed": {
    "n": "Fed · tipo oficial",
@@ -216,36 +219,36 @@
   }
  },
  "lectura": {
-  "titulo": "Coyuntura Macro a 14/12/2026",
-  "generadoEl": "2026-12-14",
+  "titulo": "Coyuntura Macro a 21/12/2026",
+  "generadoEl": "2026-12-21",
   "fuente": "informe-semanal-cartera",
-  "refrescados": 7,
+  "refrescados": 8,
   "total": 18,
   "nota": "Sólo comenta lo que este pase ha refrescado. Explica a quién afecta y a quién beneficia; no recomienda ninguna acción sobre la cartera.",
   "puntos": [
    {
-    "t": "La Fed vuelve a subir tipos",
-    "txt": "El 9-dic sube 25 pb, al 4,00–4,25 %, por unanimidad, y la mediana de sus miembros prevé dos subidas más en 2027. Es la segunda subida del año.",
-    "beneficia": "a nadie de la cartera de forma directa",
-    "perjudica": "a las empresas con deuda o negocio en EE. UU. y a las bolsas en general (ACS, Ferrovial)"
+    "t": "El BCE sube tipos al 2,75 %",
+    "txt": "El 17-dic sube sus tres tipos 25 pb (depósito 2,75 %, efectivo el 23-dic), la tercera subida del año por el choque energético. El Euríbor 12M repunta a 3,348 % (18-dic, +5 pb en la semana) y el 3M a 2,931 %.",
+    "beneficia": "al margen de intereses de los bancos",
+    "perjudica": "a las hipotecas variables y a las empresas con deuda variable (Cevasa, Neinor, Fluidra)"
    },
    {
-    "t": "El petróleo cae a mínimos desde agosto",
-    "txt": "El Brent cierra el 11-dic en 84,77 $ (−6 % en el día, −7,5 % en la semana) por las expectativas de fin de la guerra con Irán; el gas TTF baja a unos 76 €/MWh (9-dic).",
-    "beneficia": "a los consumidores de energía y combustible (IAG, Vidrala, Viscofan, Miquel y Costas)",
-    "perjudica": "a las petroleras (Repsol cae un 8,3 % en la semana)"
+    "t": "El gas baja de 70 €/MWh",
+    "txt": "El TTF de enero cae a unos 68,9 €/MWh el 16-dic, el nivel más bajo desde septiembre (≈76 el 9-dic).",
+    "beneficia": "a los grandes consumidores de gas (Vidrala, Viscofan, Miquel y Costas)",
+    "perjudica": "a nadie de la cartera de forma directa"
    },
    {
-    "t": "Euríbor 12M a la baja, bono español estable",
-    "txt": "El Euríbor 12M cierra el 11-dic en 3,298 % (−6 pb en la semana) y el 3M sube a 2,843 %. El bono a 10 años español queda en 3,670 % y la prima de riesgo en 54,5 pb, a la espera del BCE del 17-dic.",
-    "beneficia": "a las hipotecas variables y a las empresas con deuda variable (Cevasa, Neinor, Fluidra)",
-    "perjudica": "ligeramente al margen de los bancos"
+    "t": "La inflación de noviembre, en el 4,0 %",
+    "txt": "El INE confirma el 15-dic un IPC del 4,0 % en noviembre (una décima menos que el adelantado; 4,9 % en octubre), con la subyacente en el 2,6 %.",
+    "beneficia": "al consumo, si la bajada sigue",
+    "perjudica": "a nadie de la cartera de forma directa"
    },
    {
-    "t": "El real se debilita un poco más",
-    "txt": "El EUR/BRL del BCE sube a 6,2078 (11-dic), +0,8 % en la semana y +6,4 % desde el 20-may, aún lejos del 10 % de las señales.",
-    "beneficia": "a nadie de la cartera de forma directa",
-    "perjudica": "a las empresas con negocio en Brasil (Telefónica, Arteche, Santander, Vidrala)"
+    "t": "El real se recupera",
+    "txt": "El EUR/BRL del BCE baja a 6,1274 (17-dic), −1,3 % en la semana; el euro queda un 5,0 % por encima del 20-may, lejos del 10 % de las señales. Bono español a 10 años en 3,719 % y prima de riesgo en 54 pb (18-dic).",
+    "beneficia": "a las empresas con negocio en Brasil (Telefónica, Arteche, Santander, Vidrala)",
+    "perjudica": "a nadie de la cartera de forma directa"
    }
   ]
  }
