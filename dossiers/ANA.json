@@ -4,22 +4,22 @@
  "versionV3": "bloque9-v3 · 12-nov-2026 (reguladas: corte en BBB · veto por desacuerdo entre DCF y múltiplos)",
  "ticker": "ANA",
  "empresa": "Acciona, S.A.",
- "fecha": "2026-11-20",
- "revisadoEl": "2026-11-20",
+ "fecha": "2026-12-21",
+ "revisadoEl": "2026-12-21",
  "rating": "BB",
  "score": 46.3,
  "decision": "MANTENER",
  "metodoValoracion": "Síntesis ponderada (método v3): sotp 100 % · flujo base del DCF: owner earnings",
- "poBear": 172.32,
- "poBase": 218.58,
- "poBull": 289.95,
- "entMin": 172.32,
- "entMax": 190.07,
- "stop": 133.61,
+ "poBear": 173.02,
+ "poBase": 216.8,
+ "poBull": 244.31,
+ "entMin": 173.02,
+ "entMax": 188.52,
+ "stop": 134.57,
  "dpaPrevisto": 5.748,
  "moat": "38,2 sobre 100 · SIN MOAT CLARO. Sin ajuste: negocios con escala pero en mercados competidos",
  "catalizadores": [
-  "Venta de parte de Acciona Energía: Acciona pidió ofertas en junio de 2026 y la prensa habla de un mínimo de 28-30 € por acción frente a 19,37 € hoy. Vender a ese precio revalorizaría el 91 % en unos 2.500 M€. Se modela como 320 M€ de EBITDA a 8 veces. (12 meses)",
+  "Venta de parte de Acciona Energía (descartada por la fusión): Acciona pidió ofertas en junio de 2026 y la prensa hablaba de 28-30 € por acción. El 17-dic-2026 Acciona decidió lo contrario: absorber Acciona Energía entera por canje (0,1067 acciones de Acciona, unos 19,63 € por acción). Queda fuera del escenario bueno; se conserva la receta de antes (320 M€ de EBITDA a 8 veces) solo como referencia. (12 meses)",
   "Nordex en su nueva rentabilidad: Nordex sube su guía de margen EBITDA de 2026 al 11,5-12,5 % (8,4 % en 2025): unos 250 M€ más de EBITDA, de los que el 47 % es de Acciona. Se toma como 120 M€. (12 meses)",
   "Agua y concesiones: El EBITDA de agua creció un 50 % en 2025 y la cartera de proyectos concesionales supera los 141.000 M€. Se toma como 100 M€ más de EBITDA. (24 meses)"
  ],
@@ -33,9 +33,9 @@
   "Accionistas de control (Media): La familia Entrecanales tiene el 55,85 % en dos sociedades (29,02 % y 26,83 %); su pacto de adquisición preferente venció el 14-jul-2026 y una de las ramas ha vendido parte. Ventas de la familia presionarían la cotización. Suave: −3 %. Duro: −8 %.",
   "Descuento de holding (Media): La suma de partes ya aplica un 10 %; los grupos con filiales cotizadas suelen cotizar con descuentos mayores. Suave: −10 %. Duro: −20 %."
  ],
- "bull": "289,95 € — escenario optimista: ",
- "bear": "172,32 € — escenario pesimista: ",
- "resumen": "MANTENER. A 191,50 € el precio está un 14 % por debajo del PO y justo por encima de la zona de compra (172,32-190,07 €), y además Acciona no pasa los filtros de calidad del método para comprar: rating BB (46,3; pide A) y moat de 38,2 (pide 45). Es un grupo de buenos activos (renovables, agua, concesiones, construcción y Nordex) con mucha deuda y que invierte más de lo que genera: el dividendo (5,75 €, un 3 %) lo pagan las ventas de parques. Para quien la tenga, el precio no pide vender; para comprar falta calidad. El escenario bueno (289,95 €) es vender parte de Acciona Energía a 28-30 € por acción, como dice la prensa; el stop de tesis está en 133,61 €.",
+ "bull": "244,31 € — escenario optimista: ",
+ "bear": "173,02 € — escenario pesimista: ",
+ "resumen": "MANTENER con la cotización de 181,30 € (2026-12-21): precio objetivo 216,80 € (bear 173,02 · bull 244,31), margen +19,6 %. Banda de entrada 173,02–188,52 €, stop de tesis 134,57 €.",
  "dividendSafety": {
   "score": 48,
   "banda": "Vigilar",
@@ -55,7 +55,7 @@
   "motivos": [
    "Vigilar: cobertura OE 0.83x · payout 49 % · 1 recorte(s) del DPA · señales: recompras recortadas"
   ],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-21",
   "origen": "metodo-v3",
   "shareholderYield": 3.09
  },
@@ -98,16 +98,16 @@
   ],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-21",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": 5.49,
+  "gImplicito": 5.01,
   "gIntrinseco": 11.48,
   "veredicto": "PLAUSIBLE",
   "motivo": "PLAUSIBLE (≤ g intrínseco 11,5 %)",
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-21",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 746.1262,
@@ -117,10 +117,10 @@
    "acciones": 54.4776,
    "deudaNeta": 6750.0,
    "modo": "EV",
-   "precioBase": 191.5,
-   "gBase": 5.49,
-   "fechaBase": "2026-11-19",
-   "congeladoEl": "2026-11-20",
+   "precioBase": 181.3,
+   "gBase": 5.01,
+   "fechaBase": "2026-12-21",
+   "congeladoEl": "2026-12-21",
    "validado": true,
    "desviacion": -0.0
   }

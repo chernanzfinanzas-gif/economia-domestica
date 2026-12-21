@@ -743,7 +743,31 @@
     "origen": "metodo-v3",
     "sinPosicion": true
    }
+  ],
+  "ANA": [
+   {
+    "fecha": "21-dic-2026",
+    "fechaIso": "2026-12-21",
+    "senal": "EXT",
+    "cot": 191.5,
+    "decision": "AJUSTA PO",
+    "motivo": "Fusión por absorción de Acciona Energía (canje 0,1067, proyecto común del 17-dic-2026, CNMV IP 3450): Acciona se queda el 100 % de la filial al precio del canje (19,63 € por acción) y entrega 3,09 M de acciones. PO 218,58 → 216,80 €; bear 172,32 → 173,02 €; bull 289,95 → 244,31 € (la venta de parte de Acciona Energía queda descartada). Decisión: MANTENER, sin cambio. Revisión extraordinaria del método v3, pedida por Carlos el 21-dic-2026.",
+    "revision": "ANA valoración por la fusión con Acciona Energía",
+    "origen": "metodo-v3"
+   }
+  ],
+  "ANE": [
+   {
+    "fecha": "21-dic-2026",
+    "fechaIso": "2026-12-21",
+    "senal": "EXT",
+    "cot": 18.69,
+    "decision": "AJUSTA PO",
+    "motivo": "Fusión por absorción de Acciona Energía por Acciona (canje 0,1067, proyecto común del 17-dic-2026, CNMV IP 3451): una acción de Acciona Energía vale lo que 0,1067 de Acciona. PO 20,16 → 23,13 € (0,1067 × 216,80 €); bear 16,34 → 18,46 €; bull 29,85 → 26,07 €; riesgos y catalizadores, los de Acciona. Decisión: MANTENER, sin cambio. Revisión extraordinaria del método v3, pedida por Carlos el 21-dic-2026.",
+    "revision": "ANE valoración por el canje con Acciona",
+    "origen": "metodo-v3"
+   }
   ]
  },
- "actualizado": "2026-12-02"
+ "actualizado": "2026-12-21"
 }
