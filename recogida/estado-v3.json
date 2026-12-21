@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T15:45",
+ "generado": "2026-12-21T16:46",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -205,18 +205,6 @@
    "comprobado": null
   },
   {
-   "id": "P1f403a43",
-   "creado": "2026-11-06T14:02",
-   "origen": "revisión-anual-6nov",
-   "ticker": "",
-   "que": "Buscar informes CNMV: no guardar un PDF de la página de listado sin comprobar el año (de ahí salió el IFA 2026 falso de Logista; revisar también el reglamento del Consejo del 6-abr-2026)",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T16:46",
-   "como": "buscar_informes_cnmv.py v2.8 y comunicaciones_cnmv.py v1.5: el PDF que se saca de una página intermedia se rechaza (y se aparta a _diagnostico) si es copia exacta de un documento que ya está en la Biblioteca, si se creó antes del año anterior al del aviso o si su texto habla del año anterior y no del suyo. Probado con el IFA falso de 2026 (lo rechaza por copia y, sin la copia, por fecha de creación 2024) y con los documentos buenos de resultados 2025-2026 (ningún falso rechazo). Además se encontró que el «IFA 2025» de Resultados era el mismo PDF (código de conducta del consejo, dic-2024): apartado. El «reglamento del Consejo» del 6-abr-2026 es ese mismo PDF (código de conducta del consejo); no está comprobado si es lo que remitió la empresa: se deja y se apunta para revisarlo.",
-   "comprobado": null
-  },
-  {
    "id": "Pf50f427a",
    "creado": "2026-11-06T14:02",
    "origen": "revisión-anual-6nov",
@@ -274,18 +262,6 @@
    "estado": "resuelto",
    "resuelto": "2026-11-06T17:08",
    "como": "Los seis datos de Logista 2026 están en 2026.json (fondos propios, otros gastos, resultado financiero, circulante, DPA, autocartera). El circulante faltaba y cambió la decisión a ESPERAR (PO 37,65); corregido todo y añadida la comprobación de cifras clave antes de cualquier veredicto.",
-   "comprobado": null
-  },
-  {
-   "id": "Pf2bf9cc1",
-   "creado": "2026-11-06T16:23",
-   "origen": "GitHub Actions",
-   "ticker": "",
-   "que": "Informe del universo falla desde el 6-nov 08:55: la recogida subió universo/base.json vacío (ticker en blanco por la ruta de Windows en exportar_universo_repo.py)",
-   "detalle": "",
-   "estado": "resuelto",
-   "resuelto": "2026-11-06T16:39",
-   "como": "Corregido exportar_universo_repo.py (ruta de Windows) y con freno si sale vacío; base.json rehecho (128 empresas) y publicado por Carlos a las 16:27; el informe del universo se generó bien a las 16:27 (comprobado en el repo).",
    "comprobado": null
   },
   {
