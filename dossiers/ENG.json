@@ -5,7 +5,7 @@
  "ticker": "ENG",
  "empresa": "Enagás, S.A.",
  "fecha": "2026-11-18",
- "revisadoEl": "2026-10-28",
+ "revisadoEl": "2026-12-22",
  "rating": "BB",
  "score": 47.8,
  "decision": "ESPERAR",
@@ -56,9 +56,9 @@
   "motivos": [
    "Frágil: cobertura OE 0.52x · payout 256 % · 1 recorte(s) del DPA · señales: DN/EBITDA al alza, EBITDA a la baja"
   ],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
-  "shareholderYield": 8.14
+  "shareholderYield": 7.6
  },
  "forense": {
   "aplica": true,
@@ -100,16 +100,16 @@
   ],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": -2.95,
+  "gImplicito": -2.98,
   "gIntrinseco": -7.76,
   "veredicto": "PLAUSIBLE",
   "motivo": "PLAUSIBLE (el precio no exige ni el crecimiento terminal del 2 %)",
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 371.5084,
@@ -119,10 +119,10 @@
    "acciones": 262.8775,
    "deudaNeta": 2695.932,
    "modo": "EV",
-   "precioBase": 17.72,
-   "gBase": -2.95,
-   "fechaBase": "2026-11-04",
-   "congeladoEl": "2026-11-20",
+   "precioBase": 17.66,
+   "gBase": -2.98,
+   "fechaBase": "2026-12-21",
+   "congeladoEl": "2026-12-22",
    "validado": true,
    "desviacion": 0.0
   }

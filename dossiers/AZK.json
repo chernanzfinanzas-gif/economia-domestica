@@ -5,7 +5,7 @@
  "ticker": "AZK",
  "empresa": "Azkoyen, S.A.",
  "fecha": "2026-12-01",
- "revisadoEl": "2026-12-01",
+ "revisadoEl": "2026-12-22",
  "rating": "AA",
  "score": 76.0,
  "decision": "MANTENER",
@@ -15,7 +15,7 @@
  "poBull": 13.49,
  "entMin": 8.74,
  "entMax": 9.68,
- "stop": 8.0,
+ "stop": 7.99,
  "dpaPrevisto": 0.356,
  "moat": "50,2 sobre 100 · MOAT ESTRECHO. Homologaciones en nichos pequeños, no escala",
  "catalizadores": [
@@ -34,7 +34,7 @@
  ],
  "bull": "13,49 € — escenario optimista: el mix sigue rotando hacia medios de pago; el WACC no baja del suelo del arquetipo",
  "bear": "8,74 € — escenario pesimista: el vending se frena; WACC al 8,85 %, la tasa que la propia Azkoyen aplica a su fondo de comercio",
- "resumen": "MANTENER con la cotización de 10,25 € (2026-11-30): precio objetivo 11,13 € (bear 8,74 · bull 13,49), margen +8,6 %. Banda de entrada 8,74–9,68 €, stop de tesis 8,00 €.",
+ "resumen": "MANTENER con la cotización de 10,05 € (2026-12-21): precio objetivo 11,13 € (bear 8,74 · bull 13,49), margen +10,7 %. Banda de entrada 8,74–9,68 €, stop de tesis 7,99 €.",
  "dividendSafety": {
   "score": 80,
   "banda": "Muy seguro",
@@ -54,9 +54,9 @@
   "motivos": [
    "Muy seguro: cobertura OE 2.57x · payout 50 % · 3 recorte(s) del DPA · señales: beneficio a la baja"
   ],
-  "calculadoEl": "2026-12-01",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
-  "shareholderYield": 4.11
+  "shareholderYield": 4.09
  },
  "forense": {
   "aplica": true,
@@ -95,16 +95,16 @@
   "flags": [],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-12-01",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": -1.43,
+  "gImplicito": -1.72,
   "gIntrinseco": 4.02,
   "veredicto": "PLAUSIBLE",
   "motivo": "PLAUSIBLE (el precio no exige ni el crecimiento terminal del 2 %)",
-  "calculadoEl": "2026-12-01",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 17.3644,
@@ -114,10 +114,10 @@
    "acciones": 24.4,
    "deudaNeta": -0.151,
    "modo": "EV",
-   "precioBase": 10.25,
-   "gBase": -1.43,
-   "fechaBase": "2026-11-30",
-   "congeladoEl": "2026-12-01",
+   "precioBase": 10.05,
+   "gBase": -1.72,
+   "fechaBase": "2026-12-21",
+   "congeladoEl": "2026-12-22",
    "validado": true,
    "desviacion": 0.0
   }

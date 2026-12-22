@@ -12,6 +12,17 @@
     "motivo": "Rojo en 2026-9M por el marco regulatorio (−45,1 M€), con la caída moderándose (EBITDA −2,9 %); el BOE del 18-sep fija el marco 2027-2032. ESPERAR se mantiene (PO 17,74 €). Diagnóstico del pase con nota del método v3, aprobado el 26-oct-2026.",
     "revision": "ENG revisión con nota",
     "origen": "metodo-v3"
+   },
+   {
+    "fecha": "22-dic-2026",
+    "fechaIso": "2026-12-22",
+    "senal": "EXT",
+    "cot": 17.72,
+    "decision": "REAFIRMAR",
+    "motivo": "Toca el riesgo dominante de la tesis («el marco 2027-2032 no compensa el vaciado de la base», PO bear 16,27 €) y el catalizador 1 (marco de la CNMC). Es una propuesta, no la resolución final, y la cifra del recorte solo está en prensa: no se puede rehacer la valoración sin documento. La decisión ya es ESPERAR; con 17,66 € cotiza un 4,7 % bajo el PO de 18,53 € y aún por encima de la banda de entrada (14,18-16,11 €). Los dos últimos semáforos son rojos por el marco regulatorio (S1-2026 y 9M-2026). Se mira de nuevo con la resolución definitiva de la CNMC o una comunicación de Enagás con la cifra. Propuesta de pase de novedades 21-12-2026 (método v3). Confirmada por Carlos en la app el 21-12-2026. Decidido sin posición en cartera.",
+    "revision": "ENG señales 2026-12-21",
+    "origen": "metodo-v3",
+    "sinPosicion": true
    }
   ],
   "VIS": [
@@ -209,6 +220,17 @@
     "decision": "REAFIRMAR",
     "motivo": "El folleto autorizado fija 10,00 €, un 8 % por debajo del PO base (10,90 €, tesis.json) y por encima del techo de compra (9,48 €); la cotización de la tesis (10,30 €) ya está sobre la oferta, así que no hay compra posible ni dato nuevo que mueva el PO. Se reafirma MANTENER/ESPERAR para dinero nuevo; acudir o no a la OPA antes del 11-dic es una decisión aparte de Carlos. Propuesta de revisión de alertas 29-11-2026 (método v3). Confirmada por Carlos en la app el 01-12-2026. Decidido sin posición en cartera.",
     "revision": "AZK señales 2026-11-29",
+    "origen": "metodo-v3",
+    "sinPosicion": true
+   },
+   {
+    "fecha": "22-dic-2026",
+    "fechaIso": "2026-12-22",
+    "senal": "EXT",
+    "cot": 10.25,
+    "decision": "REAFIRMAR",
+    "motivo": "Estructural en el control: Ohmnia pasa a tener la mayoría y el resto (40,37 %) sigue cotizando. La tesis sigue en MANTENER y el PO base (11,13 €, valoración del 1-dic) está por encima de la oferta de 10,00 €; no hay dato nuevo que mueva la valoración. Hay que vigilar lo que el nuevo accionista anuncie sobre dividendo, consejo y permanencia en bolsa: la tesis tendrá que reescribirse si cambia la política o se plantea la exclusión. Propuesta de pase de novedades 17-12-2026 (método v3). Confirmada por Carlos en la app el 21-12-2026. Decidido sin posición en cartera.",
+    "revision": "AZK señales 2026-12-17",
     "origen": "metodo-v3",
     "sinPosicion": true
    }
@@ -767,7 +789,20 @@
     "revision": "ANE valoración por el canje con Acciona",
     "origen": "metodo-v3"
    }
+  ],
+  "ROVI": [
+   {
+    "fecha": "22-dic-2026",
+    "fechaIso": "2026-12-22",
+    "senal": "EXT",
+    "cot": 63.75,
+    "decision": "REAFIRMAR",
+    "motivo": "Toca el catalizador 1 de la tesis («arranca el contrato de jeringas», disparador ventas del CDMO por encima de 323 M€), que queda debilitado: menos volumen comprometido. La empresa no da cifras y dice que el efecto es neutro, así que no hay dato con el que rehacer la valoración. La decisión ya es ESPERAR (PO 61,45 €, banda de entrada 49,94-53,43 €); el último semáforo es verde (9M-2026: ingresos +18,6 %). Al reescribir la tesis con las cuentas de 2026, revisar el catalizador 1 y el PO bull, que suponía ventas un 13,5 % más altas. Propuesta de pase de novedades 21-12-2026 (método v3). Confirmada por Carlos en la app el 21-12-2026. Decidido sin posición en cartera.",
+    "revision": "ROVI señales 2026-12-21",
+    "origen": "metodo-v3",
+    "sinPosicion": true
+   }
   ]
  },
- "actualizado": "2026-12-21"
+ "actualizado": "2026-12-22"
 }
