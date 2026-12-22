@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-21T23:45",
+ "generado": "2026-12-22T08:39",
  "origen": "metodo-v3",
  "revisiones_pendientes": [
   {
@@ -130,20 +130,16 @@
  ],
  "n_pendientes": 4,
  "ultima_subida": {
-  "cuando": "2026-12-21T23:45",
+  "cuando": "2026-12-22T08:39",
   "ficheros": [
-   "dossiers/ANA.html",
-   "dossiers/ANA.json",
-   "dossiers/ANE.html",
-   "dossiers/ANE.json",
-   "dossiers/trimestral/ANA-trim.json",
-   "dossiers/trimestral/ANE-trim.json",
-   "dossiers/v3/ANA.html",
-   "dossiers/v3/ANE.html",
-   "fichas/ANA.json",
-   "fichas/ANE.json",
-   "fichas/_resumen.json",
-   "hallazgos.json"
+   "recogida/publicaciones/AENA.json",
+   "recogida/publicaciones/BBVA.json",
+   "recogida/publicaciones/LOG.json",
+   "recogida/publicaciones/MAKS.json",
+   "recogida/publicaciones/MCM.json",
+   "recogida/publicaciones/VID.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-12.json"
   ]
  },
  "rechazos": [],
@@ -164,7 +160,7 @@
    "que": "documento de resultados (comunicado a la CNMV: Actualización del capital social, número de acciones y derechos de voto como resultado de )",
    "carpeta": "Resultados",
    "desde": "2026-12-17",
-   "dias": 4
+   "dias": 5
   }
  ],
  "pendientes_sistema": [
@@ -943,9 +939,9 @@
    "ticker": "CCEP",
    "que": "Una comunicación de Alantra se ha guardado también como si fuera de Coca-Cola Europacific",
    "detalle": "CNMV 09-dic 16:47, registro 43965 (Alantra cierra la venta de su participación en Access Capital Partners). En comunicaciones.json aparece dos veces: con ALNT (bien, registro 43965) y con CCEP (sin número de registro, origen DIA). Hay que quitarla de CCEP y ver por qué la búsqueda de CCEP casa con 'Partners'.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-21T23:46",
+   "como": "Arreglado el 21-dic: comunicaciones_cnmv.py v1.9 exige que el emisor del listado del día lleve el NOMBRE PROPIO de la empresa extranjera (coca, berkeley, airbus…), no una palabra cualquiera como «Partners». El PDF de Alantra apartado de la carpeta de CCEP (Biblioteca/_sobra) y quitado de comunicaciones.json. Revisadas las 6 extranjeras: solo había este y 3 en BKY.",
    "comprobado": null
   },
   {
@@ -967,9 +963,9 @@
    "ticker": "BKY",
    "que": "Una comunicación de ENCE se ha guardado también como si fuera de Berkeley Energia",
    "detalle": "Recogida de las 18:30 del 11-dic: 'Sentencia Tribunal Constitucional' (CNMV OIR 44028, ENCE, 12:52) está en ENC/Comunicaciones y, el mismo fichero (md5 75be505e…), en 'BKY - Berkeley Energia Ltd/Comunicaciones/2026-12-11 OIR Sentencia Tribunal Constitucional.pdf' y en comunicaciones.json como BKY sin número de registro. La nube solo la atribuye a ENCE. Mismo patrón que el aviso abierto de Alantra/CCEP.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-21T23:46",
+   "como": "Misma causa que el de Alantra/CCEP («Energía» casaba Ence y Solaria con Berkeley Energia). Arreglado en comunicaciones_cnmv.py el 21-dic. Apartados de la carpeta de BKY 3 documentos ajenos: la sentencia de Ence (11-dic) y dos de Solaria del 19-nov (resultados 9M y Capital Markets Day).",
    "comprobado": null
   },
   {
@@ -991,9 +987,9 @@
    "ticker": "A3M",
    "que": "El aviso de caídas bruscas no descuenta los dividendos: Atresmedia salta como caída del 16,75 % el día que cotiza sin su dividendo extraordinario",
    "detalle": "A3M cierre 14-12-2026 5,27 €; ex-date 14-12 del dividendo a cuenta de 0,83 €/acción (0,16 ordinario + 0,67 por la venta de Fever; comunicación CNMV 43726 del 19-11). Descontado el dividendo, la variación es ≈ -3,6 %, por debajo del umbral del 6 %. caidas_bruscas.py no mira _dividendos.json ni _ajustes_precio.json (A3M no está en ninguno de los dos).",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-21T23:52",
+   "como": "Arreglado el 21-dic: caidas_bruscas.py ajusta la serie por dividendos antes de medir (anuncios de la CNMV y, si no hay, el calendario de la app). A3M el 14-dic: −16,75 % sin ajustar → −4,18 % ajustado (0,83 €), por debajo del umbral del 6 %. Comparado con el programa viejo sobre las 35 analizadas: solo desaparece la caída de ENO del 21-dic; ENG y LOG siguen (caídas reales, ya explicadas en el pase de las 18:55).",
    "comprobado": null
   },
   {
@@ -1027,9 +1023,9 @@
    "ticker": "ENO",
    "que": "El aviso de caídas bruscas no descuenta los dividendos: Elecnor sale con −12,6 % el día que cotiza sin dividendo",
    "detalle": "21-dic-2026 es la fecha ex de 2,97028382 € (dividendo con cargo a reservas) + 0,09923809 € (a cuenta 2026) por acción (CNMV OIR 44091, 16-dic). Cierre 28,75 €; sin dividendo la caída real ronda el −3,6 %. Lo mismo pasó con A3M (−20,1 % por 0,83 €) en el informe semanal del 21-dic.",
-   "estado": "abierto",
-   "resuelto": null,
-   "como": null,
+   "estado": "resuelto",
+   "resuelto": "2026-12-21T23:52",
+   "como": "Mismo arreglo que el de A3M (21-dic). ENO el 21-dic: −12,61 % sin ajustar → −3,62 % ajustado (2,97028382 + 0,09923809 €). Además el lector de anuncios no tenía este dividendo (título cortado en el nombre del fichero y dos importes «a + b = c»): arreglado en dividendos_anuncios.py v1.5; queda «a revisar» porque el texto no dice si el de reservas es extraordinario.",
    "comprobado": null
   },
   {
