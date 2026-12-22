@@ -378,8 +378,8 @@
 "ticker": "EZE",
 "symbol": "EZE.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-18",
-"n": 4085
+"hasta": "2026-12-21",
+"n": 4086
 },
 {
 "ticker": "FAE",
@@ -483,8 +483,8 @@
 "ticker": "IBEX",
 "symbol": "^IBEX",
 "desde": "1999-01-04",
-"hasta": "2026-12-18",
-"n": 7088
+"hasta": "2026-12-21",
+"n": 7089
 },
 {
 "ticker": "IBG",
@@ -686,8 +686,8 @@
 "ticker": "OHLA",
 "symbol": "OHLA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-18",
-"n": 4085
+"hasta": "2026-12-21",
+"n": 4086
 },
 {
 "ticker": "OLE",
@@ -953,5 +953,20 @@
 "motivo": "variacion > 25%"
 }
 ],
-"eventos": []
+"eventos": [
+{
+"ticker": "EZE",
+"exDate": "2026-12-21",
+"factor": 0.01,
+"origen": "detectado",
+"motivo": "Yahoo devolvió la ventana hasta el 2026-12-18 con razón 100.000000 respecto a lo guardado: reexpresión (liberada o split, factor 0.0100)"
+},
+{
+"ticker": "OHLA",
+"exDate": "2026-12-21",
+"factor": 0.1,
+"origen": "detectado",
+"motivo": "Yahoo devolvió la ventana hasta el 2026-12-18 con razón 10.000000 respecto a lo guardado: reexpresión (liberada o split, factor 0.1000)"
+}
+]
 }
