@@ -1,7 +1,8 @@
 /* APP NUEVA · EMPRESAS → CNMV (9-nov-2026, Carlos: «un selector de empresas y aparecen todas sus publicaciones con enlace a
    la CNMV… y luego un selector por día que aparezcan las de cada día»).
    Datos: recogida/publicaciones/ (lo deja publicaciones_cnmv.py en cada subida): _indice.json, TK.json y dias/AAAA-MM.json.
-   Solo títulos y enlaces a la CNMV: ningún documento sale del PC. */
+   Solo títulos y enlaces a la CNMV: ningún documento sale del PC.
+   22-dic-2026: debajo de cada comunicación, su resumen (r) o, si es rutinaria, su etiqueta (ru). */
 (function(){
   var B='recogida/publicaciones/', IDX=null, CACHE={}, st={modo:'empresa', tk:null, dia:null, tipo:'', ambito:'analizada'};
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -17,7 +18,10 @@
   function fila(x,conTk){ var nom=conTk?((IDX&&(IDX.empresas||[]).find(function(e){ return e.ticker===x.tk; }))||{}).empresa:'';
     return '<div class="cp-it"><div class="cp-fh">'+(conTk?'':fdia(x.f)+'<br>')+'<span>'+esc(x.h||'')+'</span></div><div class="cp-tx">'+
       (conTk?'<a class="cp-tk" data-cptk="'+esc(x.tk)+'">'+esc(x.tk)+'</a> <span class="cp-nm">'+esc(nom||'')+'</span><br>':'')+
-      chip(x)+' <a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.a||'(sin título)')+'</a>'+(x.c?'<small>'+esc(x.c)+'</small>':'')+'</div></div>'; }
+      chip(x)+' <a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.a||'(sin título)')+'</a>'+(x.c?'<small>'+esc(x.c)+'</small>':'')+
+      /* 22-dic-2026 (Carlos: «se podría poner un resumen de las publicaciones de la CNMV»): r = resumen que escribe el pase de
+         novedades leyendo el PDF; ru = etiqueta de las rutinarias (recompras, liquidez, capital), que no se resumen */
+      (x.r?'<div class="cp-rs">'+esc(x.r)+'</div>':(x.ru?'<div class="cp-ru">Rutinaria · '+esc(x.ru)+'</div>':''))+'</div></div>'; }
   function css(){ if(document.getElementById('cp-css')) return; var s=document.createElement('style'); s.id='cp-css'; s.textContent=
     '#view-cnmvpub{padding:4px 2px 40px}#view-cnmvpub h1{font-size:22px;margin:4px 0 2px;color:#1B3260}#view-cnmvpub .cp-sub{color:#64748B;font-size:13px;margin:0 0 12px}'+
     '.cp-ch.cp-div{background:#FEF3C7!important;color:#92400E!important}.cp-tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.cp-tabs button,.cp-fl span{border:1px solid #CBD5E1;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;color:#334155;cursor:pointer}'+
@@ -27,6 +31,7 @@
     '.cp-bar button{border:1px solid #CBD5E1;background:#F8FAFC;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}'+
     '.cp-sug{background:#fff;border:1px solid #E2E8F0;border-radius:10px;margin-top:4px;max-height:260px;overflow:auto}.cp-sug div{padding:7px 10px;cursor:pointer;font-size:13px}.cp-sug div:hover{background:#EEF2FF}'+
     '.cp-card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,23,42,.08);padding:4px 12px 10px;margin-top:12px}.cp-mes{font-size:12px;font-weight:800;letter-spacing:.04em;color:#64748B;text-transform:uppercase;padding:12px 0 4px;border-bottom:1px solid #EEF2F6}'+
+    '.cp-rs{margin-top:4px;padding:6px 9px;background:#F1F5FF;border-left:3px solid #1F4A9A;border-radius:6px;color:#1E293B;font-size:13px;line-height:1.4}.cp-ru{margin-top:3px;color:#94A3B8;font-size:12px;font-style:italic}'+
     '.cp-it{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:13px;line-height:1.35}.cp-fh{flex:none;width:78px;color:#334155;font-variant-numeric:tabular-nums;font-size:12px}.cp-fh span{color:#94A3B8}'+
     '.cp-tx{flex:1;min-width:0}.cp-tx a{color:#1B3260;text-decoration:none;font-weight:600}.cp-tx a:hover{text-decoration:underline}.cp-tx small{display:block;color:#94A3B8;font-size:11.5px;margin-top:2px}'+
     '.cp-tk{font-weight:800!important;cursor:pointer}.cp-nm{color:#64748B;font-size:12px}'+
