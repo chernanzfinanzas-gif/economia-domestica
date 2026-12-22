@@ -269,10 +269,21 @@ function _calDivMesReal(year){
   var opSet={}; ops.forEach(function(o){ opSet[(o.ticker||'').toUpperCase()]=1; });
   var shAt=function(t,f){ var ms=Date.parse(f+'T00:00:00'); if(isNaN(ms))return 0; var sh=0; ops.forEach(function(o){ if((o.ticker||'').toUpperCase()===t){ var om=Date.parse((o.fecha||'')+'T00:00:00'); if(om<ms||(om===ms&&o.tipo!=='venta')) sh+=(o.tipo==='venta'?-1:1)*_calNum(o.acciones); } }); return sh; };
   var addPago=function(T,f,imp){ var g=shAt(T,f)*_calNum(imp); if(!g)return; var m=parseInt(f.slice(5,7),10)-1; if(m>=0&&m<12)neto[m]+=g*0.81; bruto+=g; seen[T]=1; };
-  var dvO=DB.dividendos||{}; Object.keys(dvO).forEach(function(t){ var T=(t||'').toUpperCase(); (dvO[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(typeof divEnCicloCerrado==='function'&&divEnCicloCerrado(T,f))return;   /* [B9] solo el ciclo archivado */ if(!(f<=_calHoy()))return;   /* [27-sep] la ficha solo cuenta lo COBRADO */ if(f.slice(0,4)===Y)addPago(T,f,d.importe); }); });
+  var dvO=DB.dividendos||{}; Object.keys(dvO).forEach(function(t){ var T=(t||'').toUpperCase(); (dvO[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(d.enAcciones)return;   /* [22-dic-2026] cobrado en acciones */ if(typeof divEnCicloCerrado==='function'&&divEnCicloCerrado(T,f))return;   /* [B9] solo el ciclo archivado */ if(!(f<=_calHoy()))return;   /* [27-sep] la ficha solo cuenta lo COBRADO */ if(f.slice(0,4)===Y)addPago(T,f,d.importe); }); });
   (DB.cerradas||[]).forEach(function(c){ var T=(c.ticker||'').toUpperCase(); (c.divs||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(f.slice(0,4)===Y)addPago(T,f,d.importe); }); });
   var dIng=DB.divIngresos||{}; Object.keys(dIng).forEach(function(t){ var T=(t||'').toUpperCase(); if(opSet[T]||closed[T])return; var v=(dIng[t]||{})[Y]; if(v){ var g=_calNum(v); neto[11]+=g*0.81; bruto+=g; seen[T]=1; } });
   return { neto:neto, bruto:bruto, seen:seen };
+}
+/* [22-dic-2026 · Carlos: «hay que meter los dividendos de la compartida, como sea»] Dividendo NETO COBRADO en dinero de un
+   año (las dos carteras, a la fecha de cada pago; lo cobrado en acciones, por su valor) + la devolución real de Hacienda del año
+   anterior si está apuntada. Es la misma cuenta que «Dividendos / mes» del calendario; el Plan (fila Real) la usa en vez
+   de los apuntes del banco, que no traen lo de la cartera Compartida. */
+function calDivCobradoAnio(year){
+  var Y=String(year), tot=0, divs=DB.dividendos||{};
+  Object.keys(divs).forEach(function(t){ var T=(t||'').toUpperCase(); (divs[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10);
+    if(f.slice(0,4)!==Y || !(f<=_calHoy())) return; tot += d.enAcciones ? _calNum(d.bruto) : _calSharesAt(T,f,1)*_calNum(d.importe)*0.81; }); });
+  var dh=_calNum((DB.devolucionHacienda||{})[String(year-1)]);
+  return { cobrado:tot, irpf:dh>0?dh:0, total:tot+(dh>0?dh:0) };
 }
 /* Dividendo BRUTO de la cartera en un año.
    Pasado → dividendos realmente cobrados (Resumen Anual).
@@ -337,7 +348,9 @@ function calDivMesEmpresas(year){
     var divs=DB.dividendos||{};
     Object.keys(divs).forEach(function(t){ var T=(t||'').toUpperCase(); var neto=new Array(12).fill(0); var any=false;
       (divs[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10); if(f.slice(0,4)!=String(year)) return; if(!(f<=_calHoy())) return;   /* [27-sep] solo cobrado */
-        var sh=_calSharesAt(T,f,1); var g=sh*_calNum(d.importe)*0.81; var m=parseInt(f.slice(5,7),10)-1; if(m>=0&&m<12){ neto[m]+=g; any=true; } });
+        /* [22-dic-2026 · Carlos: «en Viscofan he cobrado el dividendo y he cobrado acciones, tengo que poner ese cobro»] cobrado en
+           acciones (canje de derechos): cuenta por el valor recibido (d.bruto, sin retención), no por acciones × importe × 0,81 */
+        var sh=_calSharesAt(T,f,1); var g=d.enAcciones?_calNum(d.bruto):sh*_calNum(d.importe)*0.81; var m=parseInt(f.slice(5,7),10)-1; if(g&&m>=0&&m<12){ neto[m]+=g; any=true; } });
       if(any) seen[T]=1;
       pushRow(T, neto);
     });
@@ -352,7 +365,9 @@ function calDivMesEmpresas(year){
   }
   rows.sort(function(a,b){ return b.total-a.total; });
   var netoTotal=totMes.reduce(function(a,b){return a+b;},0);
-  var irpf = calBrutoCarteraAnio(year-1) * 0.19;
+  /* [22-dic-2026] la devolución REAL de Hacienda si ya está apuntada (DB.devolucionHacienda[año anterior]); si no, la estimación */
+  var _dh=(DB.devolucionHacienda||{})[String(year-1)];
+  var irpf = (_dh!=null && _calNum(_dh)>0) ? _calNum(_dh) : calBrutoCarteraAnio(year-1) * 0.19;
   var irpfPrevision = (year-1) > _calNowY();
   return { rows:rows, totMes:totMes, irpf:irpf, irpfPrevision:irpfPrevision, netoTotal:netoTotal, total:netoTotal+irpf };
 }

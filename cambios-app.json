@@ -183,6 +183,13 @@
    "que": "Además de Semestre y Año, botones de 3, 5 y 10 años con las mismas 8 métricas y la misma nota sobre 24: ventas, BPA y DPA en crecimiento medio anual; margen en puntos ganados por año; deuda de hoy frente a la de hace N años; caja/dividendo y conversión en caja como media del periodo. Debajo de cada cifra, en cuántos de esos años subió. Al pinchar una empresa se abren sus 8 gráficas de 10 años.",
    "efecto": "Para todo el universo: 121 empresas con 3 años, 117 con 5 y 91 con 10 (las que salieron a bolsa más tarde no tienen ventanas largas). Ojo con un año de partida anómalo: Repsol a 10 años arranca en 2015 con pérdidas y saca nota máxima; mira el «suben x/10 años».",
    "donde": "Empresas › Evolución"
+  },
+  {
+   "fecha": "2026-12-22",
+   "titulo": "Dividendos del año: entran los de la cartera Compartida y el canje de Viscofan cuenta por lo que recibiste",
+   "que": "En Plan › Detalle año a año, la fila Real tomaba los dividendos solo de los apuntes del banco, que no traen lo cobrado por la cartera Compartida. Ahora usa lo cobrado del calendario (las dos carteras) más la devolución real de Hacienda; la diferencia entra también en ingresos y ahorro. El calendario usa la devolución real del IRPF cuando está apuntada, y un dividendo cobrado en acciones (canje de derechos) cuenta por el valor que recibiste, sin retención.",
+   "efecto": "2026: 15.147 € de dividendos (12.980 € cobrados + 2.166 € de Hacienda), lo mismo en el Plan y en el calendario. Antes, 14.788 € en el Plan y 15.228 € en el calendario: faltaban Endesa y Santander de la Compartida (≈132 €), Viscofan de noviembre contaba 180 € (acciones × dividendo × 0,81) en vez de los 222,27 € que recibiste en acciones, y el IRPF iba estimado (2.290 € en vez de 2.166 €).",
+   "donde": "Plan › Detalle año a año · Mi cartera › Dividendos › Calendario"
   }
  ]
 }

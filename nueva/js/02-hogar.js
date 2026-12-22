@@ -2102,6 +2102,12 @@ function proyRealAgg(year){
     var c=(typeof catById==='function')?catById(m.categoriaId):null; var tp=c?c.tipo:m.tipo; var nm=((c&&c.nombre)||'').toLowerCase(); var sg=(tp&&m.tipo&&m.tipo!==tp)?-1:1; var v=sg*num(m.importe);
     if(tp==='ingreso'){ ing+=v; if(nm.indexOf('mina')>=0||nm.indexOf('paga')>=0||nm.indexOf('sueldo')>=0)nomina+=v; else if(nm.indexOf('dividend')>=0)divi+=v; }
     else if(tp==='gasto'){ gas+=v; } });
+  /* [22-dic-2026 · Carlos: «hay que meter los dividendos de la compartida, como sea»] Los apuntes del banco no traen lo
+     cobrado por la cartera Compartida (Endesa y Santander desde julio de 2026). El dividendo Real pasa a ser el COBRADO del
+     calendario (las dos carteras, sin lo cobrado en acciones) + la devolución real de Hacienda; la diferencia con el banco
+     entra también en ingresos y ahorro para que siga cuadrando: Nóminas + Dividendo + Extra − Gastos = Ahorro. */
+  var divBanco=divi;
+  if(typeof calDivCobradoAnio==='function'){ try{ var _dc=calDivCobradoAnio(year); if(_dc && _dc.total>0){ divi=_dc.total; ing+=divi-divBanco; } }catch(e){} }
   var extra=ing-nomina-divi;               /* resto de ingresos no presupuestados (intereses, otros) */
   var ahorro=ing-gas;
   var nMes=Object.keys(meses).length||12; var gastoMes=gas/nMes;
@@ -2110,7 +2116,7 @@ function proyRealAgg(year){
   var base=(DB.config&&DB.config.proyeccion)?Math.round(num(DB.config.proyeccion.anioBase)):year;
   ops.forEach(function(o){ if(!o.fecha)return; var yy=(''+o.fecha).slice(0,4); if(!/^\d{4}$/.test(yy))return; var eur=num(o.acciones)*num(o.precio); var s=(o.tipo==='venta'?-1:1); if(yy===(''+year))aNeta+=s*eur; if(+yy>=base&&+yy<=year)netAcum+=s*eur; });
   var invIni=(DB.config&&DB.config.proyeccion)?num(DB.config.proyeccion.invertidoCoste):0;
-  return {efectivo:efectivo,efectivoFoto:_efd.foto,efectivoFecha:_efd.fecha,efectivoAjuste:_efd.ajuste,efectivoNops:_efd.nOps,invertido:invIni+netAcum,cartera:cartera,patrimonio:patrimonio,nomina:nomina,dividendo:divi,extra:extra,ahorro:ahorro,aInversion:aNeta,aEfectivo:(ahorro-aNeta),gastoMes:gastoMes,ytd:(year===yrNow)};
+  return {efectivo:efectivo,efectivoFoto:_efd.foto,efectivoFecha:_efd.fecha,efectivoAjuste:_efd.ajuste,efectivoNops:_efd.nOps,invertido:invIni+netAcum,cartera:cartera,patrimonio:patrimonio,nomina:nomina,dividendo:divi,dividendoBanco:divBanco,extra:extra,ahorro:ahorro,aInversion:aNeta,aEfectivo:(ahorro-aNeta),gastoMes:gastoMes,ytd:(year===yrNow)};
 }
 /* ===== FASE 2b — FOTO INICIAL congelada =====
    Guarda el plan de HOY (computeProy) como línea base fija. La fila Real se compara contra
