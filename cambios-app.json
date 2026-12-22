@@ -176,6 +176,13 @@
    "que": "Debajo del título de cada comunicación (información privilegiada y otra información relevante) sale una o dos líneas que explican qué dice, escritas leyendo el documento. Las rutinarias (recompras, contratos de liquidez, capital y derechos de voto) llevan solo la etiqueta «Rutinaria».",
    "efecto": "Los resúmenes los escribe el pase de novedades a las 8:55 y a las 18:55; una comunicación nueva tiene su resumen en la pasada siguiente. Ya están los del 21 y 22 de diciembre.",
    "donde": "Empresas › CNMV"
+  },
+  {
+   "fecha": "2026-12-22",
+   "titulo": "Evolución de las empresas: 3, 5 y 10 años y gráficas de cada una",
+   "que": "Además de Semestre y Año, botones de 3, 5 y 10 años con las mismas 8 métricas y la misma nota sobre 24: ventas, BPA y DPA en crecimiento medio anual; margen en puntos ganados por año; deuda de hoy frente a la de hace N años; caja/dividendo y conversión en caja como media del periodo. Debajo de cada cifra, en cuántos de esos años subió. Al pinchar una empresa se abren sus 8 gráficas de 10 años.",
+   "efecto": "Para todo el universo: 121 empresas con 3 años, 117 con 5 y 91 con 10 (las que salieron a bolsa más tarde no tienen ventanas largas). Ojo con un año de partida anómalo: Repsol a 10 años arranca en 2015 con pérdidas y saca nota máxima; mira el «suben x/10 años».",
+   "donde": "Empresas › Evolución"
   }
  ]
 }
