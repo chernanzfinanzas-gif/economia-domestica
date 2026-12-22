@@ -5,7 +5,7 @@
  "ticker": "FCC",
  "empresa": "Fomento de Construcciones y Contratas, S.A.",
  "fecha": "2026-11-19",
- "revisadoEl": "2026-11-19",
+ "revisadoEl": "2026-12-22",
  "rating": "A",
  "score": 63.1,
  "decision": "MANTENER",
@@ -15,9 +15,9 @@
  "poBull": 15.84,
  "entMin": 11.31,
  "entMax": 11.83,
- "stop": 9.13,
+ "stop": 9.16,
  "dpaPrevisto": 0.5,
- "moat": "55,8 sobre 100 · MOAT ESTRECHO. Sin ajuste: contratos y concesiones de largo plazo, pero se ganan en concurso",
+ "moat": "55,9 sobre 100 · MOAT ESTRECHO. Sin ajuste: contratos y concesiones de largo plazo, pero se ganan en concurso",
  "catalizadores": [
   "Cartera récord: Cartera de 56.059 M€ en septiembre de 2026 (+8,6 % en nueve meses), más de cinco años de ventas, con Agua creciendo un 15 %: asegura que las ventas sigan creciendo. Se toma como +4 % de ventas. (24 meses)",
   "Vuelta del beneficio: Sin las provisiones del Reino Unido ni las diferencias de cambio de 2025, el beneficio atribuido sube un 47 % en 9M-2026 (230 M€). Se toma como 60 M€ más de EBITDA recurrente. (12 meses)",
@@ -35,7 +35,7 @@
  ],
  "bull": "15,84 € — escenario optimista: ",
  "bear": "11,31 € — escenario pesimista: ",
- "resumen": "MANTENER con la cotización de 10,52 € (2026-11-18): precio objetivo 13,61 € (bear 11,31 · bull 15,84), margen +29,4 %. Banda de entrada 11,31–11,83 €, stop de tesis 9,13 €. Veto por desacuerdo: por flujos de caja (DCF) el margen es +58 % y por múltiplos -13 %; el método solo compra cuando los dos caminos dan al menos un 15 %.",
+ "resumen": "MANTENER con la cotización de 10,88 € (2026-12-21): precio objetivo 13,61 € (bear 11,31 · bull 15,84), margen +25,1 %. Banda de entrada 11,31–11,83 €, stop de tesis 9,16 €. Veto por robustez: con WACC ±1 y g terminal ±0,5 el PO puede bajar a 10,82 €, por debajo de la cotización (10,88 €) · Veto por desacuerdo: por flujos de caja (DCF) el margen es +53 % y por múltiplos -16 %; el método solo compra cuando los dos caminos dan al menos un 15 %.",
  "dividendSafety": {
   "score": 47,
   "banda": "Vigilar",
@@ -55,9 +55,9 @@
   "motivos": [
    "Vigilar: cobertura OE 1.81x · payout 144 % · 1 recorte(s) del DPA · señales: cobertura de intereses cayendo (<4x), EBITDA a la baja, beneficio a la baja"
   ],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
-  "shareholderYield": 4.54
+  "shareholderYield": 0.55
  },
  "forense": {
   "aplica": true,
@@ -98,16 +98,16 @@
   ],
   "veto": false,
   "vetoMotivos": [],
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3"
  },
  "reverseDcf": {
   "aplica": true,
-  "gImplicito": -4.07,
+  "gImplicito": -3.78,
   "gIntrinseco": 7.29,
   "veredicto": "PLAUSIBLE",
   "motivo": "PLAUSIBLE (el precio no exige ni el crecimiento terminal del 2 %)",
-  "calculadoEl": "2026-11-20",
+  "calculadoEl": "2026-12-22",
   "origen": "metodo-v3",
   "entradas": {
    "fcl": 566.1014,
@@ -117,10 +117,10 @@
    "acciones": 472.994,
    "deudaNeta": 3205.019,
    "modo": "EV",
-   "precioBase": 10.52,
-   "gBase": -4.07,
-   "fechaBase": "2026-11-18",
-   "congeladoEl": "2026-11-20",
+   "precioBase": 10.88,
+   "gBase": -3.78,
+   "fechaBase": "2026-12-21",
+   "congeladoEl": "2026-12-22",
    "validado": true,
    "desviacion": 0.0
   }
