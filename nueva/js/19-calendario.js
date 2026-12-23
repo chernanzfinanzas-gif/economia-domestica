@@ -285,6 +285,22 @@ function calDivCobradoAnio(year){
   var dh=_calNum((DB.devolucionHacienda||{})[String(year-1)]);
   return { cobrado:tot, irpf:dh>0?dh:0, total:tot+(dh>0?dh:0) };
 }
+/* [23-dic-2026 · Carlos: «que cuente lo de la cartera compartida y viscofan»] Lo mismo que calDivCobradoAnio, MES A MES, para el
+   Desglose del Presupuesto y las ventanas del mes: dividendo neto cobrado de las dos carteras (lo cobrado en acciones, por su valor)
+   y la devolución real de Hacienda en el mes en que entró en el banco (apunte de la categoría Dividendos de ese importe; si no se
+   encuentra, abril). Devuelve m[12] (0 = enero). */
+function calDivCobradoMes(year){
+  var Y=String(year), m=new Array(12).fill(0), divs=DB.dividendos||{}, hoy=_calHoy();
+  Object.keys(divs).forEach(function(t){ var T=(t||'').toUpperCase(); (divs[t]||[]).forEach(function(d){ var f=(d.fecha||'').slice(0,10);
+    if(f.slice(0,4)!==Y || !(f<=hoy)) return; var i=parseInt(f.slice(5,7),10)-1; if(i<0||i>11) return;
+    m[i] += d.enAcciones ? _calNum(d.bruto) : _calSharesAt(T,f,1)*_calNum(d.importe)*0.81; }); });
+  var dh=_calNum((DB.devolucionHacienda||{})[String(year-1)]);
+  if(dh>0){ var mes=3, cd=(DB.categorias||[]).filter(function(c){ return (c.nombre||'').toLowerCase()==='dividendos'; })[0];
+    if(cd) (DB.movimientos||[]).some(function(x){ var f=x.fecha||''; if(x.categoriaId!==cd.id||f.slice(0,4)!==Y) return false;
+      if(Math.abs(_calNum(x.importe)-dh)<=1){ mes=parseInt(f.slice(5,7),10)-1; return true; } return false; });
+    m[mes]+=dh; }
+  return m;
+}
 /* Dividendo BRUTO de la cartera en un año.
    Pasado → dividendos realmente cobrados (Resumen Anual).
    Año en curso → cartera real cobrada + previsto de lo PENDIENTE DE EJECUTAR (compras planificadas).

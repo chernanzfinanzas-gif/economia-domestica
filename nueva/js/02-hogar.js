@@ -235,7 +235,7 @@ function renderPanel(){
   const ahorro=ing-gas;
   const mult = isYear?12:1;
   let presGasto=0, presIng=0;
-  DB.presupuesto.filter(p=>pAnio(p)===curYear).forEach(p=>{const c=catById(p.categoriaId); if(!c)return; const v=mensual(p)*mult; if(c.tipo==='gasto') presGasto+=v; else presIng+=v;});
+  DB.presupuesto.filter(p=>pAnio(p)===curYear).forEach(p=>{const c=catById(p.categoriaId); if(!c)return; const v=(!isYear&&typeof presMesDe==='function')?presMesDe(p,curYear,curMonth):mensual(p)*mult; if(c.tipo==='gasto') presGasto+=v; else presIng+=v;});
   const prevPref = isYear? (''+(curYear-1)) : ((curYear-1)+'-'+String(curMonth+1).padStart(2,'0'));
   const prevMovs = DB.movimientos.filter(m=>m.fecha.startsWith(prevPref));
   const _sP=_sumBudget(prevMovs); const pIng=_sP.ing, pGas=_sP.gas;
@@ -415,7 +415,7 @@ async function generarInforme(){ if(typeof ensureInfLogos==='function')await ens
   var months=_infMonthsInRange(d0,d1);
   var catsInScope=selCats.length?selCats.slice():Object.keys(list.reduce(function(o,m){o[m.categoriaId]=1;return o;},{}));
   var ingRows='',gasRows='',tPresI=0,tRealI=0,tPresG=0,tRealG=0,overList=[];
-  catsInScope.forEach(function(cid){ var c=catById(cid); if(!c)return; var pres=0; months.forEach(function(mm){ var p=presFor(cid,mm.y); if(p)pres+=mensual(p); }); var real=0; list.forEach(function(m){ if(m.categoriaId===cid)real+=num(m.importe); }); if(pres===0&&real===0)return; var esGasto=(c.tipo==='gasto'); var ratio=pres?real/pres:(real?2:0); var dev=esGasto?(pres-real):(real-pres); var bg='transparent'; if(esGasto){ bg=ratio<=1?'#dcfce7':ratio<=1.1?'#fef9c3':'#fee2e2'; if(real>pres+0.005)overList.push(c.nombre); } else { bg=ratio>=1?'#dcfce7':ratio>=0.9?'#fef9c3':'#fee2e2'; } var pct=pres?Math.round(real/pres*100):0; var rowHtml='<tr><td>'+_infEsc(c.nombre)+' <span class="muted">('+_infEsc(c.grupo)+')</span></td><td class="num">'+fmt(pres)+'</td><td class="num">'+fmt(real)+'</td><td class="num">'+(dev>=0?'+':'')+fmt(dev)+'</td><td class="num" style="background:'+bg+'">'+(pres?pct+'%':'—')+'</td></tr>'; if(esGasto){ gasRows+=rowHtml; tPresG+=pres; tRealG+=real; } else { ingRows+=rowHtml; tPresI+=pres; tRealI+=real; } });
+  catsInScope.forEach(function(cid){ var c=catById(cid); if(!c)return; var pres=0; months.forEach(function(mm){ var p=presFor(cid,mm.y); if(p)pres+=(typeof presMesDe==='function'?presMesDe(p,mm.y,mm.m):mensual(p)); }); var real=0; list.forEach(function(m){ if(m.categoriaId===cid)real+=num(m.importe); }); if(pres===0&&real===0)return; var esGasto=(c.tipo==='gasto'); var ratio=pres?real/pres:(real?2:0); var dev=esGasto?(pres-real):(real-pres); var bg='transparent'; if(esGasto){ bg=ratio<=1?'#dcfce7':ratio<=1.1?'#fef9c3':'#fee2e2'; if(real>pres+0.005)overList.push(c.nombre); } else { bg=ratio>=1?'#dcfce7':ratio>=0.9?'#fef9c3':'#fee2e2'; } var pct=pres?Math.round(real/pres*100):0; var rowHtml='<tr><td>'+_infEsc(c.nombre)+' <span class="muted">('+_infEsc(c.grupo)+')</span></td><td class="num">'+fmt(pres)+'</td><td class="num">'+fmt(real)+'</td><td class="num">'+(dev>=0?'+':'')+fmt(dev)+'</td><td class="num" style="background:'+bg+'">'+(pres?pct+'%':'—')+'</td></tr>'; if(esGasto){ gasRows+=rowHtml; tPresG+=pres; tRealG+=real; } else { ingRows+=rowHtml; tPresI+=pres; tRealI+=real; } });
   var _presSub=function(lbl,tp,tr,esG){ var d=esG?(tp-tr):(tr-tp); return '<tr class="tot"><td>'+lbl+'</td><td class="num">'+fmt(tp)+'</td><td class="num">'+fmt(tr)+'</td><td class="num">'+(d>=0?'+':'')+fmt(d)+'</td><td class="num">'+(tp?Math.round(tr/tp*100)+'%':'—')+'</td></tr>'; };
   var presBody='';
   if(ingRows)presBody+='<tr class="sub"><td colspan="5">INGRESOS</td></tr>'+ingRows+_presSub('Total ingresos',tPresI,tRealI,false);
@@ -1327,9 +1327,15 @@ function renderPresDesglose(){
     const _c=catById(m.categoriaId); const _sg=(_c&&m.tipo&&m.tipo!==_c.tipo)?-1:1; // regularización = signo opuesto
     (realCat[m.categoriaId]=realCat[m.categoriaId]||new Array(12).fill(0))[mi]+=_sg*num(m.importe);
   });
+  /* [23-dic-2026 · Carlos] Dividendos «Real» = lo cobrado de las dos carteras (Compartida incluida; lo cobrado en acciones, por su
+     valor) + la devolución de Hacienda, no los apuntes del banco, que no traen la Compartida (calDivCobradoMes, 19-calendario). */
+  try{ const _cd=(DB.categorias||[]).find(c=>(c.nombre||'').toLowerCase()==='dividendos');
+    if(_cd && typeof calDivCobradoMes==='function') realCat[_cd.id]=calDivCobradoMes(year); }catch(e){}
   // Presupuestado mensual por categoría (constante según frecuencia)
   const presMens={};
   DB.categorias.forEach(c=>{ const p=presFor(c.id,year); presMens[c.id]= p?mensual(p):0; });
+  /* [23-dic-2026] presupuesto de cada mes: dividendos y pagas extra van repartidos por meses (presMesDe, n-13) */
+  const presM=(cid,mi)=>{ const p=presFor(cid,year); return p?((typeof presMesDe==='function')?presMesDe(p,year,mi):mensual(p)):0; };
   const realOf=(cid,mi)=>(realCat[cid]||[])[mi]||0;
   const realYear=cid=>{ const a=realCat[cid]; return a?a.reduce((s,v)=>s+v,0):0; };
   const short=MESES.map(m=>m.slice(0,3).replace(/^./,x=>x.toUpperCase()));
@@ -1344,7 +1350,7 @@ function renderPresDesglose(){
   // Par de filas Pres./Real de un concepto
   const conceptRows=(c)=>{
     const b=presMens[c.id]||0, esG=c.tipo==='gasto'; let bTds='',rTds='',bTot=0,rTot=0;
-    for(let mi=0;mi<12;mi++){ bTds+=cellB(b); bTot+=b; const r=realOf(c.id,mi); rTds+=cellR(r,b,esG); rTot+=r; }
+    for(let mi=0;mi<12;mi++){ const bm=presM(c.id,mi); bTds+=cellB(bm); bTot+=bm; const r=realOf(c.id,mi); rTds+=cellR(r,bm,esG); rTot+=r; }
     const ok = esG ? (rTot<=bTot+0.005) : (rTot>=bTot-0.005);
     const rColor=(bTot>0&&rTot>0)?` style="color:${ok?'#16a34a':'#dc2626'}"`:'';
     return `<tr class="dg-pres">`+
@@ -1367,9 +1373,9 @@ function renderPresDesglose(){
   const ingCats=DB.categorias.filter(c=>c.tipo==='ingreso'), gasCats=DB.categorias.filter(c=>c.tipo==='gasto');
   const sumMonth=(cats,fn)=>{ const a=new Array(12).fill(0); for(let mi=0;mi<12;mi++) cats.forEach(c=>a[mi]+=fn(c,mi)); return a; };
   const ingReal=sumMonth(ingCats,(c,mi)=>realOf(c.id,mi));
-  const ingPres=sumMonth(ingCats,c=>presMens[c.id]||0);
+  const ingPres=sumMonth(ingCats,(c,mi)=>presM(c.id,mi));
   const gasReal=sumMonth(gasCats,(c,mi)=>realOf(c.id,mi));
-  const gasPres=sumMonth(gasCats,c=>presMens[c.id]||0);
+  const gasPres=sumMonth(gasCats,(c,mi)=>presM(c.id,mi));
   const combo=(a,b,sg)=>a.map((v,i)=>v+sg*b[i]);
   const ahoPrev=combo(ingPres,gasPres,-1), ahoLog=combo(ingReal,gasReal,-1);
   const sumRow=(lbl,arr,cls,signo)=>{
