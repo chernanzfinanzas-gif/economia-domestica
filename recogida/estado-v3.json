@@ -1,24 +1,29 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-22T21:45",
+ "generado": "2026-12-23T08:37",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-22T19:46",
+  "cuando": "2026-12-23T08:37",
   "ficheros": [
-   "recogida/publicaciones/AMP.json",
-   "recogida/publicaciones/BKT.json",
-   "recogida/publicaciones/CAF.json",
-   "recogida/publicaciones/CEV.json",
-   "recogida/publicaciones/GEST.json",
+   "recogida/publicaciones/ALQ.json",
+   "recogida/publicaciones/APG.json",
+   "recogida/publicaciones/ATSI.json",
+   "recogida/publicaciones/BKY.json",
+   "recogida/publicaciones/BYTE.json",
+   "recogida/publicaciones/CLR.json",
+   "recogida/publicaciones/EBROM.json",
    "recogida/publicaciones/GGR.json",
-   "recogida/publicaciones/MAP.json",
-   "recogida/publicaciones/NXT.json",
-   "recogida/publicaciones/UNI.json",
-   "recogida/publicaciones/dias/2026-12.json",
-   "fichas/_evolucion.json",
-   "fichas/_evolucion_series.json"
+   "recogida/publicaciones/GIGA.json",
+   "recogida/publicaciones/LLN.json",
+   "recogida/publicaciones/MAKS.json",
+   "recogida/publicaciones/SEC.json",
+   "recogida/publicaciones/SNG.json",
+   "recogida/publicaciones/VYT.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-11.json",
+   "recogida/publicaciones/dias/2026-12.json"
   ]
  },
  "rechazos": [
