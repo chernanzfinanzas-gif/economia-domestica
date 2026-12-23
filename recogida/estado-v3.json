@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-23T09:45",
+ "generado": "2026-12-23T17:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
@@ -15,10 +15,7 @@
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
- "rechazos": [
-  "NO SUBE fichas/_evolucion.json: ruta fuera de la lista blanca",
-  "NO SUBE fichas/_evolucion_series.json: ruta fuera de la lista blanca"
- ],
+ "rechazos": [],
  "descargas_pendientes": [
   {
    "clase": "fallido",
