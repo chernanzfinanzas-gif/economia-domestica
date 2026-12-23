@@ -189,8 +189,8 @@
 "ticker": "BYTE",
 "symbol": "BYTE.MC",
 "desde": "2026-01-02",
-"hasta": "2026-12-21",
-"n": 249
+"hasta": "2026-12-22",
+"n": 250
 },
 {
 "ticker": "CABK",
@@ -287,8 +287,8 @@
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-21",
-"n": 4087
+"hasta": "2026-12-22",
+"n": 4088
 },
 {
 "ticker": "DIA",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-21",
-"n": 3940
+"hasta": "2026-12-22",
+"n": 3941
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-21",
-"n": 4085
+"hasta": "2026-12-22",
+"n": 4086
 },
 {
 "ticker": "UNI",
