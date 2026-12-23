@@ -1,28 +1,17 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-23T08:37",
+ "generado": "2026-12-23T09:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-23T08:37",
+  "cuando": "2026-12-23T09:45",
   "ficheros": [
-   "recogida/publicaciones/ALQ.json",
-   "recogida/publicaciones/APG.json",
-   "recogida/publicaciones/ATSI.json",
    "recogida/publicaciones/BKY.json",
-   "recogida/publicaciones/BYTE.json",
-   "recogida/publicaciones/CLR.json",
-   "recogida/publicaciones/EBROM.json",
    "recogida/publicaciones/GGR.json",
-   "recogida/publicaciones/GIGA.json",
    "recogida/publicaciones/LLN.json",
-   "recogida/publicaciones/MAKS.json",
    "recogida/publicaciones/SEC.json",
-   "recogida/publicaciones/SNG.json",
    "recogida/publicaciones/VYT.json",
-   "recogida/publicaciones/_indice.json",
-   "recogida/publicaciones/dias/2026-11.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
