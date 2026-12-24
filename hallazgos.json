@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-12-21",
+  "generadoEl": "2026-12-24",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
@@ -789,20 +789,20 @@
           "estado": "activa",
           "resueltoEl": null,
           "desenlace": null,
-          "resumen": "Altria y Japan Tobacco quieren comprar Imperial Brands, dueña del 50,01 % de Logista, y Altria prevé vender en torno al 20 % de Logista para no tener que lanzar una OPA sobre ella. Interés confirmado el 26-nov-2026 (cuatro propuestas no vinculantes entre el 12 y el 21-dic: £36,40, £37,40, £38,00 y £38,50 por acción; Imperial las ha rechazado todas, aunque sigue dispuesta a negociar). Si hay compra, Altria venderá en torno al 20 % de Logista (≈960 M€) para quedarse por debajo del 30 % y NO lanzar OPA sobre Logista: no hay prima para los minoritarios y hay un paquete grande pendiente de colocar. Riesgo para el beneficio: el préstamo de caja a Imperial (Imperial debía unos £2.300 M a Logista a 30-sep) dio 74,7 M€ de intereses en 2026, el 19 % del beneficio antes de impuestos; Altria no ha dicho qué hará con él. Plazo: Altria anuncia oferta firme o se retira el 24-dic a las 18:00 de Madrid, salvo prórroga. Si hay oferta firme y el préstamo se cancela, proponer revisión extraordinaria de Valoración y Tesis.",
+          "resumen": "Altria y Japan Tobacco tienen hasta el 15-ene-2027 para lanzar oferta firme por Imperial Brands, dueña del 50,01 % de Logista, y Altria prevé vender en torno al 20 % de Logista para no tener que lanzar una OPA sobre ella. El 23-dic subieron su propuesta a £40 por acción más dividendos, tras cuatro rechazos (£36,40, £37,40, £38,00 y £38,50); el 24-dic el consejo de Imperial dijo por unanimidad que se inclina a recomendarla si se hace firme y se acuerdan las demás condiciones, y el Takeover Panel autorizó la prórroga. Sigue sin ser una oferta firme. Si hay compra, Altria tiene intención de vender ese paquete (casi 1.000 M€) al cierre o antes, para quedarse por debajo del 30 % y NO lanzar OPA sobre Logista: no hay prima para los minoritarios y hay un paquete grande pendiente de colocar; comprador y forma, sin dato. La propia Altria avisa de que la venta podría no hacerse. Riesgo para el beneficio: el préstamo de caja a Imperial (2.669 M€ a 30-sep) dio 74,7 M€ de intereses en 2026, el 19 % del beneficio antes de impuestos; Altria avisó el 21-dic de que puede verse afectado si Logista deja de ser filial, sin decir qué hará. Plazo: 15-ene-2027 a las 18:00 de Madrid, salvo otra prórroga. Si hay oferta firme y el préstamo se cancela o cambia, o si vuelve a haber OPA sobre Logista, proponer revisión extraordinaria de Valoración y Tesis.",
           "tipo": "otro",
           "naturaleza": "situacion",
           "severidad": "alta",
           "origen": "chat 2026-12-21 (petición de Carlos: hecho a vigilar)",
-          "fecha": "2026-12-21",
-          "fuente": "https://www.nasdaq.com/press-release/altria-response-media-speculation-possible-offer-imperial-brands-plc-2026-11-26",
+          "fecha": "2026-12-24",
+          "fuente": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-Regarding-Best-and-Final-Proposal-for-Imperial-Brands-plc/default.aspx",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "",
           "precioIntervenidoDesde": null,
           "ultimaNovedad": {
-            "fecha": "2026-12-21",
-            "texto": "21-dic: cuarta propuesta (£38,50 + dividendos) rechazada por unanimidad por Imperial; Altria confirma que bajaría su parte en Logista por debajo del 30 % para evitar la OPA. Logista cierra a 36,10 € (−9,21 %)."
+            "fecha": "2026-12-24",
+            "texto": "24-dic: no hay oferta firme, hay prórroga hasta el 15-ene-2027 a las 18:00 de Madrid. Altria y Japan Tobacco subieron el 23-dic a £40 por acción, propuesta «final», y el consejo de Imperial se inclina por unanimidad a recomendarla si llega la oferta firme y se acuerda el resto. Logista cae un 1,44 % en media sesión, a unos 37,00 € (calculado sobre los 37,54 € del día 23)."
           }
         },
         {
