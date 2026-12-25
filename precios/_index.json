@@ -1,7 +1,7 @@
 {
-"actualizado": "2026-12-24",
+"actualizado": "2026-12-25",
 "ventana_dias": 10,
-"ventana_desde": "2026-12-14",
+"ventana_desde": "2026-12-15",
 "tickers": [
 {
 "ticker": "A3M",
@@ -943,146 +943,7 @@
 }
 ],
 "fallos": [],
-"corregidos": [
-{
-"ticker": "APAM",
-"fecha": "2026-12-24",
-"anterior": 34.86,
-"nuevo": 34.76
-},
-{
-"ticker": "ARM",
-"fecha": "2026-12-24",
-"anterior": 13.0,
-"nuevo": 11.9
-},
-{
-"ticker": "AZK",
-"fecha": "2026-12-24",
-"anterior": 10.2,
-"nuevo": 10.25
-},
-{
-"ticker": "BKT",
-"fecha": "2026-12-24",
-"anterior": 13.24,
-"nuevo": 13.235
-},
-{
-"ticker": "CBAV",
-"fecha": "2026-12-24",
-"anterior": 53.2,
-"nuevo": 53.6
-},
-{
-"ticker": "CCEP",
-"fecha": "2026-12-24",
-"anterior": 108.4,
-"nuevo": 108.2
-},
-{
-"ticker": "CMO",
-"fecha": "2026-12-24",
-"anterior": 40.2,
-"nuevo": 38.6
-},
-{
-"ticker": "COL",
-"fecha": "2026-12-24",
-"anterior": 5.1,
-"nuevo": 5.095
-},
-{
-"ticker": "ECO",
-"fecha": "2026-12-24",
-"anterior": 3.21,
-"nuevo": 3.3
-},
-{
-"ticker": "EDR",
-"fecha": "2026-12-24",
-"anterior": 4.68,
-"nuevo": 4.675
-},
-{
-"ticker": "ENC",
-"fecha": "2026-12-24",
-"anterior": 2.09,
-"nuevo": 2.086
-},
-{
-"ticker": "EZE",
-"fecha": "2026-12-24",
-"anterior": 5.38,
-"nuevo": 5.372
-},
-{
-"ticker": "IBG",
-"fecha": "2026-12-24",
-"anterior": 16.6,
-"nuevo": 16.45
-},
-{
-"ticker": "IMC",
-"fecha": "2026-12-24",
-"anterior": 3.84,
-"nuevo": 3.73
-},
-{
-"ticker": "ISUR",
-"fecha": "2026-12-24",
-"anterior": 17.1,
-"nuevo": 16.8
-},
-{
-"ticker": "LIB",
-"fecha": "2026-12-24",
-"anterior": 3.01,
-"nuevo": 2.91
-},
-{
-"ticker": "MAP",
-"fecha": "2026-12-24",
-"anterior": 4.11,
-"nuevo": 4.106
-},
-{
-"ticker": "RJF",
-"fecha": "2026-12-24",
-"anterior": 2.62,
-"nuevo": 2.59
-},
-{
-"ticker": "SAB",
-"fecha": "2026-12-24",
-"anterior": 3.41,
-"nuevo": 3.413
-},
-{
-"ticker": "SCYR",
-"fecha": "2026-12-24",
-"anterior": 4.61,
-"nuevo": 4.612
-},
-{
-"ticker": "TEF",
-"fecha": "2026-12-24",
-"anterior": 3.75,
-"nuevo": 3.748
-},
-{
-"ticker": "UNI",
-"fecha": "2026-12-24",
-"anterior": 3.12,
-"nuevo": 3.118
-},
-{
-"ticker": "VYT",
-"fecha": "2026-12-24",
-"anterior": 13.4,
-"nuevo": 13.2
-}
-],
+"corregidos": [],
 "revisar": [
 {
 "ticker": "BYTE",
