@@ -1,13 +1,15 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-24T19:45",
+ "generado": "2026-12-25T08:36",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-24T19:45",
+  "cuando": "2026-12-25T08:36",
   "ficheros": [
-   "recogida/publicaciones/DESA.json",
+   "recogida/publicaciones/FER.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-11.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
