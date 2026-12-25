@@ -154,8 +154,8 @@
 "ticker": "ATSI",
 "symbol": "ATSI.MC",
 "desde": "2024-10-03",
-"hasta": "2026-12-23",
-"n": 568
+"hasta": "2026-12-24",
+"n": 569
 },
 {
 "ticker": "AZK",
@@ -231,8 +231,8 @@
 "ticker": "CEV",
 "symbol": "CEV.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-23",
-"n": 4089
+"hasta": "2026-12-24",
+"n": 4090
 },
 {
 "ticker": "CIE",
@@ -287,8 +287,8 @@
 "ticker": "DESA",
 "symbol": "DESA.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-23",
-"n": 4089
+"hasta": "2026-12-24",
+"n": 4090
 },
 {
 "ticker": "DIA",
@@ -567,8 +567,8 @@
 "ticker": "LLYC",
 "symbol": "LLYC.MC",
 "desde": "2021-07-22",
-"hasta": "2026-12-23",
-"n": 1389
+"hasta": "2026-12-24",
+"n": 1390
 },
 {
 "ticker": "LOG",
@@ -623,8 +623,8 @@
 "ticker": "MTB",
 "symbol": "MTB.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-23",
-"n": 4088
+"hasta": "2026-12-24",
+"n": 4089
 },
 {
 "ticker": "MTS",
@@ -651,8 +651,8 @@
 "ticker": "NEA",
 "symbol": "NEA.MC",
 "desde": "2000-01-03",
-"hasta": "2026-12-23",
-"n": 6875
+"hasta": "2026-12-24",
+"n": 6876
 },
 {
 "ticker": "NTGY",
@@ -826,8 +826,8 @@
 "ticker": "SEC",
 "symbol": "SEC.MC",
 "desde": "2011-07-28",
-"hasta": "2026-12-23",
-"n": 3942
+"hasta": "2026-12-24",
+"n": 3943
 },
 {
 "ticker": "SLR",
@@ -903,8 +903,8 @@
 "ticker": "UBS",
 "symbol": "UBS.MC",
 "desde": "2011-01-03",
-"hasta": "2026-12-23",
-"n": 4087
+"hasta": "2026-12-24",
+"n": 4088
 },
 {
 "ticker": "UNI",
@@ -943,7 +943,14 @@
 }
 ],
 "fallos": [],
-"corregidos": [],
+"corregidos": [
+{
+"ticker": "BYTE",
+"fecha": "2026-12-24",
+"anterior": 5.3,
+"nuevo": 4.0
+}
+],
 "revisar": [
 {
 "ticker": "BYTE",
