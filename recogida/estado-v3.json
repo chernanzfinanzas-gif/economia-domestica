@@ -1,11 +1,11 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-26T12:35",
+ "generado": "2026-12-26T12:45",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-26T12:35",
+  "cuando": "2026-12-26T12:36",
   "ficheros": [
    "recogida/publicaciones/AENA.json",
    "recogida/publicaciones/AIR.json",
@@ -606,6 +606,18 @@
    "ticker": "LOG",
    "que": "Vigilar la venta de Imperial Brands (dueña del 50,01 % de Logista) a Altria y Japan Tobacco: jueves 24-dic a las 18:00 de Madrid, oferta firme, prórroga o retirada",
    "detalle": "Sin señal: es un hecho de propiedad (bitácora 21-dic 13:10, 21:45 y 22:00; aviso soc-otro-imperial-venta en la app). El 24-dic: apuntar el resultado en la bitácora y en el aviso (ultimaNovedad y fecha). Si hay oferta firme: mirar cuándo y cómo se coloca el ~20 % de Logista y qué pasa con el préstamo de caja a Imperial (74,7 M€ de intereses en 2026, 19 % del beneficio antes de impuestos); si Altria anuncia que termina el préstamo, proponer revisión extraordinaria de Valoración y Tesis de LOG. Si Altria se retira: cerrar el aviso y volver al estado anterior al 26-nov.",
+   "estado": "abierto",
+   "resuelto": null,
+   "como": null,
+   "comprobado": null
+  },
+  {
+   "id": "P4a19df86",
+   "creado": "2026-12-26T12:36",
+   "origen": "pase de novedades",
+   "ticker": "",
+   "que": "La recogida no pudo con alguna empresa (siguió con las demás)",
+   "detalle": "RECOGIDA CON FALLOS EN 1 EMPRESA(S) (RECOGIDA 2026-12-26 10:00 · modo completo): BYTE: PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\carlo\\\\OneDrive\\\\CoWork Análisis Financiero\\\\A",
    "estado": "abierto",
    "resuelto": null,
    "como": null,
