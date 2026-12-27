@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generadoEl": "2026-12-24",
+  "generadoEl": "2026-12-27",
   "fuenteDeVerdad": "El §10.5 del Excel de Vigilancia manda sobre este fichero.",
   "empresas": {
     "A3M": {
       "empresa": "Atresmedia",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -119,7 +119,7 @@
       "cobertura": {
         "semanal": "2026-12-21",
         "trimestral": "2026-07-29",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -146,7 +146,7 @@
       "empresa": "Aena",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -195,7 +195,7 @@
       "empresa": "Amadeus",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -279,7 +279,7 @@
       "empresa": "Azkoyen",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -328,7 +328,7 @@
       "empresa": "Bankinter",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -339,7 +339,7 @@
       "empresa": "CIE",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -368,7 +368,7 @@
       "cobertura": {
         "semanal": "2026-12-21",
         "trimestral": "2026-08-23",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -422,7 +422,7 @@
       "empresa": "Endesa",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -492,7 +492,7 @@
       "empresa": "Enagas",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -603,7 +603,7 @@
       "empresa": "Faes Farma",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -646,7 +646,7 @@
       "empresa": "Fluidra",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -688,7 +688,7 @@
       "empresa": "Iberdrola",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -769,7 +769,7 @@
       "empresa": "Inditex",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -780,7 +780,7 @@
       "empresa": "Logista",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -860,7 +860,7 @@
       "empresa": "Mapfre",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -933,7 +933,7 @@
       "empresa": "Miquel y Costas",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -991,7 +991,7 @@
       "empresa": "Naturgy",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1053,7 +1053,7 @@
       "empresa": "Prim",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1142,6 +1142,24 @@
           "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
+        },
+        {
+          "id": "soc-otro-2026-12-21",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "El Consejo CESA a Fernando Oliveros Arreaga como Primer Ejecutivo tras seis años y nombra a Iñigo Duque Echevarría, CFO desde julio de 2026, nuevo Director General. El 23-dic Oliveros dimite también como consejero. Llega en plena fusión con Teyder y negociación de Newpath Med. Motivo del cese: Pte. Revisión.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-21",
+          "fuente": "CNMV IP 3457 (21-dic-2026) e IP 3461 (23-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ],
       "revisiones": [
@@ -1160,7 +1178,7 @@
       "empresa": "Redeia",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1267,7 +1285,7 @@
       "empresa": "Repsol",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1393,7 +1411,7 @@
     "SAB": {
       "empresa": "Banco Sabadell",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -1448,7 +1466,7 @@
       "empresa": "Santander",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1461,15 +1479,15 @@
           "tipo": "opa",
           "naturaleza": "situacion",
           "severidad": "alta",
-          "origen": "revisión de alertas 2026-11-15 (lista de comunicaciones CNMV/BME del PC, 8 a 15-nov)",
-          "fecha": "2026-11-12",
-          "fuente": "CNMV OIR 43617 / 43621 (12-nov-2026)",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-23",
+          "fuente": "CNMV OIR 44215 y 44218 (23-dic-2026)",
           "exigeAccion": false,
           "precioIntervenido": null,
           "precioIntervenidoPorque": "La oferta la lanza Santander SOBRE su filial brasileña; no es una oferta sobre Santander. Su cotización no está intervenida: es dilución (~1,1 % del capital), no un techo.",
           "ultimaNovedad": {
-            "fecha": "2026-11-12",
-            "texto": "12-nov-2026: Santander mejora un 5 % la ecuación de canje de la oferta sobre el ~10 % de Santander Brasil que no controla: 0,4260 acciones nuevas por unit/ADS (antes 0,4056) y 0,2130 por acción ordinaria o preferente (antes 0,2028); ajustada por dividendos, 0,4246 / 0,2124 / 0,2122. Con aceptación total emitiría unos 166 M de acciones nuevas (~1,1 % del capital) y la contraprestación máxima sería ~1.900 M€. Junta extraordinaria convocada (telemática) para el 14-dic (1ª) o, previsiblemente, 15-dic-2026 (2ª) para aprobar las ampliaciones. Fuente CNMV OIR 43617 y 43621."
+            "fecha": "2026-12-23",
+            "texto": "23-dic-2026: lanzada la oferta de canje sobre el ~10 % de Santander Brasil. Ecuación ajustada: 0,4246 acciones nuevas de Santander por unit/ADS, 0,2124 por acción ordinaria y 0,2122 por preferente; hasta ~166 M de acciones nuevas (~1,1 % del capital), contraprestación máxima ~1.700 M€. Aceptación inicial hasta el 28-ene-2027 más 30 días naturales. Exención de folleto para las acciones nuevas."
           },
           "precioIntervenidoDesde": null
         },
@@ -1555,7 +1573,7 @@
       "empresa": "Telefónica",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1655,7 +1673,7 @@
     "TLGO": {
       "empresa": "TLGO.MC",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1682,7 +1700,7 @@
       "empresa": "Vidrala",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1725,7 +1743,7 @@
       "cobertura": {
         "semanal": "2026-12-21",
         "trimestral": "2026-07-29",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1801,7 +1819,7 @@
       "empresa": "Línea Directa",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -1812,7 +1830,7 @@
       "empresa": "BBVA",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1845,6 +1863,24 @@
           "vigenteHasta": "2026-12-26",
           "resueltoEl": null,
           "desenlace": null
+        },
+        {
+          "id": "soc-otro-2026-12-21",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "BBVA se excluye voluntariamente de la Bolsa de Londres (cotización secundaria) por su escaso volumen: último día de negociación en Londres el 21-ene-2027, efectiva el 22-ene-2027. Mantiene su cotización principal en las bolsas españolas (SIBE); sin impacto para quien tiene las acciones en España.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-21",
+          "fuente": "CNMV OIR 44179 y 44180 (21-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ],
       "revisiones": [],
@@ -1855,7 +1891,7 @@
       "empresa": "Merlin Properties",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1927,7 +1963,7 @@
       "empresa": "CaixaBank",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [],
       "revisiones": [],
@@ -1938,7 +1974,7 @@
       "empresa": "Arteche",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1966,7 +2002,7 @@
       "empresa": "Gestamp",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -1987,6 +2023,24 @@
           "plazoDias": 7,
           "vencePlazoEl": "2026-10-14",
           "notaEmitida": true
+        },
+        {
+          "id": "soc-otro-2026-12-22",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Relevo en la dirección ejecutiva: desde el 1-ene-2027 Patricia Riberas López es Consejera Delegada y primera ejecutiva; Francisco José Riberas Mera deja de ser primer ejecutivo pero sigue como Presidente del Consejo. Sucesión planificada dentro de la familia de control.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-22",
+          "fuente": "CNMV OIR 44188 (22-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ],
       "revisiones": [
@@ -2005,7 +2059,7 @@
       "empresa": "Rovi",
       "cobertura": {
         "semanal": "2026-12-21",
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2026,6 +2080,24 @@
           "plazoDias": 7,
           "vencePlazoEl": "2026-10-14",
           "notaEmitida": true
+        },
+        {
+          "id": "soc-otro-2026-12-21",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "ROVI Pharma Industrial Services modifica el contrato de fabricación de jeringas precargadas con una farmacéutica global (comunicado el 25-abr-2024): se reducen los volúmenes anuales comprometidos y se libera en gran medida la reserva de capacidad de esa línea. La compañía lo califica de «sustancialmente neutro en términos económicos».",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-21",
+          "fuente": "CNMV IP 3458 (21-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ],
       "revisiones": [
@@ -2043,7 +2115,7 @@
     "CIRSA": {
       "empresa": "Cirsa Enterprises, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2073,7 +2145,7 @@
     "ANE": {
       "empresa": "Acciona Energía",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2137,7 +2209,7 @@
     "OLE": {
       "empresa": "Deoleo, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2167,7 +2239,7 @@
     "AEDAS": {
       "empresa": "AEDAS Homes, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2212,7 +2284,7 @@
     "ADX": {
       "empresa": "Audax Renovables, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2235,7 +2307,7 @@
     "OHLA": {
       "empresa": "OHLA, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2290,7 +2362,7 @@
     "TRE": {
       "empresa": "Técnicas Reunidas, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2314,7 +2386,7 @@
     "MEL": {
       "empresa": "Meliá Hotels",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2354,7 +2426,7 @@
     "NYE": {
       "empresa": "Nyesa Valores Corporación, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2381,7 +2453,7 @@
     "AMP": {
       "empresa": "Amper, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2405,7 +2477,7 @@
     "CEV": {
       "empresa": "Cevasa",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2445,7 +2517,7 @@
     "R4": {
       "empresa": "Renta 4 Banco",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [],
@@ -2456,7 +2528,7 @@
     "SCYR": {
       "empresa": "Sacyr",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -2464,7 +2536,7 @@
     "FCC": {
       "empresa": "FCC",
       "cobertura": {
-        "universo": "2026-12-06",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2506,7 +2578,7 @@
     "UNI": {
       "empresa": "Unicaja",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2540,7 +2612,7 @@
     "ANA": {
       "empresa": "Acciona",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2600,7 +2672,7 @@
     "ACX": {
       "empresa": "Acerinox",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [],
@@ -2611,7 +2683,7 @@
     "AIR": {
       "empresa": "Airbus",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -2619,7 +2691,7 @@
     "FER": {
       "empresa": "Ferrovial",
       "cobertura": {
-        "universo": "2026-12-06",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2658,7 +2730,7 @@
     "MTS": {
       "empresa": "ArcelorMittal",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -2666,7 +2738,7 @@
     "IDR": {
       "empresa": "Indra",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2705,7 +2777,7 @@
     "GRF": {
       "empresa": "GRF",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2729,7 +2801,7 @@
     "COL": {
       "empresa": "Inmobiliaria Colonial",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2753,14 +2825,14 @@
     "ALM": {
       "empresa": "ALM",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "PUIG": {
       "empresa": "Puig",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2802,14 +2874,14 @@
     "GRE": {
       "empresa": "GRE",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ENO": {
       "empresa": "Elecnor",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2837,7 +2909,7 @@
     "CAF": {
       "empresa": "CAF",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -2845,14 +2917,14 @@
     "MAKS": {
       "empresa": "MAKS",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "HOME": {
       "empresa": "Neinor Homes",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2876,28 +2948,28 @@
     "LLN": {
       "empresa": "LLN",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "RLIA": {
       "empresa": "RLIA",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "MVC": {
       "empresa": "MVC",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "PHM": {
       "empresa": "PharmaMar",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -2921,7 +2993,7 @@
     "PSG": {
       "empresa": "Prosegur",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -2929,7 +3001,7 @@
     "ENC": {
       "empresa": "ENC",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2956,21 +3028,21 @@
     "GSJ": {
       "empresa": "GSJ",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "TUB": {
       "empresa": "TUB",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "NXT": {
       "empresa": "NXT",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -2988,13 +3060,31 @@
           "fuente": "CNMV OIR 43757 (19-nov-2026)",
           "exigeAccion": false,
           "caducaEl": "2026-12-19"
+        },
+        {
+          "id": "soc-otro-2026-12-21",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Acuerdo vinculante (18-dic) para comprar el 51 % del grupo textil portugués CBI por 2,8 M€ (2,5 M€ en ampliación de capital en la cabecera y 0,3 M€ en compra de acciones), unas 3 veces EBITDA; cierre sujeto a due diligence. La junta extraordinaria del 22-dic-2026 aprobó todas las propuestas, entre ellas la emisión de obligaciones convertibles para financiar adquisiciones del plan 2026-2030 (precio de conversión 0,965 € según la presentación).",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-22",
+          "fuente": "CNMV OIR 44160 (21-dic), 44196 (22-dic) y 44225 (23-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ]
     },
     "ALNT": {
       "empresa": "Alantra Partners",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3018,21 +3108,21 @@
     "RJF": {
       "empresa": "RJF",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ARM": {
       "empresa": "ARM",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "AI": {
       "empresa": "AI",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3055,7 +3145,7 @@
     "NEA": {
       "empresa": "Nicolás Correa",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3079,35 +3169,35 @@
     "VOC": {
       "empresa": "VOC",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ADZ": {
       "empresa": "ADZ",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "EZE": {
       "empresa": "EZE",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "REN": {
       "empresa": "REN",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "CCEP": {
       "empresa": "Coca-Cola Europacific",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3134,14 +3224,14 @@
     "CLNX": {
       "empresa": "CLNX",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "IBG": {
       "empresa": "Iberpapel",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3165,7 +3255,7 @@
     "ORY": {
       "empresa": "ORY",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3195,14 +3285,14 @@
     "DIA": {
       "empresa": "DIA",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "RIO": {
       "empresa": "Bodegas Riojanas, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3232,14 +3322,14 @@
     "EAT": {
       "empresa": "EAT",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "SOL": {
       "empresa": "SOL",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3263,15 +3353,15 @@
     "DESA": {
       "empresa": "DESA",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
           "id": "soc-otro-2026-12-01",
           "abiertoEl": "2026-12-06",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "resuelta",
+          "resueltoEl": "2026-12-24",
+          "desenlace": "Ampliación cerrada: suscritas las 266.979 acciones nuevas (5.019.205,20 €); demanda 1,12 veces; sin periodo discrecional (OIR 44230, 24-dic-2026).",
           "resumen": "Ampliación de capital dineraria con derecho de suscripción preferente: 266.979 acciones nuevas (3 por cada 20; +15 % del capital) a 18,80 €, 5,02 M€ efectivos, con suscripción incompleta. Periodo preferente del 4 al 17-dic-2026; colocadora GVC Gaesco. La junta extraordinaria del 1-dic lo aprobó por unanimidad (86 % del capital presente). Destino de los fondos: Pte. Revisión.",
           "tipo": "otro",
           "naturaleza": "hecho",
@@ -3287,50 +3377,50 @@
     "ECO": {
       "empresa": "ECO",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "GAM": {
       "empresa": "GAM",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ISUR": {
       "empresa": "ISUR",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "LIB": {
       "empresa": "LIB",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "MTB": {
       "empresa": "MTB",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ATRY": {
       "empresa": "ATRY",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
           "id": "soc-otro",
           "abiertoEl": "2026-11-15",
-          "estado": "activa",
-          "resueltoEl": null,
-          "desenlace": null,
+          "estado": "resuelta",
+          "resueltoEl": "2026-12-23",
+          "desenlace": "Reordenación ejecutada el 23-dic-2026 (OIR 44219 a 44222); sigue en el hallazgo soc-otro-2026-12-23.",
           "resumen": "Reordenación de la deuda financiera. 12-nov-2026: préstamo puente de 8 M€ de The Nimo's Holding (sociedad vinculada al consejero Josep Mª Echarri), con garantía de cinco filiales, al Euribor 3M + 3,5 %, para amortizar al vencimiento (17-nov-2026) las obligaciones convertibles de 2020; vence al cierre de la reordenación o el 31-dic-2026. Asamblea de bonistas el 2-dic (1ª) / 3-dic-2026 (2ª) para novar los convertibles de 2023 (13,3 + 11,7 M€): vencimiento al 30-sep-2033, nuevo tipo, precio de conversión rebajado hasta un mínimo de 3,25 €/acción y subordinación a una nueva financiación senior. Junta extraordinaria de accionistas el 27-nov-2026. Además dimite la consejera Miriam González Durántez (presidía Nombramientos y Retribuciones) por su candidatura política. Importe y condiciones de la nueva financiación senior: Pte. Revisión.",
           "tipo": "otro",
           "naturaleza": "situacion",
@@ -3346,13 +3436,31 @@
             "fecha": "2026-12-04",
             "texto": "La junta extraordinaria del 27-nov-2026 aprueba los acuerdos y la asamblea de bonistas del 2-dic (90 % del nominal) aprueba novar los convertibles de 2023: vencimiento al 30-sep-2033, nuevo tipo, menor precio de conversión y subordinación a una nueva financiación senior. Eficacia condicionada a firmar esa financiación senior y el contrato entre acreedores antes del 31-dic-2026."
           }
+        },
+        {
+          "id": "soc-otro-2026-12-23",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Atrys ejecuta la reordenación de su deuda (23-dic-2026): préstamo senior de 15 M€ con Andbank (TLA, 6,91 % fijo, 6 cuotas semestrales de 2,5 M€ de jun-2027 a dic-2029; refinancia la línea de crédito de 15 M€, sin deuda adicional) y préstamo senior de 21 M€ con accionistas y entidades vinculadas (TLB). Novación de los bonos convertibles contingentes: el precio de conversión baja de 7,00 € a 3,25 € por acción, con un máximo de 13.441.133 acciones nuevas a emitir, dentro del límite del 20 % del capital (art. 511 LSC). La empresa prevé reducir más de un 50 % sus gastos financieros en 2027 frente a 2025 (ahorro estimado de 9-10 M€/año). Dilución potencial relevante si se convierten.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-23",
+          "fuente": "CNMV OIR 44219, 44220, 44221 y 44222 (23-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ]
     },
     "CASH": {
       "empresa": "Prosegur Cash",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -3360,7 +3468,7 @@
     "IMC": {
       "empresa": "Inmocemento",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -3368,21 +3476,21 @@
     "LGT": {
       "empresa": "LGT",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "NTH": {
       "empresa": "NTH",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "SQRL": {
       "empresa": "SQRL",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3406,7 +3514,7 @@
     "CBAV": {
       "empresa": "Clínica Baviera",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": []
@@ -3414,7 +3522,7 @@
     "CLR": {
       "empresa": "Clerhp Estructuras, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3437,7 +3545,7 @@
     "CMO": {
       "empresa": "Cementos Molins, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3460,14 +3568,14 @@
     "DOM": {
       "empresa": "GLOBAL DOMINION ACCESS, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "EDR": {
       "empresa": "eDreams Odigeo",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3491,7 +3599,7 @@
     "COXG": {
       "empresa": "Cox Infrastructure Group, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3515,7 +3623,7 @@
     "GGR": {
       "empresa": "Grupo Greening 2022, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3552,13 +3660,31 @@
           "precioIntervenidoPorque": "Previsiones: no hay oferta sobre la empresa.",
           "precioIntervenidoDesde": null,
           "caducaEl": "2026-12-11"
+        },
+        {
+          "id": "soc-otro-2026-12-22",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Comunicado «ante la evolución de la cotización» y la preocupación de los accionistas: fase final de tres desinversiones (autoconsumo FV en México, proyectos FV en Italia y SunSupport) para reducir deuda; negociación avanzada con los bancos para reordenar la financiación y adecuar vencimientos a la generación de caja; el Plan de Negocio 2026-2030 sigue sin efecto. Avance de resultados 2026 no auditados en conferencia el 29-dic-2026. Señal de tensión financiera.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "media",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-22",
+          "fuente": "BME Growth OIR 121406 (22-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
         }
       ]
     },
     "GIGA": {
       "empresa": "Gigas Hosting, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3582,7 +3708,7 @@
     "IAG": {
       "empresa": "IAG",
       "cobertura": {
-        "universo": "2026-12-20",
+        "universo": "2026-12-27",
         "semanal": "2026-12-21"
       },
       "hallazgos": [
@@ -3606,7 +3732,7 @@
     "INDXA": {
       "empresa": "Indexa Capital Group, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3633,28 +3759,28 @@
     "IZER": {
       "empresa": "IZERTIS",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "LLYC": {
       "empresa": "Llorente Y Cuenca",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "ATSI": {
       "empresa": "Knowmad Mood",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "EBROM": {
       "empresa": "Ebro EV Motors, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3677,7 +3803,7 @@
     "MDF": {
       "empresa": "MDF",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3700,28 +3826,47 @@
     "NAT": {
       "empresa": "Natac Natural",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
-      "hallazgos": []
+      "hallazgos": [
+        {
+          "id": "soc-otro-2026-12-23",
+          "abiertoEl": "2026-12-27",
+          "estado": "activa",
+          "resueltoEl": null,
+          "desenlace": null,
+          "resumen": "Natac da por terminado (consejo del 16-dic-2026) el proceso de revisión estratégica abierto el 28-jul-2025, sin operación: mantiene el crecimiento orgánico. Cierra el ciclo de inversión industrial 2021-2026 (más de 50 M€) y prevé reducir progresivamente la deuda.",
+          "tipo": "otro",
+          "naturaleza": "situacion",
+          "severidad": "baja",
+          "origen": "revisión de alertas 2026-12-27 (semanal; lista CNMV/BME del PC, 20 a 26-dic)",
+          "fecha": "2026-12-23",
+          "fuente": "BME Growth OIR 121418 (23-dic-2026)",
+          "exigeAccion": false,
+          "precioIntervenido": null,
+          "precioIntervenidoPorque": "",
+          "precioIntervenidoDesde": null
+        }
+      ]
     },
     "PRS": {
       "empresa": "Promotora de Informaciones, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "PVA": {
       "empresa": "Pescanova, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "SEC": {
       "empresa": "Secuoya Grupo de Comunicación, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3744,21 +3889,21 @@
     "SLR": {
       "empresa": "Solaria Energía y Medioambiente, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "SNG": {
       "empresa": "Sngular People",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "TSK": {
       "empresa": "TSK Electrónica y Electricidad, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3803,14 +3948,14 @@
     "VYT": {
       "empresa": "Vytrus Biotech",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "APG": {
       "empresa": "Axon Partners Group, S.A.",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": [
         {
@@ -3833,31 +3978,31 @@
     "ALQ": {
       "empresa": "ALQ",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     },
     "BYTE": {
       "empresa": "BYTE",
       "cobertura": {
-        "universo": "2026-12-20"
+        "universo": "2026-12-27"
       },
       "hallazgos": []
     }
   },
   "resumen": {
-    "empresasConHallazgo": 61,
-    "hallazgosActivos": 83,
+    "empresasConHallazgo": 65,
+    "hallazgosActivos": 89,
     "porTipo": {
       "sancion": 4,
       "coyuntura": 34,
-      "otro": 36,
+      "otro": 42,
       "opa": 4,
       "litigio": 5
     },
     "exigenAccion": 0,
     "conPlazoVencido": 0,
-    "situacionesAbiertas": 44,
+    "situacionesAbiertas": 51,
     "hechosCaducadosHoy": 0
   },
   "reproyectadoEl": "2026-09-26"
