@@ -1,13 +1,21 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-28T10:45",
+ "generado": "2026-12-28T18:37",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-28T09:45",
+  "cuando": "2026-12-28T18:37",
   "ficheros": [
-   "recogida/publicaciones/CIE.json",
+   "recogida/publicaciones/ACX.json",
+   "recogida/publicaciones/AZK.json",
+   "recogida/publicaciones/BBVA.json",
+   "recogida/publicaciones/EDR.json",
+   "recogida/publicaciones/GGR.json",
+   "recogida/publicaciones/INDXA.json",
+   "recogida/publicaciones/IZER.json",
+   "recogida/publicaciones/VID.json",
+   "recogida/publicaciones/_indice.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
