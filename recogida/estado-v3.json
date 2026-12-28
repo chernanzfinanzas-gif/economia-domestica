@@ -1,13 +1,21 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-27T23:45",
+ "generado": "2026-12-28T08:38",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-27T23:45",
+  "cuando": "2026-12-28T08:38",
   "ficheros": [
-   "hallazgos.json"
+   "hallazgos.json",
+   "informes-semanales/Informe Semanal de Cartera - 2026-12-28.pdf",
+   "macro.json",
+   "recogida/publicaciones/CCEP.json",
+   "recogida/publicaciones/CIE.json",
+   "recogida/publicaciones/_indice.json",
+   "recogida/publicaciones/dias/2026-11.json",
+   "recogida/publicaciones/dias/2026-12.json",
+   "_indice.json"
   ]
  },
  "rechazos": [],
