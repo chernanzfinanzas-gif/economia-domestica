@@ -1,13 +1,19 @@
 {
  "schemaVersion": 1,
- "generado": "2026-12-29T09:45",
+ "generado": "2026-12-29T18:37",
  "origen": "metodo-v3",
  "revisiones_pendientes": [],
  "n_pendientes": 0,
  "ultima_subida": {
-  "cuando": "2026-12-29T09:45",
+  "cuando": "2026-12-29T18:37",
   "ficheros": [
-   "recogida/publicaciones/GGR.json",
+   "recogida/publicaciones/AMP.json",
+   "recogida/publicaciones/AZK.json",
+   "recogida/publicaciones/DESA.json",
+   "recogida/publicaciones/DIA.json",
+   "recogida/publicaciones/IAG.json",
+   "recogida/publicaciones/MCM.json",
+   "recogida/publicaciones/_indice.json",
    "recogida/publicaciones/dias/2026-12.json"
   ]
  },
