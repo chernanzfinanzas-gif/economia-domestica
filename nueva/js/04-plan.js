@@ -1040,7 +1040,9 @@ function renderPanelDash(){
   }catch(e){}
   /* [A8] hipótesis de la Proyección desfasada: el presupuesto anual del Plan cuelga de ella. */
   try{ const _vj=(typeof proyHipotesisVieja==='function')?proyHipotesisVieja():null;
-       if(_vj) avisos.push({pri:3,cls:'a',goto:'independencia',tick:'',txt:'🧾 <b>Proyección</b> — '+_vj.txt+'. El presupuesto del Plan se calcula con ella: revísala en Proyección → Hipótesis Inicial.'});
+       if(_vj) avisos.push({pri:3,cls:'a',goto:'independencia',tick:'',txt:(_vj.tipo==='anio')
+         ? ('📅 <b>Cambio de año</b> — '+_vj.txt+'. Cierra el año en Plan → Proyección con el botón «Cerrar '+(new Date().getFullYear()-1)+' y empezar '+new Date().getFullYear()+'» (antes te enseña lo que cambia).')   /* [31-dic-2026] */
+         : ('🧾 <b>Proyección</b> — '+_vj.txt+'. El presupuesto del Plan se calcula con ella: revísala en Proyección → Hipótesis Inicial.')});
   }catch(e){}
   /* [A6] las tres señales de precio leen la cotización viva (precioDe) y el PO base único (poBaseDe). */
   const _cotA=a=>(typeof precioDe==='function')?num(precioDe(a)):num(a.cotizacion);

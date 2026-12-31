@@ -108,7 +108,10 @@ function _calEvDiv(t, year){
   }
 
   /* ---- proyección de año futuro sin fechas propias ---- */
-  if(year <= _calNowY()) return out;                 /* pasado/vigente sin datos: nada */
+  if(year < _calNowY()) return out;                  /* pasado sin datos: nada */
+  /* [31-dic-2026 · cambio de año] el año en curso SIN FECHAS DE PAGO se reparte como un futuro (con su importe
+     publicado si lo hay, p. ej. SAN 0,32 €, o con la proyección si viene vacío), pero sin crear pagos con fecha ya pasada. */
+  var _enCurso = (year === _calNowY());
   /* MISMA cascada que simDpa del Simulador: evoDpaProyectado y, si falta, DB.divPorAccion */
   var dpa = (typeof evoDpaProyectado==='function') ? evoDpaProyectado(t, year) : null;
   if(!(dpa>0)) return out;
@@ -124,6 +127,7 @@ function _calEvDiv(t, year){
     var brutoProj = Math.round(dpa * frac * 10000) / 10000;   /* limita a 4 decimales el importe/acción proyectado */
     function shift(f){ if(!f) return ''; var mmdd=(''+f).slice(5,10); return year+'-'+mmdd; }
     var fx=shift(p.exDiv), fp=shift(p.pago);
+    if(_enCurso && fp && fp < _calHoy()) return;   /* [31-dic-2026] pago proyectado que ya habría pasado: no se crea */
     if(fx) out.push({ t:t, fecha:fx, tipo:'exdiv', periodo:'', imp:brutoProj, sh:sh, previsto:true, proyectado:true });
     if(fp) out.push({ t:t, fecha:fp, tipo:'pago',  periodo:'', imp:brutoProj, sh:sh, previsto:true, proyectado:true });
   });

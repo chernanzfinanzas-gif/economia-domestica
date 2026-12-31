@@ -46,7 +46,25 @@ function _evoStore(){ DB.divData=DB.divData||{}; return DB.divData; }
 function _evoOv(t){ return (DB.divData||{})[(t||'').toUpperCase()]||null; }
 function _evoOvYear(t,year){ var o=_evoOv(t); return (o&&o.anios&&o.anios[String(year)])||null; }
 function _evoEnsure(t,year){ var s=_evoStore(); var T=(t||'').toUpperCase(); s[T]=s[T]||{}; if(year==null) return s[T]; s[T].anios=s[T].anios||{}; s[T].anios[String(year)]=s[T].anios[String(year)]||{}; var _ay=s[T].anios[String(year)]; /* [31-oct-2026] tocarlo a mano lo hace TUYO: si seguía marcado «de origen Excel», el refresco desde dividendos.json lo pisaba al instante y no dejaba cambiar nada */ if(_ay.origenExcel===true) _ay.origenExcel=false; return _ay; }
-function _evoPagosSeed(t,year){ var ay=_evoEnsure(t,year); if(!ay.pagos){ var T=(t||'').toUpperCase(); var base=(_evoIndex[T]&&_evoIndex[T].anios)?_evoIndex[T].anios[String(year)]:null; ay.pagos=(base&&base.pagos)?base.pagos.map(function(p){ return {exDiv:p.exDiv||'',pago:p.pago||'',bruto:num(p.bruto),neto:num(p.neto),tipo:p.tipo||''}; }):[]; } return ay.pagos; }
+function _evoPagosSeedBase(t,year){ var ay=_evoEnsure(t,year); if(!ay.pagos){ var T=(t||'').toUpperCase(); var base=(_evoIndex[T]&&_evoIndex[T].anios)?_evoIndex[T].anios[String(year)]:null; ay.pagos=(base&&base.pagos)?base.pagos.map(function(p){ return {exDiv:p.exDiv||'',pago:p.pago||'',bruto:num(p.bruto),neto:num(p.neto),tipo:p.tipo||''}; }):[]; } return ay.pagos; }
+/* [31-dic-2026 · cambio de año, fallo 1 bis] El primer pago confirmado de un año en curso vacío borraba los demás: el anuncio
+   de la CNMV (o el pago anotado a mano) creaba UN pago y el total del año pasaba a ser ese pago (Mapfre 2027: 0,11 € en vez de
+   0,11 + 0,084). Ahora, si el año en curso está SIN PUBLICAR, antes de tocarlo se rellena con los pagos PREVISTOS del año —la
+   anotación de Carlos (Anotar) o los ordinarios del año anterior × el % de crecimiento—, marcados «previsto». Después el
+   anuncio sustituye solo al suyo y el resto sigue previsto. */
+function _evoPagosSeed(t,year){
+  var ay=_evoEnsure(t,year), nuevo=!ay.pagos, sp=nuevo && +year===new Date().getFullYear() && _evoSinPublicar(t,+year);
+  _evoPagosSeedBase(t,year);
+  if(sp && !ay.pagos.length && window.nAnotar && typeof window.nAnotar.pagosDe==='function'){
+    var P=[]; try{ P=window.nAnotar.pagosDe(t,+year)||[]; }catch(e){ P=[]; }
+    if(P.length){
+      ay.pagos=P.map(function(p){ var b=_evoRound(p.bruto,4); return {exDiv:p.exDiv||'',pago:p.pago||'',bruto:b,neto:_evoNeto(b),tipo:p.tipo||'',previsto:p.estado!=='k'}; });
+      var tot=_evoRound(ay.pagos.reduce(function(s,q){ return s+num(q.bruto); },0),4);
+      ay.dpaBruto=tot; ay.dpaNeto=_evoNeto(tot); ay.totalPrevisto=ay.pagos.some(function(q){ return q.previsto; });
+    }
+  }
+  return ay.pagos;
+}
 function _evoClean(t){ var s=DB.divData||{}; var T=(t||'').toUpperCase(); var o=s[T]; if(!o) return;
   if(o.anios){ Object.keys(o.anios).forEach(function(y){ var ay=o.anios[y]||{};
     var vacio=(!ay.pagos||!ay.pagos.length)&&!ay.junta&&!ay.presentacionResultados&&!ay.naturaleza&&!ay.notaTotal&&(ay.dpaBruto==null||ay.dpaBruto==='')&&(ay.dpaNeto==null||ay.dpaNeto==='');
@@ -249,10 +267,21 @@ function evoEmpresa(t){ return evoEmpresaM(t); }
    (override del usuario o proyección por crecimiento) → tabla legacy DB.divPorAccion, que
    ya no tiene editor vivo y solo sobrevive por datos antiguos sin migrar.
    opts.soloReal = true → no proyecta, solo devuelve dato confirmado (para series históricas). */
+/* [31-dic-2026 · cambio de año, pedido por Carlos] El 1-ene el año nuevo deja de ser «futuro», pero dividendos.json lo
+   trae vacío (dpaBruto 0 y sin pagos) hasta que las empresas anuncian. Antes ese 0 mandaba y el dividendo del año en curso
+   caía a cero (simYearTotal(2027): 17.017 € el 31-dic → 9.514 € el 2-ene). Ahora el año en curso SIN PUBLICAR se proyecta
+   como un año futuro: primero la anotación de Carlos (un 0 puesto a mano se respeta) y si no, el crecimiento.
+   Años pasados, o el año en curso con algún pago publicado o importe > 0: manda el dato real, como siempre. */
+function _evoSinPublicar(t, year){
+  var ny=new Date().getFullYear(); if(year>ny) return true; if(year<ny) return false;
+  var a=(typeof evoAnioM==='function')?evoAnioM(t,year):null;
+  if(!a) return true;
+  return !(num(a.dpaBruto)>0) && !((a.pagos||[]).length);
+}
 function dpaAnual(t, year, opts){
   t=(t||'').toUpperCase(); var o=opts||{};
   /* [B6] en años futuros la cascada la resuelve evoDpaProyectado, que respeta el override */
-  if(!o.soloReal && year>new Date().getFullYear() && typeof evoDpaProyectado==='function'){
+  if(!o.soloReal && _evoSinPublicar(t,year) && typeof evoDpaProyectado==='function'){
     var pf=evoDpaProyectado(t,year); if(pf!=null) return num(pf);
   }
   if(typeof evoDpaBruto==='function'){ var r=evoDpaBruto(t,year); if(r!=null) return num(r); }
@@ -270,7 +299,7 @@ function _evoCrecAno(year){
   var m=DB.divCrecimAno||{}; var v=m[String(year)];
   if(v!=null&&v!==''){ var n=num(v); if(!isNaN(n)) return n; }
   var ny=new Date().getFullYear();
-  if(year-1>ny) return _evoCrecAno(year-1);
+  if(year-1>=ny) return _evoCrecAno(year-1);   /* [31-dic-2026] el % puesto al año en curso sigue heredándose (antes 2027 → 2028 volvía al 4 %) */
   return (DB.divCrecim!=null&&DB.divCrecim!=='')?num(DB.divCrecim):4;
 }
 function _evoRound(x,d){ var p=Math.pow(10,d==null?4:d); return Math.round(num(x)*p)/p; }
@@ -305,15 +334,15 @@ function evoDpaRecurrente(t, year){
 }
 /* Base para proyectar el año y+1: override (futuro) → recurrente del dato real → proyección. */
 function _evoBaseProy(t, y){
-  var ny=new Date().getFullYear();
-  if(y>ny){ var ov=_evoOverride(t,y); if(ov!=null) return ov; }
+  var sp=_evoSinPublicar(t,y);
+  if(sp){ var ov=_evoOverride(t,y); if(ov!=null) return ov; }
   var a=evoAnioM(t,y);
-  if(a && a.dpaBruto!=null && (y<=ny || num(a.dpaBruto)>0)) return evoDpaRecurrente(t,y);
+  if(a && a.dpaBruto!=null && (!sp || num(a.dpaBruto)>0)) return evoDpaRecurrente(t,y);
   return evoDpaProyectado(t,y);
 }
 function evoDpaProyectado(t, year){
   t=(t||'').toUpperCase();
-  var ny=new Date().getFullYear(); var esFut=year>ny;
+  var esFut=_evoSinPublicar(t,year);   /* [31-dic-2026] el año en curso sin publicar cuenta como futuro */
   /* [B6 · 26-jul-2026] CASCADA ÚNICA DEL DPA, decidida por Carlos: en los años futuros **tu
      anotación manda**, incluso si dividendos.json ya trae un importe publicado. Antes cada vista
      elegía distinto —Simulador, Calendario y Caja daban prioridad al dato publicado; Evolución y

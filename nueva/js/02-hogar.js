@@ -1897,8 +1897,14 @@ function proyHipotesisVieja(){
 function proyRefrescarHipotesis(){
   const c=(DB.config&&DB.config.proyeccion)||null;
   if(!c||!c.modeloEvo2){ alert('Aún no hay hipótesis que refrescar.'); return; }
+  /* [31-dic-2026] si ha cambiado el año, refrescar ES cerrar el año: así nunca se pierden la fila del año que acaba ni
+     el plan original (si falta la foto del 31-dic, el cierre lo dice y no toca nada). */
+  if(Math.round(num(c.anioBase))>0 && Math.round(num(c.anioBase))<new Date().getFullYear() && typeof proyCerrarAnio==='function'){ proyCerrarAnio(); return; }
   const h=proyHipotesisHoy();
-  const ETIQ={anioBase:'Año base',efectivo:'Efectivo a 31-dic año prev.',invertidoCoste:'Invertido / coste a 31-dic año prev.',
+  /* [31-dic-2026 · cambio de año] al avanzar el año base, la edad avanza lo mismo (antes se quedaba en 55 y la
+     jubilación se iba un año más tarde: 2041 → 2042). */
+  const _dA=Math.round(num(h.anioBase)-num(c.anioBase)); h.edadActual=num(c.edadActual)+(_dA>0?_dA:0);
+  const ETIQ={anioBase:'Año base',edadActual:'Edad',efectivo:'Efectivo a 31-dic año prev.',invertidoCoste:'Invertido / coste a 31-dic año prev.',
               carteraInicial:'Cartera a 31-dic año prev.',dividendoBruto:'Dividendo bruto/año',
               nominaMes:'Nómina hogar/mes',gastoMes:'Gasto mensual'};
   /* Si un dato no se puede calcular hoy (p. ej. no hay presupuesto del año en curso, y nómina o gasto
@@ -1924,6 +1930,163 @@ function proyRefrescarHipotesis(){
   if(typeof renderAll==='function')renderAll();
   alert('Hipótesis actualizada con '+cambios.length+' cambio(s).');
 }
+/* ===== CIERRE DE AÑO (31-dic-2026 · pedido por Carlos, primer cambio de año de la app) =====
+   Antes, al «Refrescar desde mis datos» el 1-ene, la fila del año que acababa y el plan original desaparecían: el modelo se
+   re-anclaba en el año nuevo y no quedaba con qué comparar. Ahora el cambio de año es un CIERRE que pulsa Carlos:
+     · guarda UNA VEZ el plan original completo (la serie de computeProy con la hipótesis de partida); no se pisa en los
+       cierres siguientes → DB.config.proyeccion.planOriginal = {fecha, anioBase, serie:{año:{…}}};
+     · guarda el año cerrado: su fila de Plan y su fila Real (con el «invertido» real a coste del 31-dic, costeAtClose)
+       → DB.config.proyeccion.cerrados[año] = {cerrado, edad, plan:{…}, real:{…}};
+     · y re-ancla la hipótesis en el 31-dic (lo de «Refrescar», con la edad sumando los años que avanza).
+   El año cerrado sigue en «Detalle año a año», cerrado y sin casillas; y la tabla «Plan original frente a hoy» compara, a
+   final de cada año (= 1 de enero del siguiente), efectivo, patrimonio y dividendo del plan original con lo de ahora.
+   No se usa fotoInicial: congela la tabla y bloquea las aportaciones. Si falta la foto de Patrimonio del 31-dic, no se cierra. */
+var _PROY_CAMPOS=['edad','efectivo','invertido','cartera','patrimonio','nominaMes','dividendoAnual','ingresosExtra','ahorroTotal','aInversion','aGasto','aEfectivo','disponibleMes'];
+function _proyFilaCopia(r){ var o={}; _PROY_CAMPOS.forEach(function(k){ if(r&&r[k]!=null) o[k]=(k==='edad')?Math.round(num(r[k])):Math.round(num(r[k])*100)/100; }); return o; }
+function proyFoto31dic(year){ return ((typeof patSnaps==='function')?patSnaps():[]).find(function(s){ return (s.fecha||'').slice(0,10)===year+'-12-31'; })||null; }
+/* Qué haría el cierre, sin tocar nada. */
+function proyCierrePreparar(){
+  var c=(DB.config&&DB.config.proyeccion)||null; if(!c||!c.modeloEvo2) return {ok:false, motivo:'Aún no hay hipótesis que cerrar.'};
+  var yr=new Date().getFullYear(), base=Math.round(num(c.anioBase));
+  if(!(base>0)||base>=yr) return {ok:false, motivo:'La hipótesis ya está en '+base+': no hay ningún año que cerrar.'};
+  var yC=yr-1;
+  if(!proyFoto31dic(yC)) return {ok:false, falta:'foto', motivo:'Falta la foto de Patrimonio del 31-dic-'+yC+'. Hazla en Patrimonio (con el efectivo de ese día) y después podrás cerrar el año.'};
+  var ser=computeProy(c), filas={}; ser.forEach(function(r){ filas[r.anio]=r; });
+  var cerr=[];
+  for(var y=base; y<=yC; y++){
+    var R=(typeof proyRealAgg==='function')?proyRealAgg(y):null; if(!R) continue;
+    var inv=(typeof costeAtClose==='function')?num(costeAtClose(y)):num(R.invertido);
+    cerr.push({anio:y, edad:Math.round(num(c.edadActual)+(y-base)), plan:_proyFilaCopia(filas[y]||{}), planSig:_proyFilaCopia(filas[y+1]||{}),
+      real:{efectivo:R.efectivo, invertido:Math.round(inv*100)/100, cartera:R.cartera, patrimonio:(R.cartera!=null?num(R.cartera)+num(R.efectivo):null),
+            nomina:R.nomina, dividendo:R.dividendo, extra:R.extra, ahorro:R.ahorro, aInversion:R.aInversion, aEfectivo:R.aEfectivo, gastoMes:R.gastoMes}});
+  }
+  var h=proyHipotesisHoy();
+  var ETIQ={anioBase:'Año base',edadActual:'Edad',efectivo:'Efectivo a 31-dic-'+yC,invertidoCoste:'Invertido / coste a 31-dic-'+yC,
+            carteraInicial:'Cartera a 31-dic-'+yC,dividendoBruto:'Dividendo bruto/año',nominaMes:'Nómina hogar/mes',gastoMes:'Gasto mensual'};
+  var OMIT=[]; ['nominaMes','gastoMes','efectivo','carteraInicial','invertidoCoste','dividendoBruto'].forEach(function(k){ if(!(num(h[k])>0) && num(c[k])>0){ h[k]=num(c[k]); OMIT.push(ETIQ[k]); } });
+  h.edadActual=num(c.edadActual)+(Math.round(num(h.anioBase))-base);
+  var cambios=[]; Object.keys(ETIQ).forEach(function(k){ var a=Math.round(num(c[k])), b=Math.round(num(h[k])); if(a!==b) cambios.push({k:k, txt:ETIQ[k], de:a, a:b}); });
+  var orig={}; ser.forEach(function(r){ orig[r.anio]=_proyFilaCopia(r); });
+  return {ok:true, yC:yC, yN:yr, base:base, cerrados:cerr, h:h, etiq:ETIQ, cambios:cambios, omitidos:OMIT, serieOrig:orig, yaHayOriginal:!!(c.planOriginal&&c.planOriginal.serie)};
+}
+function proyCerrarAnio(){
+  var P=proyCierrePreparar(); if(!P.ok){ alert(P.motivo); return; }
+  var c=DB.config.proyeccion, f=function(x,k){ return (k==='anioBase'||k==='edadActual')?String(x):((typeof fmt==='function')?fmt(x):String(x)); };
+  var lin=P.cambios.map(function(x){ return ' · '+x.txt+': '+f(x.de,x.k)+'  →  '+f(x.a,x.k); });
+  var msg='Cerrar '+P.yC+' y empezar '+P.yN+'.\n\n'
+    +'1) '+P.cerrados.map(function(x){ return x.anio; }).join(', ')+' queda CERRADO en «Detalle año a año» (plan y real, sin casillas).\n'
+    +'2) '+(P.yaHayOriginal?('El plan original del '+_proyFechaCorta(c.planOriginal.fecha)+' se conserva tal cual.'):'Se guarda el plan original de hoy (base '+P.base+') para compararlo con lo real todos los años.')+'\n'
+    +'3) La hipótesis arranca en tu cierre del 31-dic-'+P.yC+':\n'+(lin.length?lin.join('\n'):' · (sin cambios)')
+    +(P.omitidos.length?('\n\nSe conservan sin tocar (hoy no hay dato para calcularlos): '+P.omitidos.join(', ')+'.'):'')
+    +'\n\nNo se tocan los porcentajes de crecimiento, las aportaciones ni los eventos.';
+  if(!confirm(msg)) return;
+  if(!P.yaHayOriginal) c.planOriginal={fecha:new Date()._isoL(), anioBase:P.base, serie:P.serieOrig};
+  c.cerrados=c.cerrados||{};
+  P.cerrados.forEach(function(x){ c.cerrados[String(x.anio)]={cerrado:new Date()._isoL(), edad:x.edad, plan:x.plan, planSig:x.planSig, real:x.real}; });
+  Object.keys(P.etiq).forEach(function(k){ c[k]=num(P.h[k]); });
+  if(typeof _planRepartoInval==='function') _planRepartoInval();
+  if(typeof saveNow==='function')saveNow(); else if(typeof scheduleSave==='function')scheduleSave();
+  if(typeof renderProy==='function')renderProy();
+  if(typeof renderAll==='function')renderAll();
+  if(typeof showToast==='function')showToast(P.yC+' cerrado: el modelo empieza en '+P.yN+'.');
+}
+/* Franja visible (y aviso dentro de la Hipótesis) cuando toca cerrar el año. */
+function _proyCierreAvisoHTML(){
+  var c=(DB.config&&DB.config.proyeccion)||null; if(!c||!c.modeloEvo2) return '';
+  var yr=new Date().getFullYear(), base=Math.round(num(c.anioBase)); if(!(base>0)||base>=yr) return '';
+  var yC=yr-1, foto=!!proyFoto31dic(yC);
+  return '<div class="proy-cierre" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+    +'<span style="flex:1;min-width:220px">📅 <b>Cambio de año.</b> El modelo sigue empezando en '+base+'. '
+    +(foto?('Cierra '+yC+' para que quede guardado (plan y real) y el modelo arranque en tu cierre del 31-dic.')
+          :('<b>Falta la foto de Patrimonio del 31-dic-'+yC+'</b>: hazla en Patrimonio y podrás cerrar el año.'))+'</span>'
+    +(foto?'<button class="btn sm" data-proycerrar="1" style="white-space:nowrap">Cerrar '+yC+' y empezar '+yr+'</button>':'')+'</div>';
+}
+/* [31-dic-2026 · Carlos: «quiero saber dentro de unos años cuánto me alejé cada año de mi previsión, comparando lo que pensaba
+   que saldría al cierre de cada año y lo que salió de verdad»] Para cada año cerrado: lo previsto para su 31-dic (los saldos —efectivo,
+   invertido, cartera, patrimonio— son la fila del AÑO SIGUIENTE del plan, que arranca en esa foto; lo cobrado y gastado en el año
+   —nómina, dividendo, extra, ahorro, reparto, gasto/mes— es la fila del propio año), frente a lo real de ese cierre. Dos previsiones:
+   la que había al empezar ese año (plan vigente) y la del plan original. */
+var _PROY_DESV=[['efectivo','Efectivo',0],['invertido','Invertido (coste)',0],['cartera','Cartera',0],['patrimonio','Patrimonio',0],
+  ['nomina','Nómina · pensión del año',0],['dividendo','Dividendo del año',0],['extra','Ingresos extra',0],['ahorro','Ahorro del año',0],
+  ['aInversion','→ a inversión',0],['aEfectivo','→ a efectivo',0],['gastoMes','Gasto al mes',1]];
+function _proyPrev(fy,fy1){ if(!fy&&!fy1) return null; fy=fy||{}; fy1=fy1||{};
+  return {efectivo:fy1.efectivo, invertido:fy1.invertido, cartera:fy1.cartera, patrimonio:fy1.patrimonio,
+          nomina:(fy.nominaMes!=null?num(fy.nominaMes)*12:null), dividendo:fy.dividendoAnual, extra:fy.ingresosExtra, ahorro:fy.ahorroTotal,
+          aInversion:fy.aInversion, aEfectivo:fy.aEfectivo, gastoMes:fy.disponibleMes}; }
+function _proyDesvHTML(c){
+  var C=c.cerrados||{}, O=(c.planOriginal&&c.planOriginal.serie)?c.planOriginal:null;
+  var ys=Object.keys(C).map(Number).filter(function(y){ return C[String(y)]&&C[String(y)].real; }).sort(function(a,b){ return b-a; });
+  if(!ys.length) return '';
+  var pf=function(v){ return (v==null||isNaN(v))?'·':Math.round(num(v)).toLocaleString('es-ES'); };
+  var dcel=function(p,r,inv){ if(p==null||r==null) return '<td class="num soft">·</td><td class="num soft">·</td>';
+    var d=Math.round(num(r))-Math.round(num(p)), bueno=inv?(d<=0):(d>=0), cl=d===0?'':(bueno?'preal-up':'preal-dn');
+    var pc=(Math.abs(num(p))>=1)?((d/Math.abs(num(p)))*100):null;
+    return '<td class="num '+cl+'">'+(d>0?'+':'')+pf(d)+'</td><td class="num '+cl+'">'+(pc==null?'·':((pc>0?'+':'')+pc.toFixed(1).replace('.',',')+' %'))+'</td>'; };
+  /* resumen: una fila por año */
+  var rs='';
+  ys.forEach(function(y){ var z=C[String(y)], R=z.real, V=_proyPrev(z.plan,z.planSig), Og=O?_proyPrev(O.serie[y],O.serie[y+1]):null;
+    rs+='<tr><td><b>'+y+'</b></td>'+['patrimonio','efectivo','cartera','dividendo','ahorro'].map(function(k){ return dcel(V&&V[k],R[k],false).split('</td>')[0]+'</td>'; }).join('')
+      +(Og?dcel(Og.patrimonio,R.patrimonio,false).split('</td>')[0]+'</td>':'<td class="num soft">·</td>')+'</tr>'; });
+  var html='<div class="proy-desv" style="margin-top:18px"><style>.proy-desv .preal-up{color:#15803d;background:#f0fdf4;font-weight:600}.proy-desv .preal-dn{color:#b91c1c;background:#fef2f2;font-weight:600}.proy-desv .soft{color:#94a3b8}.proy-desv .pof-w{overflow-x:auto;-webkit-overflow-scrolling:touch}.proy-desv table{border-collapse:collapse;font-size:12px;width:100%;min-width:560px}.proy-desv th,.proy-desv td{padding:4px 6px;border-bottom:1px solid #eef2f7;white-space:nowrap}.proy-desv details{margin-top:10px}.proy-desv summary{cursor:pointer;font-weight:700;font-size:13px}</style>'
+    +'<div style="margin-bottom:6px"><b style="font-size:14px">📏 Cómo cerró cada año frente a lo previsto</b> <span class="muted" style="font-size:12px">lo que pensabas que tendrías el 31-dic frente a lo que salió de verdad · verde = mejor que lo previsto</span></div>'
+    +'<div class="pof-w"><table><thead><tr><th>Año</th><th class="num">Patrimonio</th><th class="num">Efectivo</th><th class="num">Cartera</th><th class="num">Dividendo</th><th class="num">Ahorro</th><th class="num" title="Desviación del patrimonio frente al plan original">Patrimonio vs plan original</th></tr></thead><tbody>'+rs+'</tbody></table></div>'
+    +'<div class="muted" style="font-size:11px;margin-top:2px">Diferencia en euros frente a lo previsto al empezar cada año (lo real menos lo previsto).</div>';
+  /* detalle por año (el último, abierto) */
+  ys.forEach(function(y,i){ var z=C[String(y)], R=z.real, V=_proyPrev(z.plan,z.planSig), Og=O?_proyPrev(O.serie[y],O.serie[y+1]):null;
+    var dosPlanes=!!(Og && O && Math.round(num(O.anioBase))<y);
+    var th='<tr><th>'+y+'</th><th class="num">Pensabas al empezar '+y+'</th><th class="num">Salió</th><th class="num">Diferencia</th><th class="num">%</th>'
+      +(dosPlanes?'<th class="num">Plan original</th><th class="num">Dif. con el original</th><th class="num">%</th>':'')+'</tr>';
+    var trs=_PROY_DESV.map(function(f){ var k=f[0], inv=!!f[2];
+      return '<tr><td>'+f[1]+'</td><td class="num">'+pf(V&&V[k])+'</td><td class="num"><b>'+pf(R[k])+'</b></td>'+dcel(V&&V[k],R[k],inv)
+        +(dosPlanes?('<td class="num">'+pf(Og[k])+'</td>'+dcel(Og[k],R[k],inv)):'')+'</tr>'; }).join('');
+    html+='<details'+(i===0?' open':'')+'><summary>'+y+' · '+(z.edad!=null?z.edad+' años · ':'')+'cerrado el '+_proyFechaCorta(z.cerrado)+'</summary>'
+      +'<div class="pof-w" style="margin-top:6px"><table><thead>'+th+'</thead><tbody>'+trs+'</tbody></table></div>'
+      +'<div class="muted" style="font-size:11px;margin-top:2px">Saldos (efectivo, invertido, cartera, patrimonio): a 31-dic-'+y+'. El resto: lo del año '+y+'. En el gasto, verde = gastaste menos de lo previsto.</div></details>';
+  });
+  return html+'</div>';
+}
+/* Tabla «Plan original frente a hoy». Cada fila del modelo es la situación AL EMPEZAR su año, es decir, la foto del 31-dic
+   anterior (Carlos, 31-dic-2026: «las fotos son el 31/12 antes de la cena de nochevieja»; la de 2026 es la del 31-dic-2025), así que se comparan filas del mismo año: efectivo y patrimonio a 1-ene, y el dividendo cobrado en
+   ese año. «Ahora» es lo REAL en lo ya vivido (🔒: el arranque de la hipótesis vigente y los años cerrados) y el modelo de hoy
+   en lo que queda. */
+/* [31-dic-2026 · Carlos 20:46: «una tabla como la de detalle año a año: preveía iniciar 2027 con x y lo inicio con esto; 2028 lo
+   pretendía iniciar con… (el plan original) y lo iniciaré con otra cantidad… para ver cómo me desvío de lo que predije»]
+   Mismas columnas que «Detalle año a año». Por año, dos filas: el PLAN ORIGINAL y lo REAL (años ya empezados: el arranque con la foto
+   del 31-dic anterior y, en los cerrados, lo cobrado y gastado en el año) o lo de AHORA (años por llegar: el modelo de hoy). */
+function _proyOrigHTML(c,ser){
+  var O=c.planOriginal; if(!O||!O.serie) return '';
+  var C=c.cerrados||{}, hoy={}, base=Math.round(num(c.anioBase)), b0=Math.round(num(O.anioBase)); ser.forEach(function(r){ hoy[r.anio]=r; });
+  var pf=function(v){ return (v==null||isNaN(v))?'·':Math.round(num(v)).toLocaleString('es-ES'); };
+  var cel=function(rv,tv,lowGood,extra){ if(rv==null) return '<td class="num soft'+(extra||'')+'">·</td>'; var r=Math.round(num(rv)), t=(tv==null)?null:Math.round(num(tv));
+    var cl=(t==null||r===t)?'':((lowGood?(r<=t):(r>=t))?'preal-up':'preal-dn'); return '<td class="num '+cl+(extra||'')+'" title="'+(t==null?'':('Plan original: '+pf(t)+' · diferencia: '+(r-t>0?'+':'')+pf(r-t)))+'">'+pf(r)+'</td>'; };
+  var anios=Object.keys(O.serie).map(Number).sort(function(a,b){ return a-b; });
+  var trs='', n=0;
+  anios.forEach(function(y){ var o=O.serie[y], a=null, tipo='Ahora';
+    if(y<base){ /* año ya vivido y cerrado */
+      tipo='Real'; var prev=C[String(y-1)], z=C[String(y)], R=(z&&z.real)||{};
+      var st=(y===b0)?o:((prev&&prev.real)?prev.real:{});
+      a={efectivo:st.efectivo, invertido:st.invertido, cartera:st.cartera, patrimonio:st.patrimonio,
+         nominaA:R.nomina, dividendoAnual:R.dividendo, ingresosExtra:R.extra, ahorroTotal:R.ahorro, aInversion:R.aInversion, aGasto:null, aEfectivo:R.aEfectivo, disponibleMes:R.gastoMes};
+    } else if(hoy[y]){ var h=hoy[y]; if(y===base) tipo='Inicio real';   /* saldos reales (foto del 31-dic); lo del año, aún previsto */
+      a={efectivo:h.efectivo, invertido:h.invertido, cartera:h.cartera, patrimonio:h.patrimonio, nominaA:num(h.nominaMes)*12, dividendoAnual:h.dividendoAnual,
+         ingresosExtra:h.ingresosExtra, ahorroTotal:h.ahorroTotal, aInversion:h.aInversion, aGasto:h.aGasto, aEfectivo:h.aEfectivo, disponibleMes:h.disponibleMes}; }
+    var ed=Math.round(num(o.edad)), ver=(n<3)||ed===70||ed===80, oc=ver?'':' oc'; n++;
+    var oN=num(o.nominaMes)*12;
+    trs+='<tr class="plan'+oc+'"><td><b>'+y+'</b></td><td class="num" style="color:#475569">'+ed+'</td><td class="num">'+pf(o.efectivo)+'</td><td class="num">'+pf(o.invertido)+'</td><td class="num">'+pf(o.cartera)+'</td><td class="num tot"><b>'+pf(o.patrimonio)+'</b></td><td class="num">'+pf(oN)+'</td><td class="num">'+pf(o.dividendoAnual)+'</td><td class="num">'+(num(o.ingresosExtra)?pf(o.ingresosExtra):'·')+'</td><td class="num"><b>'+pf(o.ahorroTotal)+'</b></td><td class="num">'+pf(o.aInversion)+'</td><td class="num">'+pf(o.aGasto||0)+'</td><td class="num">'+pf(o.aEfectivo)+'</td><td class="num">'+pf(o.disponibleMes)+'</td></tr>';
+    if(a){ trs+='<tr class="real'+oc+'"><td class="preal-lbl">'+tipo+(tipo==='Real'?' 🔒':'')+'</td><td class="rper"></td>'+cel(a.efectivo,o.efectivo)+cel(a.invertido,o.invertido)+cel(a.cartera,o.cartera)+cel(a.patrimonio,o.patrimonio,false,' tot')
+        +cel(a.nominaA,oN)+cel(a.dividendoAnual,o.dividendoAnual)+cel(a.ingresosExtra,o.ingresosExtra)+cel(a.ahorroTotal,o.ahorroTotal)+cel(a.aInversion,o.aInversion)+cel(a.aGasto,o.aGasto)+cel(a.aEfectivo,o.aEfectivo)+cel(a.disponibleMes,o.disponibleMes,true)+'</tr>'; }
+  });
+  var th='<tr><th>Año</th><th class="num">Ed.</th><th class="num">Efectivo</th><th class="num">Invertido</th><th class="num">Cartera</th><th class="num tot">Patrimonio</th><th class="num">Nómina · pensión/año</th><th class="num">Div./año</th><th class="num">Extra</th><th class="num">Ahorro</th><th class="num">→&nbsp;Inv.</th><th class="num">→&nbsp;Gasto</th><th class="num">→&nbsp;Efec.</th><th class="num">Disponible/mes</th></tr>';
+  return '<div class="proy-orig" style="margin-top:16px"><style>.proy-orig .preal-up{color:#15803d;background:#f0fdf4;font-weight:600}.proy-orig .preal-dn{color:#b91c1c;background:#fef2f2;font-weight:600}.proy-orig .soft{color:#94a3b8}.proy-orig tr.oc{display:none}.proy-orig.todo tr.oc{display:table-row}.proy-orig .pof-w{overflow-x:auto;-webkit-overflow-scrolling:touch}.proy-orig table{border-collapse:collapse;font-size:11px;width:100%;min-width:900px}.proy-orig th,.proy-orig td{padding:4px 6px;border-bottom:1px solid #eef2f7;white-space:nowrap}.proy-orig tr.plan td{border-top:1px solid #cbd5e1}.proy-orig .preal-lbl{font-size:10px;font-weight:700;color:#1d4ed8}</style>'
+    +'<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:14px">📐 Plan original frente a lo real</b>'
+    +'<span class="muted" style="font-size:12px">plan guardado el '+_proyFechaCorta(O.fecha)+' (empezaba en '+b0+') · cada año: con qué pensabas empezarlo y con qué lo empezaste (foto del 31-dic anterior) · <b>Real 🔒</b> = año ya vivido · <b>Inicio real</b> = el año en curso: saldos de tu foto del 31-dic y el resto aún previsto · <b>Ahora</b> = el plan de hoy · verde mejor / rojo peor (en Disponible/mes, verde = gastas menos)</span>'
+    +'<button class="btn ghost sm" data-proyorigtodo="1" style="margin-left:auto">Ver todos los años</button></div>'
+    +'<div class="pof-w"><table><thead>'+th+'</thead><tbody>'+trs+'</tbody></table></div></div>';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-proycerrar]'); if(b){ e.preventDefault(); e.stopPropagation(); proyCerrarAnio(); return; }
+  var t=e.target.closest&&e.target.closest('[data-proyorigtodo]'); if(t){ e.preventDefault(); e.stopPropagation(); var w=t.closest('.proy-orig'); if(w){ w.classList.toggle('todo'); t.textContent=w.classList.contains('todo')?'Ver solo los principales':'Ver todos los años'; } }
+},true);
 function computeProy(c){
   const N=Math.max(0,Math.round(c.edadFin-c.edadActual));
   const Sof=(anio,edad)=>{const ap=c.aportaciones||{}; if(ap[anio]!=null&&ap[anio]!=='')return num(ap[anio]); return edad<=c.edadFinAportar?num(c.aportacionDefault):0;};
@@ -1993,6 +2156,7 @@ function renderProyParams(c){
   /* [A8] aviso en la propia vista cuando la hipótesis se ha quedado vieja */
   const av=$('#proyHipAviso');
   if(av){ const vj=(typeof proyHipotesisVieja==='function')?proyHipotesisVieja():null;
+    if(vj && vj.tipo==='anio' && typeof _proyCierreAvisoHTML==='function'){ av.innerHTML=_proyCierreAvisoHTML(); return; }   /* [31-dic-2026] cierre de año */
     av.innerHTML = vj ? ('<span style="color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 9px;display:inline-block">⚠️ Hipótesis desfasada: '+vj.txt+'. El presupuesto del Plan se calcula con estos valores — pulsa «Refrescar desde mis datos».</span>') : '';
   }
 }
@@ -2159,6 +2323,9 @@ function renderProy(){
     {l:'Plusvalía latente a los '+Math.round(c.edadFin),v:fmt(fin.plusvalia),p:'cartera − invertido'},
     {l:'Renta/mes al jubilar ('+Math.round(c.edadFinAportar)+')',v:fmt(jub.rentaMes),p:'dividendos + pensión (= nómina)'}
   ];
+  /* [31-dic-2026] franja de cambio de año, encima de las cifras (la Hipótesis va plegada) */
+  try{ const _pc=document.getElementById('proyCards'); if(_pc&&_pc.parentNode){ let _av=document.getElementById('proyCierreAviso');
+    if(!_av){ _av=document.createElement('div'); _av.id='proyCierreAviso'; _pc.parentNode.insertBefore(_av,_pc); } _av.innerHTML=(typeof _proyCierreAvisoHTML==='function')?_proyCierreAvisoHTML():''; } }catch(e){}
   $('#proyCards').innerHTML=_kp.map(x=>`<div class="k${x.hero?' hero':''}"><div class="l">${x.l}</div><div class="v">${x.v}</div><div class="p">${x.p}</div></div>`).join('');
   renderProyEventos(c);
   /* plegables cerrados por defecto */
@@ -2172,6 +2339,13 @@ function renderProy(){
   const _fi=c.fotoInicial;
   const yrNow=new Date().getFullYear();
   let drows='';
+  /* [31-dic-2026] años CERRADOS: su plan y su real tal como quedaron al cerrar, sin casillas */
+  const _CZ=c.cerrados||{}, _czA=Object.keys(_CZ).map(Number).filter(y=>y<num(c.anioBase)).sort((a,b)=>a-b);
+  _czA.forEach(y=>{ const z=_CZ[String(y)]||{}, P=z.plan||{}, R=z.real||{};
+    const _c2=(rv,tv,lowGood)=> (rv==null)?'<td class="num soft">·</td>':`<td class="num ${(tv==null)?'':((lowGood?(rv<=tv):(rv>=tv))?'preal-up':'preal-dn')}">${pf(rv)}</td>`;
+    drows+=`<tr class="plan cerrado" style="background:#f8fafc" title="Año cerrado el ${_proyFechaCorta(z.cerrado)}: no se puede editar"><td><b>${y}</b> 🔒</td><td class="num" style="color:#475569">${z.edad!=null?z.edad:''}</td><td class="num">${pf(P.efectivo)}</td><td class="num">${pf(P.invertido)}</td><td class="num">${pf(P.cartera)}</td><td class="num tot"><b>${pf(P.patrimonio)}</b></td><td class="num">${pf((P.nominaMes||0)*12)}</td><td class="num">${pf(P.dividendoAnual)}</td><td class="num extra">${P.ingresosExtra?pf(P.ingresosExtra):'·'}</td><td class="num split1"><b>${pf(P.ahorroTotal)}</b></td><td class="num split2">${pf(P.aInversion)}</td><td class="num split4">${pf(P.aGasto||0)}</td><td class="num split3">${pf(P.aEfectivo)}</td><td class="num gcol">${pf(P.disponibleMes)}</td></tr>`;
+    drows+=`<tr class="real cerrado"><td class="preal-lbl">Real</td><td class="rper">FY</td>${_c2(R.efectivo,P.efectivo)}${_c2(R.invertido,P.invertido)}${_c2(R.cartera,P.cartera)}<td class="num tot ${num(R.patrimonio)>=num(P.patrimonio)?'preal-up':'preal-dn'}"><b>${pf(R.patrimonio)}</b></td>${_c2(R.nomina,(P.nominaMes||0)*12)}${_c2(R.dividendo,P.dividendoAnual)}<td class="num extra">${R.extra?pf(R.extra):'·'}</td>${_c2(R.ahorro,P.ahorroTotal)}${_c2(R.aInversion,P.aInversion)}<td class="num soft">·</td>${_c2(R.aEfectivo,P.aEfectivo)}${_c2(R.gastoMes,P.disponibleMes,true)}</tr>`;
+  });
   ser.forEach(r=>{
     /* Plan: la foto congelada si existe (fija), si no el plan vivo (editable) */
     const FI=(_fi&&_fi.serie)?_fi.serie[r.anio]:null; const P=FI||r; const fija=!!FI;
@@ -2212,7 +2386,11 @@ function renderProy(){
   const mrows=ser.map(r=>{ const pc=_pcls(r.patrimonioReal,r.patrimonio); const rb=r.patrimonioReal!=null?`<span class="rbadge ${pc}">real ${fmt(r.patrimonioReal)}</span>`:''; const op=window._proyYr[r.anio]?' open':'';
     return `<div class="yr${op}${r.trasJub?' tj':''}" data-yr="${r.anio}"><div class="yr-h"><div class="yy"><b>${r.anio}</b><span>${r.edad} años</span></div><div class="yp">${fmt(r.patrimonio)}${rb}</div><span class="arw">▶</span></div><div class="yr-b"><div class="mg"><div class="m"><span>Efectivo</span><b>${fmt(r.efectivo)}</b></div><div class="m"><span>Invertido</span><b>${fmt(r.invertido)}</b></div><div class="m"><span>Cartera teórica</span><b>${fmt(r.cartera)}</b></div><div class="m"><span>Cartera real</span><b>${r.carteraReal!=null?fmt(r.carteraReal):'—'}</b></div><div class="m"><span>Dividendo/año</span><b>${fmt(r.dividendoAnual)}</b></div><div class="m"><span>Disponible/mes</span><b>${fmt(r.disponibleMes)}</b></div></div><div class="split"><div class="split-t">Reparto del ahorro <b>${fmt(r.ahorroTotal)}</b></div><div class="split-row"><label>💶 Ingreso extra<input type="number" step="500" class="extraInput" data-anio="${r.anio}" value="${r.ingresosExtra?Math.round(r.ingresosExtra):''}" placeholder="0"></label><label>→ A inversión<input type="number" step="500" class="aporInput" data-anio="${r.anio}" value="${Math.round(r.aInversion)}"></label><label>→ A gasto<input type="number" step="500" class="gastoInput" data-anio="${r.anio}" value="${Math.round(r.aGasto||0)}"></label><div class="split-ef"><span>→ A efectivo (${r.anio+1})</span><b class="${r.aEfectivo>=0?'':'neg'}">${fmt(r.aEfectivo)}</b></div></div></div>${r.gasto?`<div class="gasto">💸 Gasto puntual ${r.gastoCon||''}: <b class="neg">−${fmt(r.gasto)}</b></div>`:''}</div></div>`;
   }).join('');
-  const pt=$('#proyTabla'); pt.innerHTML=deskHTML+`<div class="proy-mob">${mrows}</div>`;
+  const mcz=_czA.map(y=>{ const z=_CZ[String(y)]||{}, P=z.plan||{}, R=z.real||{}; const op=window._proyYr[y]?' open':'';
+    const m2=(l,a,b)=>`<div class="m"><span>${l}</span><b>${b!=null?fmt(b):'—'}</b><span style="font-size:11px;color:#64748b">plan ${a!=null?fmt(a):'—'}</span></div>`;
+    return `<div class="yr${op}" data-yr="${y}" style="background:#f8fafc"><div class="yr-h"><div class="yy"><b>${y} 🔒</b><span>${z.edad!=null?z.edad+' años':''}</span></div><div class="yp">${fmt(R.patrimonio)}<span class="rbadge">cerrado</span></div><span class="arw">▶</span></div><div class="yr-b"><div class="mg">${m2('Efectivo',P.efectivo,R.efectivo)}${m2('Invertido',P.invertido,R.invertido)}${m2('Cartera',P.cartera,R.cartera)}${m2('Patrimonio',P.patrimonio,R.patrimonio)}${m2('Dividendo',P.dividendoAnual,R.dividendo)}${m2('Ahorro',P.ahorroTotal,R.ahorro)}</div></div></div>`;
+  }).join('');
+  const pt=$('#proyTabla'); pt.innerHTML=deskHTML+`<div class="proy-mob">${mcz}${mrows}</div>`+((typeof _proyOrigHTML==='function')?_proyOrigHTML(c,ser):'');   /* [31-dic-2026 20:46] una sola tabla, formato Detalle (Carlos); _proyDesvHTML queda sin usar */
   try{ if(typeof renderProyMonteCarlo==='function')renderProyMonteCarlo(); }catch(e){}
 }
 /* [16-sep-2026] Editar una celda (-> Inv., -> Gasto, Extra...) se llevaba la pantalla
