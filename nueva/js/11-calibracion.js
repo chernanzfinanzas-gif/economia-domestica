@@ -277,8 +277,9 @@ function calibIbexEntre(f0, f1){
   if(typeof _precioCache==='undefined'||!_precioCache) return null;
   const tr=_precioCache.IBEXTR, ok=tr&&tr.data&&tr.data.length>250, pj=ok?tr:_precioCache.IBEX;
   if(!pj||!pj.data||!pj.data.length) return null;
-  let a=null,b=null; pj.data.forEach(p=>{ if(!Array.isArray(p)||typeof p[1]!=='number') return; if(p[0]<=f0) a=p; if(p[0]<=f1) b=p; });
-  if(!a){ a=pj.data.find(p=>Array.isArray(p)&&p[0]>=f0); }
+  /* búsqueda binaria: el histórico viene ordenado por fecha (16 años de sesiones; antes se recorría entero en cada ficha) */
+  const D=pj.data, hasta=f=>{ let lo=0,hi=D.length-1,r=-1; while(lo<=hi){ const m=(lo+hi)>>1; if(D[m]&&D[m][0]<=f){ r=m; lo=m+1; } else hi=m-1; } return r; };
+  const i0=hasta(f0), i1=hasta(f1); let a=i0>=0?D[i0]:D[0], b=i1>=0?D[i1]:null;
   if(!a||!b||!(a[1]>0)) return null;
   let r=b[1]/a[1]-1;
   if(!ok){ const y=(typeof _ibexYield==='function')?_ibexYield():0; const dias=(new Date(f1)-new Date(f0))/864e5; r=(1+r)*Math.pow(1+y,Math.max(0,dias)/365)-1; }
@@ -340,9 +341,10 @@ function _calibPrecioEn(ticker, fecha){
   ticker=(ticker||'').toUpperCase();
   const pj=(typeof _precioCache!=='undefined'&&_precioCache)?_precioCache[ticker]:null;
   if(!pj||!pj.data||!pj.data.length) return null;
-  let best=null;
-  pj.data.forEach(p=>{ if(Array.isArray(p)&&p[0]&&typeof p[1]==='number'&&p[0]<=fecha){ if(!best||p[0]>best[0]) best=p; } });
-  return best?{precio:best[1], fecha:best[0]}:null;
+  /* [1-ene-2027] búsqueda binaria (la serie viene ordenada por fecha) */
+  const D=pj.data; let lo=0,hi=D.length-1,r=-1; while(lo<=hi){ const m=(lo+hi)>>1; if(D[m]&&D[m][0]<=fecha){ r=m; lo=m+1; } else hi=m-1; }
+  while(r>=0&&!(Array.isArray(D[r])&&typeof D[r][1]==='number')) r--;
+  return r>=0?{precio:D[r][1], fecha:D[r][0]}:null;
 }
 /* Dividendos por acción cobrados en la ventana (fecha0, fecha1]. */
 function _calibDivEntre(ticker, f0, f1){

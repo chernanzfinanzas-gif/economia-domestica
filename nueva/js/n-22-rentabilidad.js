@@ -60,11 +60,16 @@
     var btns=RANGOS.map(function(r){ var a=idxDesde(L,r[1]), t=twrRango(d,a,n-1), ti=d.hayIbex?twrIbex(d,a,n-1):null; return '<button data-nrango="'+r[0]+'" class="'+(r[0]===window._nRentaRango?'on':'')+'" title="Tu cartera '+pc(t)+(ti!=null?' · IBEX con dividendos '+pc(ti):'')+' (rentabilidad encadenada del periodo)">'+r[0]+' <em class="'+(t==null?'':(t>=0?'n-pos':'n-neg'))+'">'+pc(t)+'</em>'+(ti!=null?'<small style="display:block;font-size:10px;color:#B45309;font-weight:600">IBEX '+pc(ti)+'</small>':'')+'</button>'; }).join('');
     /* muestreo: como mucho ~700 puntos */
     var idx=[], step=Math.max(1,Math.ceil((n-i0)/700)); for(var i=i0;i<n;i+=step) idx.push(i); if(idx[idx.length-1]!==n-1) idx.push(n-1);
-    var S=[{k:'coste',a:X.coste,c:'#94A3B8',w:2,st:true,lb:'Precio de coste (invertido acumulado)'},
-           {k:'nomina',a:X.nomina,c:'#7C3AED',w:2,st:true,dash:'6 4',lb:'De mi nómina ha salido (compras − dividendos − resultado de lo vendido)'},
-           {k:'valor',a:d.valor,c:'#1F4A9A',w:2.4,lb:'Valor (cotización)'},
-           {k:'valdiv',a:d.valdiv,c:'#16A34A',w:2.4,lb:'Valor + dividendos'}];
-    if(d.hayIbex) S.push({k:'ibex',a:d.ibexVal,c:'#D97706',w:2,lb:'IBEX-35 TR con tu mismo dinero neto (compárala con «Valor»)'});
+    /* [1-ene-2027 · Carlos: «azul lo de la línea A, verde lo de la B y el IBEX en naranja»] Dos parejas que dan la MISMA ganancia:
+       A (azul)  = todo lo invertido, también lo pagado con dividendos  →  valor + dividendos cobrados
+       B (verde) = lo salido de tu bolsillo                             →  valor
+       El IBEX (naranja) lleva el dinero de la B: se compara con «Valor». Mezclar un color con otro es lo que daría cifras falsas. */
+    var invA=X.nomina.map(function(v,k){ return num(v)+num(d.valdiv[k])-num(d.valor[k]); });
+    var S=[{k:'invA',g:'A',a:invA,c:'#60A5FA',w:1.8,st:true,dash:'6 4',lb:'Invertido en total (también lo pagado con dividendos)'},
+           {k:'valdiv',g:'A',a:d.valdiv,c:'#1D4ED8',w:2.4,lb:'Valor + dividendos cobrados'},
+           {k:'nomina',g:'B',a:X.nomina,c:'#4ADE80',w:1.8,st:true,dash:'6 4',lb:'De tu bolsillo (compras − dividendos − ventas)'},
+           {k:'valor',g:'B',a:d.valor,c:'#15803D',w:2.4,lb:'Valor de la cartera'}];
+    if(d.hayIbex) S.push({k:'ibex',g:'I',a:d.ibexVal,c:'#D97706',w:2.2,lb:'IBEX-35 con dividendos, con el dinero de tu bolsillo'});
     var mx=0,mn=1e18; S.forEach(function(s){ idx.forEach(function(i){ var v=num(s.a[i]); if(v>mx)mx=v; if(v<mn)mn=v; }); }); mn=Math.min(mn,0);
     var paso=Math.pow(10,Math.floor(Math.log10(Math.max(mx,1)/4))); [1,2,2.5,5,10].some(function(m){ if(mx/(paso*m)<=6){ paso*=m; return true; } }); var top=Math.ceil(mx/paso)*paso||1;
     var W=1000,H=320,pl=64,pr=12,pt=12,pb=28;
@@ -73,11 +78,17 @@
     var yrs='', seen={}, lastX=-99; idx.forEach(function(i,j){ var y=L[i].slice(0,4), ym=L[i].slice(0,7); var lab=(dias&&dias<=400)?ym:y; if(!seen[lab]){ seen[lab]=1; var x=xf(j); if(x-lastX>48){ yrs+='<text x="'+x.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#334155">'+(lab.length>4?(['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+lab.slice(5)-1]+'-'+lab.slice(2,4)):lab)+'</text>'; lastX=x; } } });
     var lines=S.map(function(s){ var p=''; idx.forEach(function(i,j){ var x=xf(j).toFixed(1), y=yf(num(s.a[i])).toFixed(1); if(!j) p+='M'+x+' '+y; else if(s.st){ p+=' H'+x+' V'+y; } else p+=' L'+x+' '+y; });
       return '<path d="'+p+'" fill="none" stroke="'+s.c+'" stroke-width="'+s.w+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+' stroke-linejoin="round"/>'; }).join('');
-    var leg=S.map(function(s){ return '<span><i style="background:'+s.c+(s.dash?';background:repeating-linear-gradient(90deg,'+s.c+' 0 6px,transparent 6px 10px)':'')+'"></i>'+s.lb+'</span>'; }).join('');
+    var _li=function(s){ return '<span><i style="background:'+s.c+(s.dash?';background:repeating-linear-gradient(90deg,'+s.c+' 0 6px,transparent 6px 10px)':'')+'"></i>'+s.lb+'</span>'; };
+    var _gan=function(a,b){ return num(a[n-1])-num(b[n-1]); };
+    var _grp=function(g,tit,txt,col,bg){ var ss=S.filter(function(s){ return s.g===g; }); if(!ss.length) return ''; return '<div class="n-legg" style="border-color:'+col+';background:'+bg+'"><div class="n-legt" style="color:'+col+'">'+tit+'</div><div class="n-legl">'+ss.map(_li).join('')+'</div><div class="n-legx">'+txt+'</div></div>'; };
+    var leg=_grp('A','A · Con dividendos','Se comparan entre ellas: ganancia <b>'+fmt(_gan(d.valdiv,invA))+'</b>. Los dividendos cuentan en los dos lados: como compra y como cobro.','#1D4ED8','#EFF6FF')+
+      _grp('B','B · Tu bolsillo','Se comparan entre ellas: ganancia <b>'+fmt(_gan(d.valor,X.nomina))+'</b>, la misma que en A.','#15803D','#F0FDF4')+
+      (d.hayIbex?_grp('I','IBEX-35','Recibe solo el dinero de tu bolsillo y reinvierte sus propios dividendos. <b>Compárala con la verde fuerte</b>: '+(num(d.valor[n-1])>=num(d.ibexVal[n-1])?'le sacas ':'te saca ')+'<b>'+fmt(Math.abs(num(d.valor[n-1])-num(d.ibexVal[n-1])))+'</b>.','#B45309','#FFFBEB'):'');
     window._nRentaChart={d:d,X:X,idx:idx,S:S,W:W,pl:pl,pr:pr};
     var last=n-1;
-    var hoy='Hoy · coste '+fmt(X.coste[last])+' · valor '+fmt(d.valor[last])+' · dividendos cobrados '+fmt(num(d.valdiv[last])-num(d.valor[last]))+' · de mi nómina '+fmt(X.nomina[last])+' · con dividendos '+fmt(d.valdiv[last]);
-    return '<div class="n-rng">'+btns+'</div><div class="n-leg">'+leg+'</div>'+
+    var hoy='Hoy · <span style="color:#1D4ED8">invertido en total '+fmt(invA[last])+' → valor + dividendos '+fmt(d.valdiv[last])+'</span> · <span style="color:#15803D">de tu bolsillo '+fmt(X.nomina[last])+' → valor '+fmt(d.valor[last])+'</span>'+(d.hayIbex?' · <span style="color:#B45309">IBEX '+fmt(d.ibexVal[last])+'</span>':'')+' · precio de coste de lo que tienes '+fmt(X.coste[last]);
+    return '<div class="n-rng">'+btns+'</div><div class="n-leg n-leg3">'+leg+'</div>'+
+      '<style>.n-leg.n-leg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.n-legg{border:1px solid;border-left-width:4px;border-radius:10px;padding:7px 10px}.n-legt{font-weight:800;font-size:12.5px;margin-bottom:3px}.n-legl{display:flex;flex-direction:column;gap:2px}.n-legx{font-size:11.5px;color:#475569;margin-top:4px;line-height:1.4}</style>'+
       '<div class="n-chart" id="nRentaChart"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" width="100%" height="'+H+'">'+g+lines+yrs+'<line id="nRcur" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#94A3B8" stroke-dasharray="3 3" visibility="hidden"/></svg><div class="n-tip" id="nRtip"></div></div>'+
       '<div class="n-hoy">'+hoy+'</div>';
   }
@@ -224,7 +235,7 @@
       var nm=R.rows.length;
       el.innerHTML=(sit?sit.outerHTML:'')+
         blk('empresa','🏢','Por empresa','tu rentabilidad real, con tus fechas y tus dividendos · '+nm+' posiciones · TIR '+(CR?pc(CR.xirr):'—'),emp,window._nRentaOpen.empresa)+
-        blk('graf','📈','Invertido, valor e IBEX','lo que has invertido, lo que vale (con y sin dividendos) y lo que valdría el mismo dinero en el IBEX-35',graf,window._nRentaOpen.graf)+
+        blk('graf','📈','Invertido, valor e IBEX','azul: con dividendos · verde: tu bolsillo · naranja: el IBEX con el dinero de tu bolsillo',graf,window._nRentaOpen.graf)+
         blk('vsibex','🏁','Frente al IBEX-35 con dividendos','por plazos y empresa a empresa, en euros · ventaja '+(CR&&CR.valDif!=null?sg(CR.valDif):'—'),_nrVsIbexHTML(d),window._nRentaOpen.vsibex)+
         (function(){ var C=_nrCrecDivHTML(); return blk('crecdiv','🌱','¿Crece el dividendo sin comprar más?',C.s,C.h,window._nRentaOpen.crecdiv); })()+
         (function(){ var C=_nrEsperadaHTML(); return blk('esper','🔭','Rentabilidad esperada a 10 años',C.s,C.h,window._nRentaOpen.esper); })()+

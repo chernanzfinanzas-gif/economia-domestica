@@ -901,7 +901,7 @@ function _diOpValida(o){ if(!o||!o.fecha||!o.ticker) return false; if(o.scrip) r
 function _diFotoEn(t,f){ var arr=((DB.tesisHist||{})[_diUp(t)]||[]).filter(function(x){ return (x.fecha||'')<=f; }).sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); });
   var x=arr[arr.length-1]; return x?{decision:x.decision||'',rating:x.rating||'',poBase:_diNum(x.poBase)||null,score:(x.score!=null?x.score:null),fotoFecha:x.fecha}:null; }
 function _diIbexNivel(f){ if(typeof _precioCache==='undefined'||!_precioCache) return null; var tr=_precioCache.IBEXTR, s=(tr&&tr.data&&tr.data.length>250)?'IBEXTR':'IBEX', pj=_precioCache[s];
-  if(!pj||!pj.data) return null; var b=null; pj.data.forEach(function(p){ if(Array.isArray(p)&&p[0]<=f) b=p; }); return b?{sym:s,v:b[1],fecha:b[0]}:null; }
+  if(!pj||!pj.data) return null; var D=pj.data, lo=0, hi=D.length-1, r=-1; while(lo<=hi){ var m=(lo+hi)>>1; if(D[m]&&D[m][0]<=f){ r=m; lo=m+1; } else hi=m-1; } return r>=0?{sym:s,v:D[r][1],fecha:D[r][0]}:null; }
 function _diAccAntes(t,f,excl){ var s=0; _diOpsTodas().forEach(function(x){ if(x.k===excl) return; var o=x.o; if(_diUp(o.ticker)===t&&(o.fecha||'')<f) s+=(o.tipo==='venta'?-1:1)*_diNum(o.acciones); }); return s; }
 function diarioAutoOps(){
   if(window._demoOn||typeof DB==='undefined'||!DB) return 0;

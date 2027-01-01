@@ -252,6 +252,13 @@
    "que": "Por posición: rentabilidad por dividendo ordinario + crecimiento del dividendo (el % de la app) + ajuste anual hacia el PO, junto al bono español a 10 años. Marcada como estimación.",
    "efecto": "Cartera +6,1 % al año estimado.",
    "donde": "Mi cartera › Rentabilidad"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Rentabilidad: la gráfica separa las dos formas de contar, en azul y en verde",
+   "que": "Azul (A): todo lo invertido, también lo pagado con dividendos, frente a valor + dividendos cobrados. Verde (B): lo salido de tu bolsillo frente al valor. Las dos parejas dan la misma ganancia. El IBEX, en naranja, lleva el dinero de tu bolsillo y se compara con la verde fuerte. La línea gris de precio de coste sale de la gráfica y queda en la línea «Hoy».",
+   "efecto": "Cada pareja trae su ganancia escrita (289.415 € en las dos) y el IBEX dice cuánto le sacas (68.354 €).",
+   "donde": "Mi cartera › Rentabilidad › Invertido, valor e IBEX"
   }
  ]
 }
