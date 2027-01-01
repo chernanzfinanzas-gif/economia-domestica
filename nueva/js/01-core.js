@@ -2205,6 +2205,10 @@ function dpaDeclarado(t){
   if(typeof evoAnioM!=='function'||typeof evoDpaBruto!=='function')return null;
   var y=new Date().getFullYear();
   var a=evoAnioM(t,y);
+  /* [1-ene-2027 · encargo, punto 2] el año en curso SIN PUBLICAR (0 y sin pagos en dividendos.json) no es un 0 declarado: se usa el
+     último año con dividendo, salvo que Carlos haya apuntado a mano el del año (un 0 anotado es una suspensión de verdad). Lo usan
+     Radar, Radar Dividendo, Visión y la rentabilidad por dividendo (antes, 66 empresas a 0 desde el 1-ene). */
+  if(typeof _evoSinPublicar==='function' && _evoSinPublicar(t,y)){ var ov=(typeof _evoOverride==='function')?_evoOverride(t,y):null; if(ov!=null) return num(ov); a=null; }
   if(a && a.dpaBruto!=null) return num(a.dpaBruto);      /* declarado del año en vigor, incl. 0 */
   for(var k=1;k<4;k++){ var d=num(evoDpaBruto(t,y-k)); if(d>0)return d; }
   return null;                                            /* fuera de la base de dividendos */

@@ -49,20 +49,22 @@
   }
   /* 1-nov-2026: la misma línea «de mi nómina» la usa la evolución de Gráficas (evoChartHTML, id evoGraf) */
   window.nSerieNomina=function(d){ try{ return serieExtra(d).nomina; }catch(e){ return null; } };
-  function twrRango(d,i0,i1){ var r=1,ok=false; for(var m=i0+1;m<=i1;m++){ var st=num(d.valdiv[m-1]), fl=num(d.aport[m])-num(d.aport[m-1]), en=num(d.valdiv[m]); if(st>0.01){ r*=(en-fl)/st; ok=true; } } return ok?r-1:null; }
+  /* [1-ene-2027] misma rentabilidad encadenada que carteraRentabilidad (sobre el valor; los dividendos del día cuentan como salida) */
+  function twrRango(d,i0,i1){ return (typeof twrCarteraRango==='function')?twrCarteraRango(d,i0,i1):null; }
+  function twrIbex(d,i0,i1){ return (typeof twrIbexRango==='function')?twrIbexRango(d,i0,i1):null; }
   function idxDesde(L,dias){ if(!dias) return 0; var cut=Date.parse(L[L.length-1]+'T00:00:00')-dias*864e5, i0=0; for(var i=0;i<L.length;i++){ if(Date.parse(L[i]+'T00:00:00')<=cut) i0=i; else break; } return i0; }
   window._nRentaRango=window._nRentaRango||'Máx';
   function chartHTML(d,X){
     var L=d.labels, n=L.length; if(n<2) return '<div class="muted">Pocos datos todavía.</div>';
     var dias=(RANGOS.filter(function(r){return r[0]===window._nRentaRango;})[0]||['Máx',0])[1], i0=idxDesde(L,dias);
-    var btns=RANGOS.map(function(r){ var a=idxDesde(L,r[1]), t=twrRango(d,a,n-1); return '<button data-nrango="'+r[0]+'" class="'+(r[0]===window._nRentaRango?'on':'')+'">'+r[0]+' <em class="'+(t==null?'':(t>=0?'n-pos':'n-neg'))+'">'+pc(t)+'</em></button>'; }).join('');
+    var btns=RANGOS.map(function(r){ var a=idxDesde(L,r[1]), t=twrRango(d,a,n-1), ti=d.hayIbex?twrIbex(d,a,n-1):null; return '<button data-nrango="'+r[0]+'" class="'+(r[0]===window._nRentaRango?'on':'')+'" title="Tu cartera '+pc(t)+(ti!=null?' · IBEX con dividendos '+pc(ti):'')+' (rentabilidad encadenada del periodo)">'+r[0]+' <em class="'+(t==null?'':(t>=0?'n-pos':'n-neg'))+'">'+pc(t)+'</em>'+(ti!=null?'<small style="display:block;font-size:10px;color:#B45309;font-weight:600">IBEX '+pc(ti)+'</small>':'')+'</button>'; }).join('');
     /* muestreo: como mucho ~700 puntos */
     var idx=[], step=Math.max(1,Math.ceil((n-i0)/700)); for(var i=i0;i<n;i+=step) idx.push(i); if(idx[idx.length-1]!==n-1) idx.push(n-1);
     var S=[{k:'coste',a:X.coste,c:'#94A3B8',w:2,st:true,lb:'Precio de coste (invertido acumulado)'},
            {k:'nomina',a:X.nomina,c:'#7C3AED',w:2,st:true,dash:'6 4',lb:'De mi nómina ha salido (compras − dividendos − resultado de lo vendido)'},
            {k:'valor',a:d.valor,c:'#1F4A9A',w:2.4,lb:'Valor (cotización)'},
            {k:'valdiv',a:d.valdiv,c:'#16A34A',w:2.4,lb:'Valor + dividendos'}];
-    if(d.hayIbex) S.push({k:'ibex',a:d.ibexVal,c:'#D97706',w:2,lb:'IBEX-35 TR, mismas aportaciones'});
+    if(d.hayIbex) S.push({k:'ibex',a:d.ibexVal,c:'#D97706',w:2,lb:'IBEX-35 TR con tu mismo dinero neto (compárala con «Valor»)'});
     var mx=0,mn=1e18; S.forEach(function(s){ idx.forEach(function(i){ var v=num(s.a[i]); if(v>mx)mx=v; if(v<mn)mn=v; }); }); mn=Math.min(mn,0);
     var paso=Math.pow(10,Math.floor(Math.log10(Math.max(mx,1)/4))); [1,2,2.5,5,10].some(function(m){ if(mx/(paso*m)<=6){ paso*=m; return true; } }); var top=Math.ceil(mx/paso)*paso||1;
     var W=1000,H=320,pl=64,pr=12,pt=12,pb=28;
@@ -90,6 +92,103 @@
   document.addEventListener('mouseout',function(e){ if(e.target.closest&&e.target.closest('#nRentaChart')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#nRentaChart'))){ var t=document.getElementById('nRtip'), c=document.getElementById('nRcur'); if(t)t.style.display='none'; if(c)c.setAttribute('visibility','hidden'); } });
   _rentaVsIbexSVG=function(){ return ''; };   /* la sustituye la gráfica combinada */
 
+  /* [1-ene-2027 · encargo, puntos 5 y 6] Frente al IBEX-35 con dividendos: por plazos y empresa a empresa, en euros. */
+  function _nrPlazos(d){ var L=d.labels||[], n=L.length; if(n<2||!d.hayIbex) return [];
+    var fin=L[n-1], out=[], an=function(r,y){ return (r==null||!(y>0))?null:Math.pow(1+r,1/y)-1; };
+    [[1,'1 año'],[3,'3 años'],[5,'5 años'],[10,'10 años'],[0,'Desde el inicio']].forEach(function(p){
+      var i0=0, y;
+      if(p[0]){ var dd=new Date(fin+'T00:00:00'); dd.setFullYear(dd.getFullYear()-p[0]); var lim=dd._isoL(); if(L[0]>lim){ out.push({et:p[1],na:true}); return; }
+        for(var i=n-1;i>=0;i--){ if(L[i]<=lim){ i0=i; break; } } y=p[0]; }
+      else y=(Date.parse(fin+'T00:00:00')-Date.parse(L[0]+'T00:00:00'))/(365.25*864e5);
+      var rc=twrCarteraRango(d,i0,n-1), rb=twrIbexRango(d,i0,n-1), ac=an(rc,y), ab=an(rb,y);
+      out.push({et:p[1],desde:L[i0],rc:rc,rb:rb,ac:ac,ab:ab,dif:(ac!=null&&ab!=null)?ac-ab:null}); });
+    return out; }
+  function _nrVsIbexHTML(d){
+    if(!d||!d.ok||!d.hayIbex) return '<div class="muted">Sin el histórico del IBEX-35 con dividendos no se puede comparar.</div>';
+    var P=_nrPlazos(d), p1=function(x){ return x==null?'—':((x>=0?'+':'−')+Math.abs(x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'); },
+      pp=function(x){ return x==null?'—':((x>=0?'+':'−')+Math.abs(x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' pp'); },
+      cl=function(x){ return x==null?'#64748B':(x>=0?'#15803D':'#B91C1C'); }, e0=function(x){ return (x>=0?'+':'−')+Math.round(Math.abs(x)).toLocaleString('es-ES')+' €'; },
+      eu=function(x){ return Math.round(x).toLocaleString('es-ES')+' €'; };
+    var t1='<div style="overflow-x:auto"><table class="n-tab"><thead><tr><th>Plazo</th><th class="r">Tu cartera (al año)</th><th class="r">IBEX c/div (al año)</th><th class="r">Diferencia</th><th class="r nrh">Tu cartera (total)</th><th class="r nrh">IBEX c/div (total)</th></tr></thead><tbody>'+
+      P.map(function(x){ if(x.na) return '<tr><td><b>'+x.et+'</b></td><td class="r muted" colspan="5">aún no hay tanto histórico</td></tr>';
+        return '<tr><td><b>'+x.et+'</b> <span class="muted nrh" style="font-size:11px">desde '+x.desde.split('-').reverse().join('/')+'</span></td><td class="r" style="font-weight:800;color:'+cl(x.ac)+'">'+p1(x.ac)+'</td><td class="r" style="color:'+cl(x.ab)+'">'+p1(x.ab)+'</td><td class="r" style="font-weight:800;color:'+cl(x.dif)+'">'+pp(x.dif)+'</td><td class="r muted nrh">'+p1(x.rc)+'</td><td class="r muted nrh">'+p1(x.rb)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    var E=(d.porEmpresa||[]).filter(function(x){ return Math.abs(x.ventaja)>=50||x.valor>0.5; }), resto=(d.porEmpresa||[]).filter(function(x){ return !(Math.abs(x.ventaja)>=50||x.valor>0.5); }),
+      nom=function(t){ var v=(DB.valores||{})[t]||{}; return v.nombre||t; }, tot={valor:0,bols:0,ibex:0,v:0};
+    (d.porEmpresa||[]).forEach(function(x){ tot.valor+=x.valor; tot.bols+=x.bolsillo; tot.ibex+=x.ibexEq; tot.v+=x.ventaja; });
+    var rst=resto.reduce(function(s,x){ return s+x.ventaja; },0);
+    var t2='<div style="overflow-x:auto;margin-top:12px"><table class="n-tab"><thead><tr><th>Empresa</th><th class="r nrh">Tu dinero neto</th><th class="r">Vale hoy</th><th class="r nrh">El mismo dinero en el IBEX c/div</th><th class="r">Ventaja</th></tr></thead><tbody>'+
+      E.map(function(x){ return '<tr><td><b>'+x.t+'</b> <span class="muted nrh" style="font-size:11.5px">'+nom(x.t)+'</span>'+(x.viva?'':' <span style="font-size:11px;color:#64748B;background:#F1F5F9;border-radius:6px;padding:1px 6px">vendida</span>')+'</td><td class="r nrh">'+eu(x.bolsillo)+'</td><td class="r">'+eu(x.valor)+'</td><td class="r nrh">'+eu(x.ibexEq)+'</td><td class="r" style="font-weight:800;color:'+cl(x.ventaja)+'">'+e0(x.ventaja)+'</td></tr>'; }).join('')+
+      (resto.length?'<tr><td class="muted">Otros apuntes sueltos ('+resto.length+')</td><td class="nrh"></td><td></td><td class="nrh"></td><td class="r muted">'+e0(rst)+'</td></tr>':'')+
+      '<tr style="border-top:2px solid #CBD5E1"><td><b>Total</b></td><td class="r nrh"><b>'+eu(tot.bols)+'</b></td><td class="r"><b>'+eu(tot.valor)+'</b></td><td class="r nrh"><b>'+eu(tot.ibex)+'</b></td><td class="r" style="font-weight:800;color:'+cl(tot.v)+'">'+e0(tot.v)+'</td></tr></tbody></table></div>';
+    return '<div class="n-frase" style="margin-top:0">Cada plazo termina hoy. «Al año» es la media anual; la diferencia está en puntos. La tabla de cada año natural, también frente al IBEX c/div, está más abajo en «¿Cuánto he ganado de verdad?».</div>'+t1+
+      '<div class="n-frase">Empresa a empresa: el dinero que salió de tu bolsillo para ella (compras − ventas − dividendos cobrados) se lleva al IBEX-35 con dividendos los mismos días. La ventaja es lo que vale hoy la empresa (0 si la vendiste) menos lo que valdría ese dinero en el índice. Las vendidas cuentan con lo que sacaste al venderlas. La suma es la ventaja total de arriba.</div>'+t2; }
+  /* [1-ene-2027 · encargo, punto 7] ¿CRECE EL DIVIDENDO SIN COMPRAR MÁS? Solo las empresas que tuviste TODO el año anterior y TODO
+     el año (sin un día a cero). Dividendo bruto cobrado por acción en cada año natural (fecha de cobro, splits incluidos) × las
+     acciones que tenías al empezar el año: así una compra nueva no cuenta como crecimiento. Los extraordinarios van aparte.
+     Frente al IPC de diciembre a diciembre del INE. Control del encargo: 2026 +10,3 %, 2025 +6,5 %. */
+  var _nrIPC=null, _nrIPCped=false;
+  (function(){ var st=document.createElement('style'); st.textContent='@media(max-width:700px){#view-rentabilidad .nrh{display:none}#view-rentabilidad [data-nrblk="vsibex"] .n-tab th,#view-rentabilidad [data-nrblk="vsibex"] .n-tab td,#view-rentabilidad [data-nrblk="crecdiv"] .n-tab th,#view-rentabilidad [data-nrblk="crecdiv"] .n-tab td,#view-rentabilidad [data-nrblk="esper"] .n-tab th,#view-rentabilidad [data-nrblk="esper"] .n-tab td{padding:6px 5px;font-size:12px;white-space:normal}}'; if(document.head) document.head.appendChild(st); })();
+  function _nrIpcAnual(Y){ if(!_nrIPC) return null; var M=_nrIPC.mensual||{}, TS=_nrIPC.tasas||{};
+    var idx=function(y,m){ if(M[y]&&M[y][m-1]!=null) return +M[y][m-1]; var k=y+'-'+(m<10?'0':'')+m; if(TS[k]==null) return null; var a=idx(y-1,m); return a==null?null:a*(1+(+TS[k])/100); };
+    var a=idx(Y-1,12), b=idx(Y,12); if(a&&b) return {v:b/a-1,prov:false};
+    for(var m=11;m>=1;m--){ var k=Y+'-'+(m<10?'0':'')+m; if(TS[k]!=null) return {v:(+TS[k])/100,prov:true,mes:m}; } return null; }
+  function _nrCrecDiv(){
+    var ops=_allOps().filter(function(o){ return o.fecha; }).sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); }); if(!ops.length) return [];
+    var T={}; ops.forEach(function(o){ T[(o.ticker||'').toUpperCase()]=1; });
+    var sh=function(t,f){ var s=0; ops.forEach(function(o){ if((o.ticker||'').toUpperCase()===t&&o.fecha.slice(0,10)<=f) s+=(o.tipo==='venta'?-1:1)*num(o.acciones); }); return s; };
+    var minSh=function(t,a,b){ var m=sh(t,a); ops.forEach(function(o){ var f=o.fecha.slice(0,10); if((o.ticker||'').toUpperCase()===t&&f>a&&f<=b){ var v=sh(t,f); if(v<m) m=v; } }); return m; };
+    var divs=function(t){ var L=((DB.dividendos||{})[t]||[]).slice(); (DB.cerradas||[]).forEach(function(c){ if((c.ticker||'').toUpperCase()===t) L=L.concat(c.divs||[]); });
+      return L.filter(function(d){ return d&&d.fecha&&(typeof divEsCobrado!=='function'||divEsCobrado(d)); }); };
+    var porAcc=function(t,Y,extra){ return divs(t).filter(function(d){ return d.fecha.slice(0,4)===String(Y)&&((d.tipo==='extraordinario')===!!extra); })
+      .reduce(function(s,d){ return s+num(d.importe)*((typeof khEvFactor==='function')?khEvFactor(t,d.fecha):1); },0); };
+    var y0=+ops[0].fecha.slice(0,4)+2, yN=new Date().getFullYear()-1, out=[];
+    for(var Y=y0;Y<=yN;Y++){ var a=0,b=0,ex=0,emp=[];
+      Object.keys(T).forEach(function(t){ if(!(minSh(t,(Y-1)+'-01-01',Y+'-12-31')>0.0001)) return; var q=sh(t,(Y-1)+'-12-31'), A=porAcc(t,Y-1), B=porAcc(t,Y), X=porAcc(t,Y,true);
+        if(!(A>0)&&!(B>0)) return; a+=q*A; b+=q*B; ex+=q*X; emp.push({t:t,g:A>0?B/A-1:null}); });
+      if(!(a>0)) continue; var ipc=_nrIpcAnual(Y);
+      out.push({y:Y,g:b/a-1,ant:a,act:b,extra:ex,emp:emp,ipc:ipc,real:ipc?(1+b/a-1)/(1+ipc.v)-1:null}); }
+    return out; }
+  function _nrCrecDivHTML(){
+    if(!_nrIPC&&!_nrIPCped){ _nrIPCped=true; fetch('ipc.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(j){ _nrIPC=j||{}; try{ renderRentabEmpresas(); }catch(e){} }); }
+    var R=_nrCrecDiv(); if(!R.length) return {h:'<div class="muted">Hace falta tener al menos una empresa dos años naturales completos.</div>',s:'—'};
+    var p1=function(x){ return x==null?'—':((x>=0?'+':'−')+Math.abs(x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'); },
+      cl=function(x){ return x==null?'#64748B':(x>=0?'#15803D':'#B91C1C'); }, eu=function(x){ return Math.round(x).toLocaleString('es-ES')+' €'; };
+    var rows=R.slice().reverse().slice(0,10).map(function(x){ var e=x.emp.slice().sort(function(a,b){ return (b.g==null?-9:b.g)-(a.g==null?-9:a.g); }).map(function(z){ return z.t+' '+(z.g==null?'nuevo':p1(z.g)); }).join(' · ');
+      return '<tr><td><b>'+x.y+'</b></td><td class="r" style="font-weight:800;color:'+cl(x.g)+'">'+p1(x.g)+'</td><td class="r">'+(x.ipc?p1(x.ipc.v)+(x.ipc.prov?' <span style="font-size:11px;color:#B45309">provisional</span>':''):'—')+'</td><td class="r" style="font-weight:800;color:'+cl(x.real)+'">'+p1(x.real)+'</td><td class="r nrh">'+eu(x.ant)+' → '+eu(x.act)+'</td><td class="r nrh">'+(x.extra>0.5?eu(x.extra):'—')+'</td><td class="nrh" style="font-size:11.5px;color:#64748B">'+e+'</td></tr>'; }).join('');
+    var u=R[R.length-1];
+    return {s:u.y+': '+p1(u.g)+' frente a un IPC de '+(u.ipc?p1(u.ipc.v):'—'),
+      h:'<div class="n-frase" style="margin-top:0">Solo cuentan las empresas que tuviste <b>los dos años completos</b>, con las acciones que tenías al empezar el año: así una compra nueva no parece crecimiento del dividendo. Es el dividendo bruto cobrado en cada año natural. Los <b>extraordinarios</b> (pagos de una sola vez) no entran en el porcentaje: van en su columna.</div>'+
+        '<div style="overflow-x:auto"><table class="n-tab"><thead><tr><th>Año</th><th class="r">Crecimiento</th><th class="r">IPC (dic a dic)</th><th class="r">Crecimiento real</th><th class="r nrh">Año anterior → año</th><th class="r nrh">Extra aparte</th><th class="nrh">Empresa a empresa</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}; }
+  /* [1-ene-2027 · encargo, punto 9] RENTABILIDAD ESPERADA A 10 AÑOS, por posición. ES UNA ESTIMACIÓN, no un dato:
+       rentabilidad por dividendo ordinario (el del último año completo ÷ la cotización de hoy; sin extraordinarios)
+     + crecimiento del dividendo = el % que usa la app para proyectar dividendos (Evolución del Dividendo / Plan, lo fija Carlos)
+     + ajuste anual hacia el PO = (PO ÷ cotización)^(1/10) − 1, como si la cotización llegara al PO en diez años.
+     Junto al bono español a 10 años (macro.json). Sin PO no se calcula el ajuste y la fila se marca. */
+  var _nrBono=null, _nrBonoPed=false;
+  function _nrEsperada(){
+    if(!_nrBonoPed){ _nrBonoPed=true; fetch('macro.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(m){ var b=m&&m.ind&&m.ind.bono_10a_es; _nrBono=(b&&b.v!=null&&isFinite(+b.v))?{v:+b.v/100,f:String(b.f||'')}:{v:null}; try{ renderRentabEmpresas(); }catch(e){} }); }
+    var P={}; (typeof invPositions==='function'?invPositions():[]).forEach(function(p){ var t=(p.ticker||'').toUpperCase(); if(!t) return; var q=P[t]=P[t]||{t:t,acc:0,px:num(p.precioActual)}; q.acc+=num(p.acciones); if(!(q.px>0)) q.px=num(p.precioActual); });
+    var ny=new Date().getFullYear(), g=(typeof _evoCrecAno==='function')?num(_evoCrecAno(ny))/100:0.04, out=[];
+    Object.keys(P).forEach(function(t){ var q=P[t]; if(!(q.acc>0)||!(q.px>0)) return;
+      /* último año COMPLETO con dividendo ordinario (el año en curso puede traer solo el primer pago) */
+      var dpa=null, dy=null; for(var y=ny-1;y>=ny-3;y--){ var r=(typeof evoDpaRecurrente==='function')?evoDpaRecurrente(t,y):null; if(r!=null&&num(r)>0){ dpa=num(r); dy=y; break; } }
+      var a=(DB.analisis||[]).find(function(x){ return (x.ticker||'').toUpperCase()===t; })||{}, po=num(a.precioObjetivo||a.poBase);
+      var rpd=dpa?dpa/q.px:0, aj=po>0?Math.pow(po/q.px,1/10)-1:null;
+      out.push({t:t,px:q.px,val:q.acc*q.px,dpa:dpa,dy:dy,rpd:rpd,g:dpa?g:0,po:po>0?po:null,aj:aj,tot:rpd+(dpa?g:0)+(aj||0)}); });
+    out.sort(function(a,b){ return b.val-a.val; });
+    var V=out.reduce(function(s,x){ return s+x.val; },0), tot=V?out.reduce(function(s,x){ return s+x.tot*x.val; },0)/V:null;
+    return {L:out,tot:tot,g:g,bono:_nrBono&&_nrBono.v!=null?_nrBono.v:null,bonoF:_nrBono&&_nrBono.f}; }
+  function _nrEsperadaHTML(){
+    var E=_nrEsperada(); if(!E.L.length) return {s:'—',h:'<div class="muted">Sin posiciones abiertas.</div>'};
+    var p1=function(x){ return x==null?'—':((x>=0?'+':'−')+Math.abs(x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'); },
+      cl=function(x){ return x==null?'#64748B':(x>=0?'#15803D':'#B91C1C'); }, n2=function(x){ return x==null?'—':x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+    var rows=E.L.map(function(x){ var vb=E.bono==null?null:x.tot-E.bono;
+      return '<tr><td><b>'+x.t+'</b></td><td class="r nrh">'+n2(x.px)+'</td><td class="r">'+(x.dpa?p1(x.rpd):'—')+(x.dpa?' <span class="muted nrh" style="font-size:11px">'+x.dy+'</span>':'')+'</td><td class="r nrh">'+(x.dpa?p1(x.g):'—')+'</td><td class="r" style="color:'+cl(x.aj)+'">'+(x.aj==null?'<span class="muted">sin PO</span>':p1(x.aj)+' <span class="muted nrh" style="font-size:11px">PO '+n2(x.po)+'</span>')+'</td><td class="r" style="font-weight:800;color:'+cl(x.tot)+'">'+p1(x.tot)+'</td><td class="r" style="color:'+cl(vb)+'">'+(vb==null?'—':(vb>=0?'+':'−')+Math.abs(vb*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' pp')+'</td></tr>'; }).join('');
+    var vbT=(E.bono==null||E.tot==null)?null:E.tot-E.bono;
+    rows+='<tr style="border-top:2px solid #CBD5E1"><td><b>Cartera</b> <span class="muted nrh" style="font-size:11px">media por valor</span></td><td class="nrh"></td><td></td><td class="nrh"></td><td></td><td class="r" style="font-weight:800;color:'+cl(E.tot)+'">'+p1(E.tot)+'</td><td class="r" style="font-weight:800;color:'+cl(vbT)+'">'+(vbT==null?'—':(vbT>=0?'+':'−')+Math.abs(vbT*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' pp')+'</td></tr>';
+    return {s:'estimación · cartera '+p1(E.tot)+' al año frente a un bono a 10 años de '+(E.bono==null?'—':p1(E.bono).replace('+','')),
+      h:'<div class="n-frase" style="margin-top:0;background:#FFF7ED;border-color:#FED7AA"><b>Estimación, no un dato.</b> Es lo que rendiría cada posición en diez años si se cumplen tres supuestos: que cobra el dividendo ordinario del último año completo, que ese dividendo crece al '+p1(E.g).replace('+','')+' al año (el mismo % que usa la app para proyectar dividendos) y que la cotización llega al precio objetivo del método en diez años. Se suman los tres. El bono es el español a 10 años'+(E.bonoF?' del '+E.bonoF.split('-').reverse().join('/'):'')+'.</div>'+
+        '<div style="overflow-x:auto"><table class="n-tab"><thead><tr><th>Empresa</th><th class="r nrh">Cotización</th><th class="r">Rent. dividendo</th><th class="r nrh">+ crecimiento</th><th class="r">+ ajuste hacia el PO</th><th class="r">= Esperada al año</th><th class="r">Frente al bono</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}; }
   /* ---------- montaje de la pestaña ---------- */
   function blk(key,ic,t,sum,inner,open){ return '<div class="pos-blk'+(open?' open':'')+'" data-nrblk="'+key+'"><div class="pos-blk-h"><span class="arw">▶</span><span class="bt">'+ic+' '+t+'</span><span class="bsum">'+sum+'</span></div><div class="pos-blk-b"><div class="renta-pad">'+inner+'</div></div></div>'; }
   window._nRentaOpen=window._nRentaOpen||{empresa:true,graf:true,crec:true,meto:false};
@@ -110,7 +209,7 @@
       if(kp){ kp.className='n-ctrl'; kp.style.marginBottom='';
         kp.innerHTML=nKpi({c:'#1F4A9A',bg:'#EAF1FD',ic:'📊',t:'TIR cartera (anual)',v:CR?pc(CR.xirr):'—',vCls:CR&&CR.xirr!=null?(CR.xirr>=0?'n-pos':'n-neg'):'',s:'rentabilidad anual ponderada por dinero'})+
           nKpi({c:'#7C3AED',bg:'#EDE9FE',ic:'α',t:'Alfa vs IBEX (anual)',v:CR&&CR.alfa!=null?pc(CR.alfa):'—',vCls:CR&&CR.alfa!=null?(CR.alfa>=0?'n-pos':'n-neg'):'',s:'exceso anual sobre el IBEX con dividendos'})+
-          nKpi({c:'#D97706',bg:'#FEF3C7',ic:'⚖️',t:'Ventaja vs IBEX',v:CR&&CR.valDif!=null?sg(CR.valDif):'—',vCls:CR&&CR.valDif!=null?(CR.valDif>=0?'n-pos':'n-neg'):'',s:'frente a meter el mismo dinero, en las mismas fechas, en el IBEX-TR'})+
+          nKpi({c:'#D97706',bg:'#FEF3C7',ic:'⚖️',t:'Ventaja vs IBEX',v:CR&&CR.valDif!=null?sg(CR.valDif):'—',vCls:CR&&CR.valDif!=null?(CR.valDif>=0?'n-pos':'n-neg'):'',s:'valor de tu cartera frente al IBEX con dividendos con el mismo dinero de tu bolsillo'})+
           nKpi({c:'#0D9488',bg:'#CCFBF1',ic:'🔁',t:'Retorno 12 meses',v:pc(r12),vCls:r12==null?'':(r12>=0?'n-pos':'n-neg'),s:'mercado + dividendos, sin contar el dinero nuevo'+(A?' · '+sg(A.retorno):'')}); }
       /* piezas del render de siempre */
       var sit=el.querySelector('.n-sit,.si-ban'), get=function(k){ var b=el.querySelector('[data-rentablk="'+k+'"] .renta-pad'); return b?b.innerHTML:''; };
@@ -126,6 +225,9 @@
       el.innerHTML=(sit?sit.outerHTML:'')+
         blk('empresa','🏢','Por empresa','tu rentabilidad real, con tus fechas y tus dividendos · '+nm+' posiciones · TIR '+(CR?pc(CR.xirr):'—'),emp,window._nRentaOpen.empresa)+
         blk('graf','📈','Invertido, valor e IBEX','lo que has invertido, lo que vale (con y sin dividendos) y lo que valdría el mismo dinero en el IBEX-35',graf,window._nRentaOpen.graf)+
+        blk('vsibex','🏁','Frente al IBEX-35 con dividendos','por plazos y empresa a empresa, en euros · ventaja '+(CR&&CR.valDif!=null?sg(CR.valDif):'—'),_nrVsIbexHTML(d),window._nRentaOpen.vsibex)+
+        (function(){ var C=_nrCrecDivHTML(); return blk('crecdiv','🌱','¿Crece el dividendo sin comprar más?',C.s,C.h,window._nRentaOpen.crecdiv); })()+
+        (function(){ var C=_nrEsperadaHTML(); return blk('esper','🔭','Rentabilidad esperada a 10 años',C.s,C.h,window._nRentaOpen.esper); })()+
         '<div id="nCrecSlot"></div>'+
         blk('meto','ℹ️','Cómo se calcula la rentabilidad','rentabilidad total · TIR · TR',meto,window._nRentaOpen.meto);
       montarCrec(); partirPlusvalia(el);

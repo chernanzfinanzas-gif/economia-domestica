@@ -29,8 +29,17 @@
     var SALTO_V3='2026-10-26';
     Object.keys(T0V3||{}).forEach(function(t){ var z=T0V3[t]; if(z&&(z.cot0Fecha||z.fecha)&&N(z.cot0)) M.v3.push({t:t.toUpperCase(),fecha:z.cot0Fecha||z.fecha,b:base(z)}); });
     var enV3={}; M.v3.forEach(function(f){ enV3[f.t]=1; });
+    var enV1={}; M.v1.forEach(function(f){ enV1[f.t+'|'+String(f.fecha).slice(0,10)]=1; });
+    /* [1-ene-2027] las fotos del método antiguo (v2, ago-sep) están en calibracion.json con metodo "v2": son las suyas.
+       Lo que DB.calibracion guardaba como «antiguo» resultó ser la misma foto v1 de jun-jul (misma empresa y día). */
+    try{ Object.keys(CALIB_PUENTE||{}).forEach(function(t){ (CALIB_PUENTE[t]||[]).forEach(function(f){ var T=t.toUpperCase(), F=String(f.fecha||'').slice(0,10);
+      if((f.metodo||'')!=='v2'||!F||F>=SALTO_V3||!N(f.cot0)||enV1[T+'|'+F]) return; enV1[T+'|'+F]=1; M.v2.push({t:T,fecha:F,b:base(f)}); }); }); }catch(e){}
     Object.keys(DB.calibracion||{}).forEach(function(t){ var z=(DB.calibracion[t]||{}).t0, T=t.toUpperCase(); if(!(z&&z.fecha&&N(z.cot0))) return;
       if(String(z.fecha).slice(0,10)>=SALTO_V3){ if(!enV3[T]){ M.v3.push({t:T,fecha:z.fecha,b:base(z)}); enV3[T]=1; } return; }
+      /* [1-ene-2027 · encargo, punto 4] la misma foto (empresa y día) puede estar a la vez en calibracion.json como v1 y en
+         DB.calibracion como antiguo: es UNA apuesta y cuenta una vez. Se queda en v1, que es el método con el que se hizo.
+         Antes MAP, ELE, IBE, NTGY, REP y SAN salían dos veces: 12 hitos a 6 meses en vez de 6. */
+      if(enV1[T+'|'+String(z.fecha).slice(0,10)]) return;
       M.v2.push({t:T,fecha:z.fecha,b:base(z)}); });
     return M; }
   /* stop: primer toque y cotización 6 meses después (misma base de acciones que la t0) */
@@ -49,6 +58,7 @@
           var r=_calibDesdeHistorico(f.t,f.b,f.fecha,diana); if(!r||!r.ver||!r.ver.evaluada) return;
           L.push({t:f.t,fecha:f.fecha,dec:f.b.decision,v:r.ver,sj:r.ver.tocoStop==='SÍ'?stopJ(f.t,f.b,f.fecha,diana):null}); });
         R[m][h[0]]=L; }); });
+    if(typeof _precioCache!=='undefined'&&_precioCache&&_precioCache.IBEXTR===undefined) falta.IBEXTR=1;   /* [1-ene-2027] vara IBEX c/div */
     var fl=Object.keys(falta); if(fl.length){ var n=fl.length; fl.forEach(function(t){ _calibLazyPrecios(t,function(){ if(--n===0){ try{ renderPanelMetodo(); }catch(e){} } }); }); }
     return {R:R,cargando:fl.length>0}; }
   function avg(a){ a=a.filter(function(x){ return x!=null; }); return a.length?a.reduce(function(s,x){ return s+x; },0)/a.length:null; }
@@ -58,7 +68,9 @@
     return {n:n,banda:n?L.filter(function(x){ return x.v.entroBanda==='SÍ'; }).length/n:null,stops:st.length,
       just:st.filter(function(x){ return x.sj==='JUST'; }).length,ruido:st.filter(function(x){ return x.sj==='RUIDO'; }).length,pend:st.filter(function(x){ return x.sj==='PEND'; }).length,
       po:n?L.filter(function(x){ return x.v.alcanzoPO==='SÍ'; }).length/n:null,todas:todas,C:C,Ma:Ma,E:E,
-      venC:(C.r!=null&&todas!=null)?C.r-todas:null,venE:(E.r!=null&&todas!=null)?todas-E.r:null}; }
+      venC:(C.r!=null&&todas!=null)?C.r-todas:null,venE:(E.r!=null&&todas!=null)?todas-E.r:null,
+      /* [1-ene-2027] diferencia con el IBEX-35 c/div del mismo tramo, media de cada grupo */
+      vsI:avg(L.map(function(x){ return x.v.vsIbex; })),vsIC:avg(L.filter(function(x){ return x.dec==='COMPRAR'; }).map(function(x){ return x.v.vsIbex; }))}; }
   function primera(M){ var hoy=_calibHoy(), best=null; ['v1','v2','v3'].forEach(function(m){ M[m].forEach(function(f){ [6,12,36].forEach(function(k){ var d=_calibDiana(f.fecha,k); if(d>hoy&&(!best||d<best.d)) best={d:d,t:f.t,m:m,k:k}; }); }); }); return best; }
   var NOM={v1:'v1 (jun-jul)',v2:'Antiguo (v2)',v3:'v3 (26-oct)'};
   function pinta(){
@@ -80,6 +92,8 @@
       fila('· ESPERAR',function(c){ return ret(c.E.r,c.E.n); },'sub')+
       fila('<b>COMPRAR gana a comprar siempre</b>',function(c){ return dif(c.venC); },'n-ca-key')+
       fila('<b>ESPERAR evitó (queda por debajo)</b>',function(c){ return dif(c.venE); },'n-ca-key')+
+      fila('<b>Todas frente al IBEX-35 c/div</b>',function(c){ return dif(c.vsI); },'n-ca-key')+
+      fila('· COMPRAR frente al IBEX-35 c/div',function(c){ return dif(c.vsIC); },'sub')+
       fila('% entró en la banda de entrada',function(c){ return cel(_calibMetPct(c.banda)); })+
       fila('% alcanzó el PO base',function(c){ return cel(_calibMetPct(c.po)); })+
       fila('Stops tocados',function(c){ return cel(c.stops); })+
@@ -95,6 +109,7 @@
     var como='<ul class="mt-guia"><li><b>Se evalúa solo.</b> El día que se cumple cada hito, la app lo cierra con el histórico de precios y los dividendos. No hay que confirmar nada.</li>'+
       '<li><b>La vara es «comprar siempre»</b>: la media de todas las empresas del mismo método y plazo. El método sirve si COMPRAR queda por encima y ESPERAR por debajo. Si no, la decisión no aporta.</li>'+
       '<li><b>Stop justificado o ruido</b>: se mira la cotización 6 meses después del primer toque. Si sigue por debajo, el stop acertó; si volvió por encima, saltó por ruido. Muchos «ruido» = stop demasiado ajustado.</li>'+
+      '<li><b>Dividendos y vara del mercado.</b> Cuentan los dividendos publicados de cada empresa (brutos, con fecha ex después de la foto y hasta el día medido), los tengas o no en cartera. La fila «frente al IBEX-35 c/div» resta lo que hizo el índice con dividendos en el mismo tramo. Cada foto cuenta una sola vez.</li>'+
       '<li><b>Las fotos de partida no se tocan.</b> Lo que cambie una revisión posterior no rehace la foto. Cada método se compara con su propia vara, porque sus fechas de partida son distintas.</li></ul>';
     /* bloque principal y cifras de arriba */
     var blk=sec.querySelector('.pos-blk[data-metblk="auto"]'); if(blk){ window._nCaOpen=blk.classList.contains('open'); window._nCaDet=!!blk.querySelector('.n-ca-det.open'); }

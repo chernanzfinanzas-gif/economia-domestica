@@ -243,13 +243,48 @@ function _calibDesdeHistorico(ticker, base, t0, diana){
   const _Fd = f => (typeof khEvFactor==='function') ? khEvFactor(ticker, t0, f) : 1;
   const precios = per.map(p => p[1]*_F0);
   const maxP = Math.max.apply(null, precios), minP = Math.min.apply(null, precios);
-  const divs = ((DB.dividendos||{})[ticker]||[]).filter(x => x && x.fecha && x.fecha > t0 && x.fecha <= diana);
-  const div = Math.round(divs.reduce((s,x) => s + (_calibN(x.importe)||0)*_Fd(x.fecha), 0) * 10000) / 10000;
+  const div = (typeof calibDivPub==='function') ? calibDivPub(ticker, t0, cot[0]) : 0;   /* [1-ene-2027] publicados, brutos, por fecha ex */
   const ev = { cotDiana:cot[1]*_F0, maxP:maxP, minP:minP, div:div };
-  return { cot:cot[1]*_F0, cotFecha:cot[0], maxP, minP, div, nDiv:divs.length, nPer:per.length,
-           futuro: cot[0] < diana, ev, ver: calibVerdicto(base, ev) };
+  const ver = calibVerdicto(base, ev);
+  /* [1-ene-2027] frente al IBEX-35 con dividendos en el mismo tramo */
+  ver.ibex = calibIbexEntre(t0, cot[0]);
+  ver.vsIbex = (ver.retTotal!=null && ver.ibex!=null) ? ver.retTotal - ver.ibex : null;
+  return { cot:cot[1]*_F0, cotFecha:cot[0], maxP, minP, div, nPer:per.length,
+           futuro: cot[0] < diana, ev, ver };
 }
 
+/* [1-ene-2027 · encargo, punto 4] Dividendo por acción PUBLICADO (dividendos.json), BRUTO, con fecha ex posterior a la foto
+   y hasta la fecha medida, en acciones de la foto (splits y ampliaciones liberadas). Antes se leía DB.dividendos —lo cobrado por
+   Carlos—, así que una empresa que no tenía en cartera salía sin dividendos (R4 0,70 · IBG 0,433 · ENG 0,40 · ITX 0,875 faltaban).
+   Si la empresa no está en dividendos.json se usa lo cobrado, como antes. */
+function calibDivPub(ticker, f0, f1){
+  ticker=(ticker||'').toUpperCase(); f0=(f0||'').slice(0,10); f1=(f1||'').slice(0,10);
+  const F=f=>(typeof khEvFactor==='function')?khEvFactor(ticker,f0,f):1;
+  const E=(typeof _evoIndex!=='undefined'&&_evoIndex)?_evoIndex[ticker]:null;
+  if(E && E.anios && typeof evoAnioM==='function'){
+    let s=0; const y0=+f0.slice(0,4), y1=+f1.slice(0,4);
+    for(let y=y0; y<=y1+1; y++){ const a=evoAnioM(ticker,y); ((a&&a.pagos)||[]).forEach(p=>{
+      const ex=(p.exDiv||'').slice(0,10); if(!ex||p.previsto) return;
+      if(ex>f0 && ex<=f1) s+=(_calibN(p.bruto)||0)*F(ex); }); }
+    return Math.round(s*10000)/10000;
+  }
+  return Math.round(((DB.dividendos||{})[ticker]||[]).filter(x=>x&&x.fecha&&x.fecha>f0&&x.fecha<=f1)
+    .reduce((s,x)=>s+(_calibN(x.importe)||0)*F(x.fecha),0)*10000)/10000;
+}
+/* Rentabilidad del IBEX-35 CON dividendos entre dos fechas (IBEXTR; si no está, IBEX + su rentabilidad por dividendo).
+   null si aún no está cargado el histórico. */
+function calibIbexEntre(f0, f1){
+  if(typeof _precioCache==='undefined'||!_precioCache) return null;
+  const tr=_precioCache.IBEXTR, ok=tr&&tr.data&&tr.data.length>250, pj=ok?tr:_precioCache.IBEX;
+  if(!pj||!pj.data||!pj.data.length) return null;
+  let a=null,b=null; pj.data.forEach(p=>{ if(!Array.isArray(p)||typeof p[1]!=='number') return; if(p[0]<=f0) a=p; if(p[0]<=f1) b=p; });
+  if(!a){ a=pj.data.find(p=>Array.isArray(p)&&p[0]>=f0); }
+  if(!a||!b||!(a[1]>0)) return null;
+  let r=b[1]/a[1]-1;
+  if(!ok){ const y=(typeof _ibexYield==='function')?_ibexYield():0; const dias=(new Date(f1)-new Date(f0))/864e5; r=(1+r)*Math.pow(1+y,Math.max(0,dias)/365)-1; }
+  return r;
+}
+function calibIbexCargar(cb){ let n=2; const fin=()=>{ if(--n===0&&cb) cb(); }; _calibLazyPrecios('IBEXTR',fin); _calibLazyPrecios('IBEX',fin); }
 /* Carga perezosa del histórico de una empresa (una sola vez) y re-render vía callback */
 const _calibFetching = {};
 function _calibLazyPrecios(ticker, cb){
@@ -312,6 +347,7 @@ function _calibPrecioEn(ticker, fecha){
 /* Dividendos por acción cobrados en la ventana (fecha0, fecha1]. */
 function _calibDivEntre(ticker, f0, f1){
   ticker=(ticker||'').toUpperCase();
+  if(typeof calibDivPub==='function') return calibDivPub(ticker, f0, f1);   /* [1-ene-2027] publicados, brutos, por fecha ex */
   return ((DB.dividendos||{})[ticker]||[])
     .filter(x=>x&&x.fecha&&x.fecha>f0&&x.fecha<=f1)
     .reduce((s,x)=>s+(_calibN(x.importe)||0)*((typeof khEvFactor==='function')?khEvFactor(ticker,f0,x.fecha):1),0);   /* en acciones de f0 */
@@ -344,9 +380,11 @@ function calibDecisionesEnHito(ticker, t0, diana, cotDianaConfirmada){
       ret=(cot*_fe+dv)/p0-1;
     }
     const dir=_calibDirTipo(e.tipo);
+    /* [1-ene-2027 · encargo, punto 4] el acierto se mide contra el IBEX-35 con dividendos del mismo tramo, no contra 0 */
+    const ibex=calibIbexEntre(e.fecha, cotFecha), ref=(ibex!=null)?ibex:0;
     let acierto=null;
-    if(ret!=null){ acierto=(dir==='bull')?(ret>0):(dir==='bear'?(ret<0):(ret<=0.05)); }
-    return { e, dir, ret, acierto, cot, cotFecha,
+    if(ret!=null){ acierto=(dir==='bull')?(ret>ref):(dir==='bear'?(ret<ref):(ret<=ref+0.05)); }
+    return { e, dir, ret, acierto, cot, cotFecha, ibex, vsIbex:(ret!=null&&ibex!=null)?ret-ibex:null,
       conInval: !!((e.invalidacion||'').trim() || (e.trigs||[]).length) };
   });
 }

@@ -29,7 +29,8 @@
     var filas=[], ib=d.hayIbex&&(d.ibexVal||[]).length===n, ult=function(y){ for(var i=n-1;i>=0;i--) if(L[i].slice(0,4)===y) return i; return -1; };
     var prev=0, ac={r:1,i:1,b:1,hayB:ib}, primerInd=null, ultInd=null, prov=false;
     ys.forEach(function(y,k){ var i1=ult(y), i0=k?prev:0; prev=i1; if(i1<=i0) return;
-      var r=twr(d,d.valdiv,i0,i1); if(r==null) return; var rb=ib?twr(d,d.ibexVal,i0,i1):null;
+      /* [1-ene-2027] cartera e IBEX con el mismo criterio que Rentabilidad: TWR sobre el valor; IBEX = nivel final / inicial */
+      var r=(typeof twrCarteraRango==='function')?twrCarteraRango(d,i0,i1):twr(d,d.valdiv,i0,i1); if(r==null) return; var rb=ib?((typeof twrIbexRango==='function')?twrIbexRango(d,i0,i1):twr(d,d.ibexVal,i0,i1)):null;
       /* inflación entre el mes de partida (diciembre anterior, o el mes de la primera compra) y el mes final */
       var a=indiceHasta(L[i0].slice(0,7)), b=indiceHasta(L[i1].slice(0,7)); var inf=(a&&b&&a.v>0)?b.v/a.v-1:null;
       var pv=!!(b&&!b.exacto)||(i1===n-1&&L[i1].slice(5,7)!=='12'); if(b&&!b.exacto) prov=true;
@@ -49,7 +50,7 @@
     var rows=R.filas.slice().reverse().map(function(x){ return '<tr><td><b>'+x.y+'</b>'+(x.parcial||x.prov?' <span style="font-size:11px;color:#B45309">'+(x.prov?'provisional':'año incompleto')+'</span>':'')+'</td>'+td(x.r)+'<td class="r">'+pct(x.inf)+'</td>'+td(x.real,1)+(hayB?td(x.rb)+td(x.rbReal)+'<td class="r" style="color:'+col(x.rb==null?null:x.r-x.rb)+'">'+(x.rb==null?'—':pct((1+x.r)/(1+x.rb)-1))+'</td>':'')+'</tr>'; }).join('');
     var A=R.ac, c100=100*A.r, p100=100*A.r/A.i;
     var acum='<div style="font-size:13.5px;color:#334155;line-height:1.65;margin:10px 0 2px"><b>100 € que tuvieras invertidos desde el '+f(R.desde)+' son hoy '+eur(c100)+'</b>. Pero lo que costaba 100 € entonces cuesta ahora '+eur(100*A.i)+', así que en poder de compra son <b style="color:'+col(p100-100)+'">'+eur(p100)+'</b>.'+
-      (A.hayB?' En el IBEX con dividendos, con el mismo dinero y las mismas fechas, serían '+eur(100*A.b)+' ('+eur(100*A.b/A.i)+' en poder de compra).':'')+'</div>';
+      (A.hayB?' En el IBEX con dividendos, con el mismo dinero de tu bolsillo y las mismas fechas, serían '+eur(100*A.b)+' ('+eur(100*A.b/A.i)+' en poder de compra).':'')+'</div>';
     return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">'+
         k('Rentabilidad anual',pct(R.anual.r),col(R.anual.r),'media de '+R.anios.toLocaleString('es-ES',{maximumFractionDigits:1})+' años')+
         k('Inflación anual',pct(R.anual.i),'#334155','IPC del INE en ese tiempo')+

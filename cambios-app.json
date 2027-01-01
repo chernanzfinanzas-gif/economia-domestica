@@ -203,6 +203,55 @@
    "que": "Primer cambio de año de la app. (1) El 1 de enero el dividendo del año nuevo ya no cae a cero mientras las empresas no anuncian: el año en curso sin publicar se proyecta como un año futuro (primero tu anotación, después el % de crecimiento; un 0 puesto a mano se respeta), y el % que pusiste a 2027 se sigue heredando en 2028. El calendario reparte el año en curso aunque aún no haya fechas, sin crear pagos ya pasados. (2) El primer pago confirmado de un año (anuncio de la CNMV o anotado a mano) ya no borra los que faltan: el año se rellena antes con los pagos previstos y el anuncio sustituye solo al suyo. (3) Al pasar de año, la edad avanza con el año base. (4) Botón «Cerrar 2026 y empezar 2027» en la franja de cambio de año del Plan (y en el aviso de la Hipótesis): antes de tocar nada enseña lo que cambia; guarda una vez el plan original, deja 2026 cerrado en «Detalle año a año» (plan y real, sin casillas) y arranca 2027 con tu cierre del 31-dic. Si falta la foto de Patrimonio del 31-dic, avisa y no cierra. «Refrescar desde mis datos» hace lo mismo cuando ha cambiado el año. Tabla nueva «Plan original frente a lo real», con las mismas columnas que «Detalle año a año»: por cada año, una fila con el plan original (con qué pensabas empezarlo) y otra con lo real (con qué lo empezaste: tu foto del 31-dic anterior y, en los años cerrados, lo cobrado y gastado de verdad) o, en los años por llegar, con el plan de hoy; en verde o rojo según te desvías. Los primeros años, los 70 y los 80 a la vista y el resto con «Ver todos los años». También en el móvil.",
    "efecto": "Probado con tus datos del 31-dic y el reloj en el 2-ene-2027: dividendo de 2027 17.017 € (antes caía a 9.514 €); dividendo de la hipótesis 15.994 € (antes 9.358 €). Mapfre 2027 0,1997 €; con un anuncio de 0,11 € en mayo, noviembre sigue previsto (0,0842) y el año suma 0,1942. Tras cerrar: base 2027, 56 años, efectivo 19.687, coste 179.046, cartera 399.681, nómina 5.876/mes, gasto 3.590/mes; efectivo al empezar 2027 (31-dic-2026) original 24.441 frente a 19.687 real; al empezar 2028, 41.565 frente a 38.113; a los 70 (2041) dividendo 68.501, efectivo 77.490, patrimonio 1.770.779. Empezar 2027: pensabas 24.441 € de efectivo y 342.549 de patrimonio; empiezas con 19.687 y 419.368. Un segundo cierre en 2028 conserva el plan original de 2026. Hoy, 31-dic, todo da lo mismo que antes.",
    "donde": "Plan › Proyección (franja de cambio de año, Detalle año a año y Plan original frente a hoy) · Dividendos · Calendario"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Rentabilidad: la comparación con el IBEX con dividendos ya es justa",
+   "que": "Antes el IBEX recibía también las compras pagadas con tus dividendos, así que ese dinero contaba dos veces a su favor. Ahora al IBEX solo le llega el dinero de tu bolsillo (compras − ventas − dividendos cobrados) y se compara con lo que vale la cartera. La TIR no cambia.",
+   "efecto": "A 31-dic-2026: cartera 399.681 € frente a 331.327 € en el IBEX c/div; ventaja +68.354 € (antes salía −36.665 €). Rentabilidad 11,8 % al año frente a 9,8 %; alfa +1,9.",
+   "donde": "Mi cartera › Rentabilidad: cifras de arriba, gráfica y botones 1S–Máx (ahora con el IBEX debajo)"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Avisos falsos de «DPA 2027 suspendido» quitados",
+   "que": "Desde el 1 de enero el año nuevo sale a 0 en dividendos.json hasta que la empresa anuncia. La app lo tomaba como una suspensión. Ahora un año sin publicar no cuenta como 0; si apuntas tú un 0 a mano, sí avisa.",
+   "efecto": "Logista, Mapfre, Naturgy, Viscofan y Atresmedia dejan de salir como suspendidas. Radar, Radar Dividendo, Visión y la rentabilidad por dividendo vuelven a usar el último dividendo (antes 90 empresas a 0).",
+   "donde": "Kanban/avisos, Radar, Radar Dividendo, Visión de conjunto"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Marcador del método: dividendos publicados, cada foto una vez y vara del IBEX",
+   "que": "Los dividendos del marcador salen ahora de dividendos.json (brutos, con fecha ex después de la foto), también de empresas que no tienes. Cada foto cuenta una sola vez y el método antiguo usa sus fotos de ago-sep. Se añade la diferencia con el IBEX-35 c/div. En Mis Decisiones el acierto se mide contra el IBEX c/div, no contra 0.",
+   "efecto": "6 hitos cerrados a 6 meses (MAP, ELE, IBE, NTGY, REP, SAN), no 12. R4 +0,70, IBG +0,43, ENG +0,40 e ITX +0,875 de dividendo que antes faltaban.",
+   "donde": "Estado del método › Los métodos, comparados · Mis Decisiones"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Rentabilidad: nuevo bloque «Frente al IBEX-35 con dividendos»",
+   "que": "Rentabilidad a 1, 3, 5 y 10 años y desde el inicio, tuya y del IBEX c/div. Y la ventaja en euros empresa a empresa, también las vendidas; la suma es la ventaja total.",
+   "efecto": "1 año +33,4 % frente a +16,8 %; desde el inicio +11,8 % frente a +9,8 %. Iberdrola +70.557 €, Telefónica −50.793 €.",
+   "donde": "Mi cartera › Rentabilidad"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Rentabilidad: ¿crece el dividendo sin comprar más?",
+   "que": "Crecimiento del dividendo cobrado solo con las empresas que tuviste los dos años completos y las acciones del inicio del año, frente al IPC. Los extraordinarios van aparte.",
+   "efecto": "2026 +10,3 % (IPC provisional 4,9 %); 2025 +6,5 % (IPC 2,9 %).",
+   "donde": "Mi cartera › Rentabilidad"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Mis Decisiones: cada compra y venta se apunta sola",
+   "que": "Cada operación deja una ficha con precio, decisión, rating, PO y nivel del IBEX c/div de ese día, y se examina sola a los 6, 12 y 36 meses frente al IBEX. El motivo es opcional, de una línea. Se han recuperado las operaciones desde 2025 sin inventar motivos. Fuera: scrip y apuntes sin comisión.",
+   "efecto": "16 operaciones recuperadas, marcadas «recuperada». Filtro nuevo «Operaciones».",
+   "donde": "Mis Decisiones"
+  },
+  {
+   "fecha": "2027-01-01",
+   "titulo": "Rentabilidad: rentabilidad esperada a 10 años (estimación)",
+   "que": "Por posición: rentabilidad por dividendo ordinario + crecimiento del dividendo (el % de la app) + ajuste anual hacia el PO, junto al bono español a 10 años. Marcada como estimación.",
+   "efecto": "Cartera +6,1 % al año estimado.",
+   "donde": "Mi cartera › Rentabilidad"
   }
  ]
 }

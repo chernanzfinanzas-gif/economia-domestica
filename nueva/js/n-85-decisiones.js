@@ -20,16 +20,20 @@
     var F=window._diFilt||{}, q=String(window._nDiQ||'').toLowerCase();
     /* --- cifras --- */
     var st=sec.querySelector('.di-stats');
+    /* [1-ene-2027] el acierto se mide contra el IBEX-35 c/div: si su histórico aún no está, se carga y se repinta */
+    if(typeof calibIbexEntre==='function'&&typeof _precioCache!=='undefined'&&_precioCache&&_precioCache.IBEXTR===undefined&&!window._nDiIbexPed){ window._nDiIbexPed=1; try{ calibIbexCargar(function(){ try{ renderDiario(); }catch(e){} }); }catch(e){} }
     if(st&&typeof nKpi==='function'){ var hoy=new Date(), d30=new Date(hoy.getTime()-30*864e5)._isoL();
       var vig={}; arr.forEach(function(e){ if((e.estado||'abierta')==='abierta'&&e.ticker) vig[String(e.ticker).toUpperCase()]=1; });
       var INV=(typeof diarioInvalidaciones==='function')?diarioInvalidaciones():{pendientes:[]}, rot=INV.pendientes||[], rotT=[]; rot.forEach(function(x){ var t=String((x.e||x.dec||x).ticker||x.t||'').toUpperCase(); if(t&&rotT.indexOf(t)<0) rotT.push(t); });
       var cer=arr.filter(function(e){ return e.estado==='cerrada'; }), ac=cer.filter(function(e){ return typeof _diVer==='function'&&_diVer(e).acierto===true; }).length;
+      /* [1-ene-2027 · punto 8] las operaciones registradas, examinadas a 6/12/36 meses frente al IBEX c/div */
+      var _opEx={n:0,ok:0}; if(typeof diarioAutoHitos==='function') arr.forEach(function(e){ if(!e.auto) return; diarioAutoHitos(e).forEach(function(h){ if(h.ok===true||h.ok===false){ _opEx.n++; if(h.ok) _opEx.ok++; } }); });
       var n30=arr.filter(function(e){ return String(e.fecha||'')>=d30; }).length;
       var k=document.createElement('div'); k.className='n-ctrl n-di-k';
       k.innerHTML=nKpi({c:'#1F4A9A',bg:'#EAF1FD',ic:'🏢',t:'Empresas con decisión',v:String(Object.keys(vig).length),s:'vigente · '+arr.length+' decisiones en total'})+
         nKpi({c:rot.length?'#DC2626':'#16A34A',bg:rot.length?'#FEE2E2':'#DCFCE7',ic:'⚠️',t:'Supuestos rotos',v:String(rot.length),vCls:rot.length?'n-neg':'n-pos',s:rot.length?('sin revisar'+(rotT.length?': '+rotT.join(', '):'')):'ninguno sin revisar'})+
         nKpi({c:'#D97706',bg:'#FEF3C7',ic:'🗓️',t:'Últimos 30 días',v:String(n30),s:'decisiones anotadas'})+
-        nKpi({c:'#15803D',bg:'#DCFCE7',ic:'🎯',t:'Aciertos',v:cer.length?Math.round(ac/cer.length*100)+' %':'—',s:cer.length?(ac+' de '+cer.length+' cerradas'):'se verá cuando cierres decisiones'});
+        nKpi({c:'#15803D',bg:'#DCFCE7',ic:'🎯',t:'Aciertos',v:cer.length?Math.round(ac/cer.length*100)+' %':'—',s:(cer.length?(ac+' de '+cer.length+' cerradas · frente al IBEX c/div'):'se verá cuando cierres decisiones · se mide frente al IBEX c/div')+(_opEx.n?' · operaciones: '+_opEx.ok+' de '+_opEx.n+' exámenes ganan al IBEX':'')});
       st.replaceWith(k); }
     /* --- buscador junto a los filtros --- */
     var bar=sec.querySelector('.di-bar'); if(bar&&!bar.querySelector('#nDiQ')){ var i=document.createElement('input'); i.id='nDiQ'; i.placeholder='Buscar empresa o texto…'; i.value=window._nDiQ; i.className='n-di-q';
@@ -46,9 +50,12 @@
       var bt=blk.querySelector('.bt'); if(bt) bt.textContent='📋 Decisiones por empresa';
       var h='<div class="n-di-head"><span>Empresa</span><span>Última</span><span>Fecha</span><span>Precio entonces → hoy</span><span>Por qué (resumen)</span><span>Nº</span></div>';
       h+=L.map(function(t){ var a=G[t], e=a[0], cfg=({Reafirmar:{bg:'#DCFCE7',col:'#166534'},Mantener:{bg:'#E0E7FF',col:'#3730A3'},Recortar:{bg:'#FEF3C7',col:'#92400E'},Comprar:{bg:'#DBEAFE',col:'#1E40AF'},Ampliar:{bg:'#DBEAFE',col:'#1E40AF'},Vender:{bg:'#FEE2E2',col:'#991B1B'},Descartar:{bg:'#F1F5F9',col:'#475569'}})[e.tipo]||{}, p0=N(e.precio), p1=precioHoy(t), ch=(p0&&p1)?(p1/p0-1)*100:null, ab=!!window._nDiAb[t];
+        var _esc=a.filter(function(x){ return !x.auto; }); if(_esc.length) e=_esc[0];   /* [1-ene-2027] la fila resume tu última decisión escrita; las operaciones van dentro */
+        var _nOp=a.length-_esc.length;
+        cfg=({Reafirmar:{bg:'#DCFCE7',col:'#166534'},Mantener:{bg:'#E0E7FF',col:'#3730A3'},Recortar:{bg:'#FEF3C7',col:'#92400E'},Comprar:{bg:'#DBEAFE',col:'#1E40AF'},Ampliar:{bg:'#DBEAFE',col:'#1E40AF'},Vender:{bg:'#FEE2E2',col:'#991B1B'},Descartar:{bg:'#F1F5F9',col:'#475569'}})[e.tipo]||{}; p0=N(e.precio); ch=(p0&&p1)?(p1/p0-1)*100:null;
         var r='<div class="n-di-row'+(ab?' ab':'')+'" data-ndit="'+E(t)+'"><div class="e"><b>'+E(t)+'</b> '+E(nombre(t))+'</div><div><span class="n-di-pill" style="background:'+(cfg.bg||'#E0E7FF')+';color:'+(cfg.col||'#3730A3')+'">'+E(e.tipo||'—')+'</span>'+(e.estado&&e.estado!=='abierta'?' <small>'+E(e.estado)+'</small>':'')+'</div>'+
           '<div>'+fd(e.fecha)+'</div><div class="pr">'+eur(p0)+' → '+eur(p1)+(ch!=null?'<small class="'+(ch>=0?'up':'dn')+'">'+(ch>=0?'+':'')+ch.toFixed(1).replace('.',',')+' % desde entonces</small>':'')+'</div>'+
-          '<div class="q" title="'+E(e.porque||'')+'">'+E(resumen(e.porque))+'</div><div class="n">'+a.length+' '+(ab?'▾':'▸')+'</div></div>';
+          '<div class="q" title="'+E(e.porque||'')+'">'+E(resumen(e.porque))+'</div><div class="n">'+a.length+(_nOp?' <small title="operaciones registradas">🧾'+_nOp+'</small>':'')+' '+(ab?'▾':'▸')+'</div></div>';
         if(ab) r+='<div class="n-di-hist">'+a.map(function(x){ try{ return _diCard(x); }catch(err){ return ''; } }).join('')+'</div>';
         return r; }).join('')||'<div class="di-empty">Ninguna decisión con este filtro.</div>';
       pad.innerHTML=h+notaH; }

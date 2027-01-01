@@ -1672,7 +1672,12 @@ function _divRiesgoScan(){
   const nowY=new Date().getFullYear();
   const held=(typeof heldTickerSet==='function')?heldTickerSet():new Set();
   /* [26-sep-2026] se compara el dividendo RECURRENTE: un extraordinario (p. ej. A3M/Fever) no es un recorte cuando desaparece */
-  const _real=(t,y)=>{ const r=(typeof evoDpaRecurrente==='function')?evoDpaRecurrente(t,y):null; if(r!=null) return r; return (typeof dpaAnual==='function')?dpaAnual(t,y,{soloReal:true}):null; };
+  /* [1-ene-2027 · encargo, punto 2] El año en curso SIN PUBLICAR (dividendos.json lo trae a 0 y sin pagos hasta que la empresa anuncia)
+     no es una suspensión: se deja fuera de la serie y se compara el último año firme. Si Carlos apunta a mano un 0 para ese año
+     (anotación), eso SÍ es una suspensión y sigue avisando. Antes salían LOG, MAP, NTGY, VIS y A3M «DPA 2027 suspendido». */
+  const _sinPub=(t,y)=>(y===nowY && typeof _evoSinPublicar==='function' && _evoSinPublicar(t,y));
+  const _real=(t,y)=>{ if(_sinPub(t,y)){ const ov=(typeof _evoOverride==='function')?_evoOverride(t,y):null; return (ov!=null)?num(ov):null; }
+    const r=(typeof evoDpaRecurrente==='function')?evoDpaRecurrente(t,y):null; if(r!=null) return r; return (typeof dpaAnual==='function')?dpaAnual(t,y,{soloReal:true}):null; };
   const _prev=(t,y)=>(typeof dpaAnual==='function')?dpaAnual(t,y):null;
   const fmap={}; try{ if(typeof _radFundCache!=='undefined' && _radFundCache && _radFundCache.empresas){ _radFundCache.empresas.forEach(f=>{ fmap[(''+f.ticker).toUpperCase()]=f; }); } }catch(e){}
   const out=[];

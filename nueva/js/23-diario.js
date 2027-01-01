@@ -18,7 +18,8 @@ function _diScore(t){ var a=_diAna(t); return (a&&typeof cmpScore==='function')?
 function _diRPD(t){ var p=_diPrecio(t); var a=_diAna(t); var d=a?_diNum(a.divAccion):0; if(!(d>0)){ d=_diNum(((DB.valores||{})[_diUp(t)]||{}).divAccion); } return (p>0&&d>0)?(d/p*100):null; }
 function _diPeso(t){ t=_diUp(t); if(typeof invPositions!=='function')return 0; try{ var ps=invPositions(),tot=0,mine=0; ps.forEach(function(p){ var val=_diNum(p.acciones)*_diNum(p.precioActual); tot+=val; if(_diUp(p.ticker)===t)mine+=val; }); return tot>0?mine/tot*100:0; }catch(e){ return 0; } }
 /* dividendo/acción cobrado desde una fecha (para el "desde entonces") */
-function _diDivDesde(t,fecha){ t=_diUp(t); var arr=(DB.dividendos||{})[t]||[]; var s=0; arr.forEach(function(d){ if((d.fecha||'')>=(fecha||'') && (typeof divEsCobrado!=='function'||divEsCobrado(d))) s+=_diNum(d.importe); }); return s; }
+function _diDivDesde(t,fecha){ t=_diUp(t); if(typeof calibDivPub==='function') return calibDivPub(t,fecha,new Date()._isoL());   /* [1-ene-2027] publicados, brutos, fecha ex posterior a la decisión */
+  var arr=(DB.dividendos||{})[t]||[]; var s=0; arr.forEach(function(d){ if((d.fecha||'')>=(fecha||'') && (typeof divEsCobrado!=='function'||divEsCobrado(d))) s+=_diNum(d.importe); }); return s; }
 function _diCtx(t){ var a=_diAna(t)||{}; return { score:_diScore(t), rating:a.rating||'', decision:a.decision||'', poMin:_diNum(a.poMin)||null, poMax:_diNum(a.poMax)||null, rpd:_diRPD(t), peso:_diPeso(t) }; }
 
 var _DI_TIPOS=[
@@ -37,14 +38,17 @@ function _diVer(e){
   var pAct=_diPrecio(e.ticker), p0=_diNum(e.precio);
   if(!(p0>0)) return {ret:null,acierto:null};
   var div=_diDivDesde(e.ticker,e.fecha);
-  var ret=(pAct-p0+div)/p0;
+  var F=(typeof khEvFactor==='function')?khEvFactor(_diUp(e.ticker),e.fecha):1;   /* precio de hoy en acciones del día de la decisión */
+  var ret=(pAct*F-p0+div)/p0;
+  /* [1-ene-2027 · encargo, punto 4] el acierto se mide contra el IBEX-35 con dividendos desde el día de la decisión */
+  var ibex=(typeof calibIbexEntre==='function')?calibIbexEntre(e.fecha,new Date()._isoL()):null, ref=(ibex!=null)?ibex:0;
   var dir=_diTipoCfg(e.tipo).dir, acierto=null;
   if(e.estado==='cerrada'){
-    if(dir==='bull') acierto=ret>0;
-    else if(dir==='bear') acierto=ret<0;
-    else acierto=ret<=0.05; /* Descartar: acierto si no se escapó (>5%) */
+    if(dir==='bull') acierto=ret>ref;
+    else if(dir==='bear') acierto=ret<ref;
+    else acierto=ret<=ref+0.05; /* Descartar: acierto si no batió al IBEX c/div por más de 5 puntos */
   }
-  return {ret:ret,acierto:acierto,dir:dir};
+  return {ret:ret,acierto:acierto,dir:dir,ibex:ibex,vsIbex:(ibex!=null)?ret-ibex:null};
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -299,6 +303,7 @@ function diarioInvalidaciones(){
 function renderDiario(){
   var sec=document.getElementById('view-diario'); if(!sec)return;
   DB.diario=DB.diario||[];
+  try{ if(diarioAutoOps()>0) _diSave(); if(typeof _precioCache!=='undefined'&&_precioCache&&_precioCache.IBEXTR===undefined&&typeof calibIbexCargar==='function'&&!window._diIbexPed){ window._diIbexPed=1; calibIbexCargar(function(){ try{ renderDiario(); }catch(x){} }); } }catch(x){}   /* [1-ene-2027] punto 8 */
   /* [C5] Carga los -trim.json de las empresas con decisiones abiertas y repinta cuando lleguen:
      el bloque «⚠️ Supuestos rotos» necesita el último semáforo trimestral para detectar S2. */
   try{ if(typeof khTrimAsegurar==='function'){
@@ -331,7 +336,7 @@ function renderDiario(){
 
   H+='<div class="di-bar"><button class="di-new" id="diNewBtn">+ Nueva decisión</button>'+
      '<div class="di-filters">'+_diChip('','tipo','Todas',F)+_DI_TIPOS.map(function(t){return _diChip(t.k,'tipo',t.k,F);}).join('')+
-     _diChip('abierta','estado','Abiertas',F)+_diChip('cerrada','estado','Cerradas',F)+_diChip('sustituida','estado','Sustituidas',F)+'</div></div>';
+     _diChip('abierta','estado','Abiertas',F)+_diChip('cerrada','estado','Cerradas',F)+_diChip('sustituida','estado','Sustituidas',F)+_diChip('registrada','estado','Operaciones',F)+'</div></div>';
 
   H+='<div id="diFormHost"></div>';
 
@@ -404,8 +409,10 @@ function _diCard(e){
   if(ctx.peso)chips.push('peso '+ctx.peso.toFixed(1)+'%');
   var retTxt='', verChip='';
   if(v.ret!=null){ var col=v.ret>=0?'#16a34a':'#dc2626'; if(cfg.dir==='bear')col=v.ret<0?'#16a34a':'#dc2626';
-    retTxt='Desde entonces: <span class="di-ret" style="color:'+col+'">'+(v.ret>=0?'+':'')+(v.ret*100).toFixed(1)+'%</span>'+(cfg.dir==='bear'?' (evitado)':''); }
+    retTxt='Desde entonces: <span class="di-ret" style="color:'+col+'">'+(v.ret>=0?'+':'')+(v.ret*100).toFixed(1)+'%</span>'+(cfg.dir==='bear'?' (evitado)':'')
+      +(v.ibex!=null?' <span class="muted" title="IBEX-35 con dividendos en el mismo tramo. Desde el 1-ene-2027 el acierto se mide contra él.">· IBEX c/div '+(v.ibex>=-0.0005?'+':'−')+Math.abs(v.ibex*100).toFixed(1)+'% · '+(v.vsIbex>=-0.0005?'+':'−')+Math.abs(v.vsIbex*100).toFixed(1)+' pp</span>':''); }
   if((e.estado||'abierta')==='abierta'){ verChip='<span class="di-open">● abierta</span>'; }
+  else if(e.estado==='registrada'){ verChip='<span class="di-open" style="color:#475569">🧾 operación</span>'; }
   else if(e.estado==='sustituida'){ verChip='<span class="di-open" style="color:#64748b">↪ sustituida'+(e.sustituidaEl?(' el '+_diEsc(e.sustituidaEl)):'')+'</span>'; }
   else { verChip=v.acierto===true?'<span class="di-ok">✓ acierto</span>':(v.acierto===false?'<span class="di-bad">✗ revisar criterio</span>':''); }
 
@@ -416,10 +423,10 @@ function _diCard(e){
     (e.porque?'<div class="di-line"><b class="k">Por qué:</b> '+_diEsc(e.porque)+'</div>':'')+
     (e.catalizador?'<div class="di-line"><b class="k">Espero:</b> '+_diEsc(e.catalizador)+'</div>':'')+
     (e.invalidacion?'<div class="di-inv"><b>Cambiaría de idea si…</b> '+_diEsc(e.invalidacion)+'</div>':'')+
-    _diTrigsChips(e)+   /* [B1] las condiciones que se vigilan solas, y si alguna está rota */
-    (chips.length?'<div class="di-ctxrow">'+chips.map(function(c){return '<span class="di-cx">'+_diEsc(c)+'</span>';}).join('')+'</div>':'')+
+    (e.auto?_diAutoHTML(e):_diTrigsChips(e))+   /* [B1] las condiciones que se vigilan solas · [1-ene-2027] o la ficha de la operación */
+    (chips.length&&!e.auto?'<div class="di-ctxrow">'+chips.map(function(c){return '<span class="di-cx">'+_diEsc(c)+'</span>';}).join('')+'</div>':'')+
     '<div class="di-foot">'+(retTxt||'<span class="muted" style="font-size:12px">Sin precio de referencia</span>')+verChip+
-      '<span class="di-acts">'+((e.estado||'abierta')==='abierta'?'<button class="btn ghost sm" data-diclose="'+e.id+'">Marcar cerrada</button>':'<button class="btn ghost sm" data-diopen="'+e.id+'">Reabrir</button>')+
+      '<span class="di-acts">'+(e.auto?'':(e.estado||'abierta')==='abierta'?'<button class="btn ghost sm" data-diclose="'+e.id+'">Marcar cerrada</button>':'<button class="btn ghost sm" data-diopen="'+e.id+'">Reabrir</button>')+
       '<button class="btn ghost sm" data-didel="'+e.id+'" title="Eliminar">✕</button></span></div>'+
     '</div>';
 }
@@ -698,7 +705,9 @@ function _diBind(sec){
       var _ix=(DB.diario||[]).findIndex(function(x){return x.id===_did;}); if(_ix<0)return;
       var _en=DB.diario[_ix];
       var _lbl='Decisión '+(_en.ticker||'')+(_en.fecha?(' · '+_en.fecha):'')+(_en.veredicto?(' · '+_en.veredicto):'');
-      var _quitar=function(){ DB.diario=(DB.diario||[]).filter(function(x){return x.id!==_did;}); _diSave(); };
+      var _quitar=function(){ DB.diario=(DB.diario||[]).filter(function(x){return x.id!==_did;});
+        if(_en.opKey){ DB.config=DB.config||{}; var _fu=DB.config.diarioAutoFuera=DB.config.diarioAutoFuera||[]; if(_fu.indexOf(_en.opKey)<0) _fu.push(_en.opKey); }   /* [1-ene-2027] una operación quitada a mano no vuelve sola */
+        _diSave(); };
       if(typeof undoableDelete==='function') undoableDelete('diario', _lbl, {item:_en, idx:_ix}, _quitar, ['renderDiario']);
       else { if(confirm('¿Eliminar esta entrada de Mis Decisiones?')){ _quitar(); renderDiario(); } }
       return; }
@@ -867,4 +876,81 @@ function _diGuardar(){
     '.di-link{color:#1d4ed8;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:#bfdbfe}'
   ].join('\n');
   document.head.appendChild(s);
+})();
+
+/* ════════════════════════════════════════════════════════════════════════════
+   [1-ene-2027 · encargo de Carlos, punto 8] LAS OPERACIONES SE APUNTAN SOLAS
+   Cada compra o venta que entra en la app (importada del banco o a mano) deja en Mis Decisiones una ficha «operación
+   registrada» con lo que había ese día: precio, decisión, rating y PO del método y el nivel del IBEX-35 con dividendos.
+   El motivo es opcional, de una línea, y solo lo escribe Carlos: la app no inventa ninguno.
+   Se examina sola a los 6, 12 y 36 meses frente al IBEX-35 c/div del mismo tramo.
+   Las operaciones desde el 1-ene-2025 anteriores a hoy se recuperan igual, marcadas «recuperada»: decisión, rating y PO
+   salen de la foto del método de ese día (tesisHist) si la hay; si no, se dejan en blanco.
+   Fuera: los scrip y los apuntes a 0 € (no son una decisión) y los que no llevan comisión (traspasos y herencias, no
+   compras en bolsa). Las operaciones no se tocan: solo se añaden fichas al diario. Estado «registrada»: no cuentan como
+   decisiones abiertas ni entran en la vigilancia de supuestos rotos.
+   ════════════════════════════════════════════════════════════════════════════ */
+var _DI_AUTO_DESDE='2025-01-01';
+function _diOpsTodas(){ var out=[];
+  (DB.operaciones||[]).forEach(function(o){ out.push({o:o,k:o.id||null}); });
+  (DB.cerradas||[]).forEach(function(c){ (c.ops||[]).forEach(function(o,i){ var t=_diUp(c.ticker); out.push({o:Object.assign({ticker:t},o),k:o.id||('c|'+t+'|'+(o.fecha||'')+'|'+(o.tipo||'')+'|'+o.acciones+'|'+o.precio)}); }); });
+  out.forEach(function(x){ if(!x.k) x.k=_diUp(x.o.ticker)+'|'+(x.o.fecha||'')+'|'+(x.o.tipo||'')+'|'+x.o.acciones+'|'+x.o.precio; });
+  return out; }
+function _diOpValida(o){ if(!o||!o.fecha||!o.ticker) return false; if(o.scrip) return false; if(!(_diNum(o.precio)>0)||!(_diNum(o.acciones)>0)) return false;
+  if(o.comision!=null && _diNum(o.comision)===0) return false; return true; }
+function _diFotoEn(t,f){ var arr=((DB.tesisHist||{})[_diUp(t)]||[]).filter(function(x){ return (x.fecha||'')<=f; }).sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); });
+  var x=arr[arr.length-1]; return x?{decision:x.decision||'',rating:x.rating||'',poBase:_diNum(x.poBase)||null,score:(x.score!=null?x.score:null),fotoFecha:x.fecha}:null; }
+function _diIbexNivel(f){ if(typeof _precioCache==='undefined'||!_precioCache) return null; var tr=_precioCache.IBEXTR, s=(tr&&tr.data&&tr.data.length>250)?'IBEXTR':'IBEX', pj=_precioCache[s];
+  if(!pj||!pj.data) return null; var b=null; pj.data.forEach(function(p){ if(Array.isArray(p)&&p[0]<=f) b=p; }); return b?{sym:s,v:b[1],fecha:b[0]}:null; }
+function _diAccAntes(t,f,excl){ var s=0; _diOpsTodas().forEach(function(x){ if(x.k===excl) return; var o=x.o; if(_diUp(o.ticker)===t&&(o.fecha||'')<f) s+=(o.tipo==='venta'?-1:1)*_diNum(o.acciones); }); return s; }
+function diarioAutoOps(){
+  if(window._demoOn||typeof DB==='undefined'||!DB) return 0;
+  DB.config=DB.config||{}; var hoy=_diHoy(); if(!DB.config.diarioAutoDesde) DB.config.diarioAutoDesde=hoy;
+  DB.diario=DB.diario||[]; var ya={}, fuera={}; DB.diario.forEach(function(e){ if(e&&e.opKey) ya[e.opKey]=e; }); (DB.config.diarioAutoFuera||[]).forEach(function(k){ fuera[k]=1; });
+  var n=0;
+  _diOpsTodas().forEach(function(x){ var o=x.o; if((o.fecha||'')<_DI_AUTO_DESDE||!_diOpValida(o)) return;
+    var t=_diUp(o.ticker), f=(o.fecha||'').slice(0,10), e=ya[x.k]; if(!e&&fuera[x.k]) return;
+    if(e){ if(e.ibexNivel==null){ var ib=_diIbexNivel(f); if(ib){ e.ibexNivel=ib.v; e.ibexSym=ib.sym; n++; } } return; }
+    var recup=f<DB.config.diarioAutoDesde, antes=_diAccAntes(t,f,x.k), tipo;
+    if(o.tipo==='venta') tipo=(antes-_diNum(o.acciones)<=0.0001)?'Vender':'Recortar'; else tipo=(antes>0.0001)?'Ampliar':'Comprar';
+    var foto=_diFotoEn(t,f), ctx=recup?(foto||{}):(function(){ var c=_diCtx(t), a=_diAna(t)||{}; c.poBase=_diNum(a.precioObjetivo)||null; return c; })();
+    var ib=_diIbexNivel(f);
+    DB.diario.push({id:(typeof uid==='function'?uid():'d'+Math.random().toString(36).slice(2,10)), fecha:f, ticker:t, tipo:tipo,
+      precio:_diNum(o.precio), acciones:_diNum(o.acciones), importe:Math.round(_diNum(o.acciones)*_diNum(o.precio)*100)/100, cartera:o.cartera||'',
+      porque:'', catalizador:'', invalidacion:'', trigs:[], ctx:ctx, estado:'registrada', auto:true, recuperada:recup, opKey:x.k,
+      ibexNivel:ib?ib.v:null, ibexSym:ib?ib.sym:null, creadaEl:hoy});
+    n++; });
+  if(n) DB.diario.sort(function(a,b){ return (b.fecha||'').localeCompare(a.fecha||''); });
+  return n; }
+/* examen a 6, 12 y 36 meses: rentabilidad desde el precio de la operación (dividendos publicados incluidos) frente al IBEX c/div */
+function diarioAutoHitos(e){ var t=_diUp(e.ticker), p0=_diNum(e.precio), hoy=_diHoy(), out=[]; if(!(p0>0)) return out;
+  var bear=(e.tipo==='Vender'||e.tipo==='Recortar');
+  [6,12,36].forEach(function(k){ var diana=(typeof _calibDiana==='function')?_calibDiana(e.fecha,k):null; if(!diana) return;
+    if(diana>hoy){ out.push({k:k,diana:diana,pend:true}); return; }
+    var p=(typeof _calibPrecioEn==='function')?_calibPrecioEn(t,diana):null;
+    if(!p){ if(typeof _calibLazyPrecios==='function'&&typeof _precioCache!=='undefined'&&_precioCache&&_precioCache[t]===undefined) _calibLazyPrecios(t,function(){ try{ renderDiario(); }catch(x){} }); out.push({k:k,diana:diana,sinDato:true}); return; }
+    var F=(typeof khEvFactor==='function')?khEvFactor(t,e.fecha):1, dv=(typeof calibDivPub==='function')?calibDivPub(t,e.fecha,p.fecha):0;
+    var r=(p.precio*F+dv)/p0-1, ib=(typeof calibIbexEntre==='function')?calibIbexEntre(e.fecha,p.fecha):null;
+    out.push({k:k,diana:diana,ret:r,ibex:ib,vs:ib==null?null:r-ib,ok:ib==null?null:(bear?r<ib:r>ib)}); });
+  return out; }
+function _diAutoHTML(e){ var H=diarioAutoHitos(e), p=function(x){ return (x>=0?'+':'−')+Math.abs(x*100).toFixed(1).replace('.',',')+' %'; }, fd=function(s){ return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4); };
+  var c=e.ctx||{}, dat=[];
+  if(c.decision) dat.push('decisión '+_diEsc(c.decision)); if(c.rating) dat.push('rating '+_diEsc(c.rating)); if(c.poBase) dat.push('PO '+String(c.poBase).replace('.',','));
+  if(e.ibexNivel) dat.push((e.ibexSym==='IBEXTR'?'IBEX c/div ':'IBEX ')+Math.round(e.ibexNivel).toLocaleString('es-ES'));
+  var hit=H.map(function(h){ if(h.pend) return '<span class="di-au-h pend">'+h.k+' m · el '+fd(h.diana)+'</span>';
+    if(h.sinDato) return '<span class="di-au-h pend">'+h.k+' m · cargando precios</span>';
+    return '<span class="di-au-h '+(h.ok===true?'ok':(h.ok===false?'ko':''))+'" title="Desde la operación hasta el '+fd(h.diana)+', dividendos incluidos, frente al IBEX-35 con dividendos">'+h.k+' m: '+p(h.ret)+(h.ibex!=null?' · IBEX '+p(h.ibex)+' '+(h.ok?'✓':'✗'):'')+'</span>'; }).join('');
+  var mot=(e.porque||'').trim()?'':'<div class="di-au-mot"><input data-dimotin="'+e.id+'" maxlength="140" placeholder="Motivo en una línea (opcional)"><button class="btn ghost sm" data-dimotok="'+e.id+'">Guardar</button></div>';
+  return '<div class="di-au"><div class="di-au-d">🧾 Operación registrada'+(e.recuperada?' <span class="di-au-rec" title="Recuperada de tus operaciones: decisión, rating y PO salen de la foto del método de ese día si la había">recuperada</span>':'')+
+    (e.acciones?' · '+String(e.acciones).replace('.',',')+' acciones a '+String(e.precio).replace('.',',')+' €':'')+(dat.length?' · '+dat.join(' · '):'')+'</div><div class="di-au-hs">'+hit+'</div>'+mot+'</div>'; }
+(function(){
+  if(typeof saveNow==='function'&&!window._diAutoSave){ window._diAutoSave=1; var _sv=saveNow; saveNow=function(){ try{ diarioAutoOps(); }catch(x){} return _sv.apply(this,arguments); }; }
+  document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('[data-dimotok]'); if(!b) return; ev.stopPropagation();
+    var id=b.getAttribute('data-dimotok'), i=document.querySelector('[data-dimotin="'+id+'"]'), e=(DB.diario||[]).find(function(x){ return x.id===id; });
+    if(e&&i&&i.value.trim()){ e.porque=i.value.trim().slice(0,140); _diSave(); renderDiario(); } },true);
+  var s=document.createElement('style'); s.textContent='.di-au{margin-top:6px;padding:7px 10px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:9px;font-size:12.5px;color:#334155}'+
+    '.di-au-rec{font-size:10.5px;font-weight:700;background:#E2E8F0;color:#475569;border-radius:6px;padding:1px 6px}.di-au-hs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}'+
+    '.di-au-h{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#E2E8F0;color:#475569}.di-au-h.ok{background:#DCFCE7;color:#166534}.di-au-h.ko{background:#FEE2E2;color:#991B1B}.di-au-h.pend{background:#F1F5F9;color:#64748B;font-weight:600}'+
+    '.di-au-mot{display:flex;gap:6px;margin-top:6px}.di-au-mot input{flex:1;min-width:0;padding:5px 8px;border:1px solid #CBD5E1;border-radius:7px;font:inherit;font-size:12.5px}';
+  if(document.head) document.head.appendChild(s);
 })();

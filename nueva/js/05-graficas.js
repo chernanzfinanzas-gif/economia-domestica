@@ -216,9 +216,9 @@ function carteraEvolData(reRender){ const _ops2=_allOps().filter(o=>o.fecha).sor
   if(_faltaP.length){ if(typeof cargarPreciosCartera==='function')cargarPreciosCartera().then(()=>{ if(typeof reRender==='function')reRender(); }); return {loading:true}; }
   // === SERIE DIARIA (por sesión): valor de cartera cada día = Σ participaciones(día) × cierre(día) del repo. ===
   const sharesAt=(t,ms)=>{ let sh=0; _ops2.forEach(o=>{ if((o.ticker||'').toUpperCase()===t){ const om=Date.parse((o.fecha||'')+'T00:00:00'); if(om<ms||(om===ms&&o.tipo!=='venta'))sh+=(o.tipo==='venta'?-1:1)*num(o.acciones); } }); return sh; };
-  const divEv=[]; const _dvO=DB.dividendos||{}; Object.keys(_dvO).forEach(t=>{ const T=(t||'').toUpperCase(); (_dvO[t]||[]).forEach(d=>{ if(typeof divEnCicloCerrado==='function'&&divEnCicloCerrado(T,d.fecha))return;   /* [B9] se descarta solo lo del ciclo ARCHIVADO, no el ticker entero */ if(d.fecha&&divEsCobrado(d)){ const dm=Date.parse(d.fecha+'T00:00:00'); if(!isNaN(dm))divEv.push({ms:dm,eur:sharesAt(T,dm)*num(d.importe)}); } }); });
-  (DB.cerradas||[]).forEach(c=>{ const T=(c.ticker||'').toUpperCase(); (c.divs||[]).forEach(d=>{ if(d.fecha){ const dm=Date.parse(d.fecha+'T00:00:00'); if(!isNaN(dm))divEv.push({ms:dm,eur:sharesAt(T,dm)*num(d.importe)}); } }); });
-  const _opSet=new Set(_ops2.map(o=>(o.ticker||"").toUpperCase())); const _dIng=DB.divIngresos||{}; Object.keys(_dIng).forEach(t=>{ if(_opSet.has((t||"").toUpperCase()))return; Object.keys(_dIng[t]||{}).forEach(y=>{ divEv.push({ms:Date.UTC(+y,11,31),eur:num(_dIng[t][y])}); }); }); /* [31-oct-2026] la venta de derechos cuenta como renta cobrada */ (DB.ventaDerechos||[]).forEach(v=>{ if(v.fecha&&v.fecha<=_divHoyISO()){ const dm=Date.parse(v.fecha+'T00:00:00'); if(!isNaN(dm)&&num(v.importe))divEv.push({ms:dm,eur:num(v.importe)}); } });
+  const divEv=[]; const _dvO=DB.dividendos||{}; Object.keys(_dvO).forEach(t=>{ const T=(t||'').toUpperCase(); (_dvO[t]||[]).forEach(d=>{ if(typeof divEnCicloCerrado==='function'&&divEnCicloCerrado(T,d.fecha))return;   /* [B9] se descarta solo lo del ciclo ARCHIVADO, no el ticker entero */ if(d.fecha&&divEsCobrado(d)){ const dm=Date.parse(d.fecha+'T00:00:00'); if(!isNaN(dm))divEv.push({ms:dm,eur:sharesAt(T,dm)*num(d.importe),t:T}); } }); });
+  (DB.cerradas||[]).forEach(c=>{ const T=(c.ticker||'').toUpperCase(); (c.divs||[]).forEach(d=>{ if(d.fecha){ const dm=Date.parse(d.fecha+'T00:00:00'); if(!isNaN(dm))divEv.push({ms:dm,eur:sharesAt(T,dm)*num(d.importe),t:T}); } }); });
+  const _opSet=new Set(_ops2.map(o=>(o.ticker||"").toUpperCase())); const _dIng=DB.divIngresos||{}; Object.keys(_dIng).forEach(t=>{ if(_opSet.has((t||"").toUpperCase()))return; Object.keys(_dIng[t]||{}).forEach(y=>{ divEv.push({ms:Date.UTC(+y,11,31),eur:num(_dIng[t][y]),t:(t||'').toUpperCase()}); }); }); /* [31-oct-2026] la venta de derechos cuenta como renta cobrada */ (DB.ventaDerechos||[]).forEach(v=>{ if(v.fecha&&v.fecha<=_divHoyISO()){ const dm=Date.parse(v.fecha+'T00:00:00'); if(!isNaN(dm)&&num(v.importe))divEv.push({ms:dm,eur:num(v.importe)}); } });
   divEv.sort((a,b)=>a.ms-b.ms);
   const heldT=[...new Set(_ops2.map(o=>(o.ticker||'').toUpperCase()).filter(Boolean))];
   const firstD=(_ops2[0].fecha||'').slice(0,10); const now=new Date(); const todayD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -230,24 +230,50 @@ function carteraEvolData(reRender){ const _ops2=_allOps().filter(o=>o.fecha).sor
   // Punteros por empresa: acciones acumuladas y último cierre conocido (carry-forward, = priceRepoAt).
   const opsByT={}; heldT.forEach(t=>opsByT[t]=[]); _ops2.forEach(o=>{ const t=(o.ticker||'').toUpperCase(); if(opsByT[t])opsByT[t].push(o); });
   const _pj={},_pi={},_oi={},_sh={},_px={}; heldT.forEach(t=>{ const pj=_precioCache[t]; _pj[t]=(pj&&pj.data)?pj.data:[]; _pi[t]=-1; _oi[t]=0; _sh[t]=0; _px[t]=0; });
-  // IBEX: unidades compradas al precio del índice del DÍA de cada operación (fallback al 1er precio conocido).
-  const _ibx0=(hayIbex&&_ibexJ.data.length)?num(_ibexJ.data[0][1]):0; const _ibexOps=[]; if(hayIbex){ _ops2.forEach(o=>{ const om=Date.parse((o.fecha||'')+'T00:00:00'); if(isNaN(om))return; const cash=(o.tipo==='venta'?-1:1)*num(o.acciones)*num(o.precio); const ipo=priceRepoAt(_bsym,om)||_ibx0; if(ipo>0&&cash!==0)_ibexOps.push({ms:om,units:cash/ipo}); }); _ibexOps.sort((a,b)=>a.ms-b.ms); }
-  const _ibxData=hayIbex?_ibexJ.data:[]; let _ibxi=-1,ibexUnits=0,ibexDivCash=0,_ibi=0;
-  const labels=[],aport=[],valor=[],valdiv=[],ibexVal=[]; let divAc=0,di=0,apRun=0,opGi=0; const lastD=dates[dates.length-1];
+  /* [1-ene-2027 · encargo de Carlos, punto 1] COMPARACIÓN CON EL IBEX CON DIVIDENDOS (IBEXTR). Antes la cartera sumaba los
+     dividendos como valor y, además, al IBEX le llegaban TODAS las compras, también las pagadas con esos dividendos: el dinero de
+     los dividendos contaba dos veces a favor del índice. Ahora al IBEX solo le llega el DINERO DE TU BOLSILLO de cada día
+     (compras − ventas − dividendos brutos cobrados − venta de derechos), y se compara con el VALOR de mercado de la cartera (sin
+     sumar dividendos). IBEX equivalente = Σ(dinero del día / IBEXTR del día) × IBEXTR final. Si falta IBEXTR, el respaldo IBEX +
+     rentabilidad estimada reinvierte esa rentabilidad en el índice (mismo criterio). Esto sustituye, para la comparación en euros,
+     la idea del 15-sep-2026 de tratar lo reinvertido como dinero nuevo (el índice de rendimiento por precio, khb22, no cambia). */
+  const _ibx0=(hayIbex&&_ibexJ.data.length)?num(_ibexJ.data[0][1]):0;
+  const _ibxData=hayIbex?_ibexJ.data:[]; let _ibxi=-1,ibexUnits=0,_acc=1,_pendF=0;
+  const labels=[],aport=[],valor=[],valdiv=[],ibexVal=[],bolsillo=[],divAcum=[],ibexIdx=[]; let divAc=0,di=0,apRun=0,opGi=0,_prevOwn=0;
+  /* [1-ene-2027 · encargo, punto 6] lo mismo empresa a empresa: su dinero de bolsillo al IBEX y su valor de hoy. Suman el total. */
+  const _apT={},_dvT={},_prT={},_unT={},_pdT={},_valT={}; const _tk=t=>{ if(_apT[t]===undefined){ _apT[t]=0; _dvT[t]=0; _prT[t]=0; _unT[t]=0; _pdT[t]=0; _valT[t]=0; } }; const lastD=dates[dates.length-1];
   for(let k=0;k<dates.length;k++){ const d=dates[k]; const dms=Date.parse(d+'T00:00:00'); const isLast=(d===lastD);
-    while(opGi<_ops2.length&&(_ops2[opGi].fecha||'').slice(0,10)<=d){ const o=_ops2[opGi]; apRun+=(o.tipo==='venta'?-1:1)*num(o.acciones)*num(o.precio); opGi++; }
-    while(di<divEv.length&&divEv[di].ms<=dms){ divAc+=divEv[di].eur; di++; }
+    while(opGi<_ops2.length&&(_ops2[opGi].fecha||'').slice(0,10)<=d){ const o=_ops2[opGi]; apRun+=(o.tipo==='venta'?-1:1)*num(o.acciones)*num(o.precio); const _T=(o.ticker||'').toUpperCase(); _tk(_T); _apT[_T]+=(o.tipo==='venta'?-1:1)*num(o.acciones)*num(o.precio); opGi++; }
+    while(di<divEv.length&&divEv[di].ms<=dms){ divAc+=divEv[di].eur; const _T=divEv[di].t||'?'; _tk(_T); _dvT[_T]+=divEv[di].eur; di++; }
     let val=0;
     for(let h=0;h<heldT.length;h++){ const t=heldT[h]; const ol=opsByT[t]; while(_oi[t]<ol.length&&(ol[_oi[t]].fecha||'').slice(0,10)<=d){ const o=ol[_oi[t]]; _sh[t]+=(o.tipo==='venta'?-1:1)*num(o.acciones); _oi[t]++; }
       if(_sh[t]>0.0001){ const pa=_pj[t]; while(_pi[t]+1<pa.length&&pa[_pi[t]+1][0]<=d){ _pi[t]++; _px[t]=num(pa[_pi[t]][1])*((typeof khEvFactor==='function')?khEvFactor(t,pa[_pi[t]][0]):1); }
         let px=_px[t];
         if(isLast){ const v=(DB.valores||{})[t]||{}; const lp=num(v.precioActual), lf=(v.precioFecha||''); const rf=(_pi[t]>=0)?pa[_pi[t]][0]:''; if(lp>0&&(lf>=rf||!(px>0)))px=lp; }
         if(!(px>0)&&typeof opPriceAt==='function')px=num(opPriceAt(t,dms));
-        if(px>0)val+=_sh[t]*px; } }
-    let ibxV=0; if(hayIbex){ while(_ibi<_ibexOps.length&&_ibexOps[_ibi].ms<=dms){ ibexUnits+=_ibexOps[_ibi].units; _ibi++; } while(_ibxi+1<_ibxData.length&&_ibxData[_ibxi+1][0]<=d){ _ibxi++; } const ipx=(_ibxi>=0)?num(_ibxData[_ibxi][1]):0; if(ipx>0){ if(ibexUnits>0)ibexDivCash+=ibexUnits*ipx*(_ibexAccYield()/252); ibxV=ibexUnits*ipx+ibexDivCash; } }
-    labels.push(d); aport.push(apRun); valor.push(val); valdiv.push(val+divAc); if(hayIbex)ibexVal.push(ibxV);
+        if(px>0){ val+=_sh[t]*px; if(isLast){ _tk(t); _valT[t]=_sh[t]*px; } } } }
+    const own=apRun-divAc; const flow=own-_prevOwn; _prevOwn=own;
+    let ibxV=0, lvl=0; if(hayIbex){ while(_ibxi+1<_ibxData.length&&_ibxData[_ibxi+1][0]<=d){ _ibxi++; if(_ibxi>0){ const y=_ibexAccYield(); if(y>0) _acc*=(1+y/252); } }
+      const ipx=(_ibxi>=0)?num(_ibxData[_ibxi][1]):_ibx0; lvl=ipx*_acc;
+      if(lvl>0){ ibexUnits+=(flow+_pendF)/lvl; _pendF=0; ibxV=ibexUnits*lvl; } else _pendF+=flow;
+      for(const _T in _apT){ const ow=_apT[_T]-_dvT[_T], fl=ow-_prT[_T]; if(Math.abs(fl)<1e-9&&!_pdT[_T]) continue; _prT[_T]=ow; if(lvl>0){ _unT[_T]+=(fl+_pdT[_T])/lvl; _pdT[_T]=0; } else _pdT[_T]+=fl; } }
+    labels.push(d); aport.push(apRun); valor.push(val); valdiv.push(val+divAc); bolsillo.push(own); divAcum.push(divAc); if(hayIbex){ ibexVal.push(ibxV); ibexIdx.push(lvl); }
   }
-  return {ok:true,labels,dates:labels,aport,valor,valdiv,ibexVal,hayIbex,daily:true}; }
+  const _lvlF=ibexIdx.length?ibexIdx[ibexIdx.length-1]:0;
+  const porEmpresa=Object.keys(_apT).map(t=>({t, valor:_valT[t], bolsillo:_apT[t]-_dvT[t], compras:_apT[t], div:_dvT[t], ibexEq:_unT[t]*_lvlF, ventaja:_valT[t]-_unT[t]*_lvlF, viva:_valT[t]>0.5}))
+    .sort((a,b)=>b.ventaja-a.ventaja);
+  return {ok:true,labels,dates:labels,aport,valor,valdiv,ibexVal,bolsillo,divAcum,ibexIdx,hayIbex,daily:true,porEmpresa}; }
+/* [1-ene-2027] Rentabilidad encadenada (TWR) de la cartera entre dos días: cada día (valor hoy + dividendos de hoy − compras netas de hoy)
+   / valor de ayer; el primer tramo, valor / coste. Y la del IBEX con dividendos: nivel final / nivel inicial. Las usan Rentabilidad,
+   los botones 1S–Máx, la tabla por años y los plazos. */
+function twrCarteraRango(d,i0,i1){ if(!d||!d.ok) return null; const V=d.valor,A=d.aport,D=d.divAcum||[]; let r=1,ok=false;
+  if(i0===0){ const c0=num(A[0]); if(c0>0.01){ r*=(num(V[0])+num(D[0]))/c0; ok=true; } }
+  for(let m=i0+1;m<=i1;m++){ const st=num(V[m-1]), fl=num(A[m])-num(A[m-1]), dv=num(D[m])-num(D[m-1]), en=num(V[m]);
+    if(st>0.01){ r*=(en+dv-fl)/st; ok=true; } else if(fl>0.01){ r*=(en+dv)/fl; ok=true; } }
+  return ok?r-1:null; }
+function twrIbexRango(d,i0,i1){ if(!d||!d.ok||!d.hayIbex||!d.ibexIdx) return null; let a=num(d.ibexIdx[i0]); const b=num(d.ibexIdx[i1]);
+  if(i0===0){ /* desde el inicio: nivel del día de la primera compra */ }
+  return (a>0&&b>0)?b/a-1:null; }
 
 // === Khb22: índice de RENDIMIENTO de tus acciones (no de valor), vs el cierre del IBEX a secas ===
 // [15-sep-2026] Carlos: «mi cartera solo descuenta el dividendo en la cotización cuando la empresa
@@ -346,11 +372,13 @@ function carteraRentabilidad(reRender){ const d=carteraEvolData(reRender); if(!d
   const aport=d.aport, valor=d.valor, valdiv=d.valdiv, ibex=d.ibexVal||[], n=aport.length; if(n<2)return null;
   // TWR: retornos mensuales encadenados. Cuenta total = valor de mercado + dividendos acumulados; flujo externo del mes = variación de aportación neta.
   // FIX (alfa): primer tramo desde el COSTE aportado (serie[0]/aport[0]) para capturar el retorno del primer mes en AMBAS series (cartera e IBEX) y evitar el sesgo de base desalineada que podía anular o invertir la alfa.
-  const twrOf=serie=>{ let r=1,ok=false; const base0=num(aport[0]); if(base0>0.01){ r*=num(serie[0])/base0; ok=true; } for(let m=1;m<n;m++){ const start=num(serie[m-1]); const flow=num(aport[m])-num(aport[m-1]); const end=num(serie[m]); if(start>0.01){ r*=(end-flow)/start; ok=true; } } return ok?r-1:null; };
-  const twr=twrOf(valdiv), ibexTwr=d.hayIbex?twrOf(ibex):null;
+  /* [1-ene-2027] cartera: TWR diaria sobre el VALOR (los dividendos del día cuentan como salida, no se quedan parados en la cuenta);
+     IBEX: IBEXTR final / IBEXTR inicial. */
+  const twr=twrCarteraRango(d,0,n-1), ibexTwr=d.hayIbex?twrIbexRango(d,0,n-1):null;
   const _lab=d.labels||[]; const _spanMs=(_lab.length>1)?(Date.parse(_lab[_lab.length-1]+'T00:00:00')-Date.parse(_lab[0]+'T00:00:00')):0; const anios=Math.max(_spanMs/(365.25*86400000),1/12); const anual=x=>x==null?null:(Math.pow(1+x,1/Math.max(anios,1))-1); // P2.3: no anualizar (extrapolar) historiales <1 año; evita que la alfa se dispare en carteras jóvenes
   const twrAnual=anual(twr), ibexTwrAnual=anual(ibexTwr); const alfa=(twrAnual!=null&&ibexTwrAnual!=null)?twrAnual-ibexTwrAnual:null;
-  const valFinal=num(valdiv[n-1]), ibexFinal=d.hayIbex?num(ibex[n-1]):null, valDif=(ibexFinal!=null)?valFinal-ibexFinal:null;
+  const valFinal=num(valor[n-1]), ibexFinal=d.hayIbex?num(ibex[n-1]):null, valDif=(ibexFinal!=null)?valFinal-ibexFinal:null;   /* [1-ene-2027] valor SIN sumar dividendos frente al IBEX con tu dinero neto */
+  const bolsilloFinal=num((d.bolsillo||[])[n-1]), divCobrados=num((d.divAcum||[])[n-1]);
   // XIRR (money-weighted): flujos datados = compras(−)/ventas(+)/dividendos(+) + valor de mercado actual como flujo terminal(+)
   const ops=(typeof _allOps==='function'?_allOps():[]); const cf=[];
   ops.forEach(o=>{ if(!o.fecha)return; const ms=Date.parse(o.fecha+'T00:00:00'); if(isNaN(ms))return; const eur=num(o.acciones)*num(o.precio); if(!eur)return; cf.push({t:ms,a:(o.tipo==='venta'?eur:-eur)}); });
@@ -360,7 +388,7 @@ function carteraRentabilidad(reRender){ const d=carteraEvolData(reRender); if(!d
   const _opSet=new Set(ops.map(o=>(o.ticker||'').toUpperCase())); const _dIng=DB.divIngresos||{}; Object.keys(_dIng).forEach(t=>{ if(_opSet.has((t||'').toUpperCase()))return; Object.keys(_dIng[t]||{}).forEach(y=>{ const e=num(_dIng[t][y]); if(e)cf.push({t:Date.UTC(+y,11,31),a:e}); }); }); /* [31-oct-2026] venta de derechos en la TIR */ (DB.ventaDerechos||[]).forEach(v=>{ if(v.fecha&&v.fecha<=_divHoyISO()){ const dm=Date.parse(v.fecha+'T00:00:00'); if(!isNaN(dm)&&num(v.importe))cf.push({t:dm,a:num(v.importe)}); } });
   const term=num(valor[n-1]); if(term>0)cf.push({t:Date.now(),a:term});
   const xirr=_xirr(cf);
-  return {xirr,twr,twrAnual,ibexTwrAnual,alfa,valFinal,ibexFinal,valDif,anios,hayIbex:d.hayIbex}; }
+  return {xirr,twr,twrAnual,ibexTwrAnual,alfa,valFinal,ibexFinal,valDif,anios,hayIbex:d.hayIbex,bolsilloFinal,divCobrados}; }
 // === Atribución del crecimiento de la cartera: de dónde viene el cambio de valor+dividendos ===
 // total (valor+div) = aportación neta + revalorización de mercado + dividendos cobrados, en un periodo.
 function crecimientoAtribucion(mesesAtras){ const d=(typeof carteraEvolData==='function')?carteraEvolData():null; if(!d||!d.ok)return null; const n=d.labels.length; if(n<2)return null;
@@ -741,7 +769,7 @@ function rentaSetOrden(k){ if(!k)return; window._rentaOrd=k; renderRentabEmpresa
    ya devuelve). Las otras dos llevan el dividendo dentro —la tuya el cobrado, el IBEX el del índice
    TR—, así que el hueco entre la verde fuerte y la verde clara es, en euros, exactamente lo que has
    cobrado en dividendos. Sin ella no había forma de ver cuánto de lo ganado es renta y cuánto precio. */
-function _rentaVsIbexSVG(d){ if(!d||!d.ok||!d.hayIbex)return ''; const L=d.labels||[],V=d.valdiv||[],I=d.ibexVal||[],SD=d.valor||[]; const n=L.length; if(n<2)return '';
+function _rentaVsIbexSVG(d){ if(!d||!d.ok||!d.hayIbex)return ''; const L=d.labels||[],V=d.valdiv||[],I=d.ibexVal||[],SD=d.valor||[];   /* [1-ene-2027] se comparan SD (valor) e I (IBEX con tu dinero neto); V (valor + dividendos) queda de referencia */ const n=L.length; if(n<2)return '';
   const step=Math.max(1,Math.ceil(n/160)); const idx=[]; for(let i=0;i<n;i+=step)idx.push(i); if(idx[idx.length-1]!==n-1)idx.push(n-1);
   const W=680,H=250,pl=54,pr=14,pt=14,pb=26; let mx=0; idx.forEach(i=>{ mx=Math.max(mx,num(V[i]),num(I[i])); }); mx=mx*1.05||1;   /* la línea sin dividendos siempre va por debajo de V: no cambia la escala */
   const X=k=>pl+(W-pl-pr)*k/(idx.length-1), Y=v=>pt+(H-pt-pb)*(1-num(v)/mx);
@@ -754,7 +782,7 @@ function _rentaVsIbexSVG(d){ if(!d||!d.ok||!d.hayIbex)return ''; const L=d.label
   const nota=(gan>0&&divF>0)
     ? `<div class="cmp-divnote">De los <b>${_e(gan)}</b> que llevas ganados sobre lo aportado, <b style="color:#16a34a">${_e(divF)}</b> son <b>dividendos cobrados</b> — el <b>${(divF/gan*100).toFixed(0)}%</b>. El resto lo ha puesto la cotización.</div>`
     : (divF>0?`<div class="cmp-divnote">Dividendos cobrados hasta hoy: <b style="color:#16a34a">${_e(divF)}</b>.</div>`:'');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:700px;display:block">${grid}<path d="${path(I)}" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/><path d="${path(SD)}" fill="none" stroke="#86c99b" stroke-width="1.4"/><path d="${path(V)}" fill="none" stroke="#16a34a" stroke-width="2.4"/>${xl}</svg><div class="cmp-leg"><span><i style="background:#16a34a"></i>Tu cartera (valor + dividendos)</span><span><i style="background:#86c99b"></i>Tu cartera SIN los dividendos</span><span><i style="background:#f59e0b"></i>Si el mismo dinero fuera al IBEX-35 TR</span></div>${nota}`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:700px;display:block">${grid}<path d="${path(V)}" fill="none" stroke="#86c99b" stroke-width="1.2" stroke-dasharray="2 3"/><path d="${path(I)}" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/><path d="${path(SD)}" fill="none" stroke="#16a34a" stroke-width="2.4"/>${xl}</svg><div class="cmp-leg"><span><i style="background:#16a34a"></i>Valor de tu cartera</span><span><i style="background:#f59e0b"></i>IBEX-35 con dividendos, con el mismo dinero de tu bolsillo</span><span><i style="background:#86c99b"></i>Valor + dividendos cobrados (referencia)</span></div>${nota}`;
 }
 function renderRentabEmpresas(){ const el=$('#rentaBody'); if(!el)return; const kp=$('#rentaKpis'); const R=rentabilidadEmpresas(renderRentabEmpresas);
   if(!R||R.empty){ el.innerHTML='<div class="empty">Sin posiciones abiertas.</div>'; if(kp)kp.innerHTML=''; return; }
@@ -798,8 +826,8 @@ function renderRentabEmpresas(){ const el=$('#rentaBody'); if(!el)return; const 
   let ibexBlk='';
   if(CR&&CR.hayIbex){
     const dif=CR.valDif, alfa=CR.alfa;
-    const cmpNote=`<div class="cmp-note">Compara tu cartera con haber invertido <b>exactamente el mismo dinero, en las mismas fechas</b>, en el IBEX-35 en versión <b>total-return</b> (cotización del índice + sus dividendos). Usa los precios de <b>IBEX-TR del repositorio</b>.<br><br>⚠️ La <b>alfa</b> puede ser positiva (${pc(alfa)}) y la <b>diferencia en €</b> del otro signo a la vez: la alfa mide la rentabilidad <b>anual media</b> (ponderada por tiempo, ignora cuándo aportaste); la diferencia en € mide el <b>resultado final</b> teniendo en cuenta que gran parte del dinero pudo entrar en años recientes, con menos tiempo para componer. Ambas son ciertas y miden cosas distintas.<br><br>Dividendo del IBEX asumido para su total-return: <input type="number" step="0.1" min="0" value="${(_ibexYield()*100).toFixed(1)}" onchange="setIbexYield(this.value)" style="width:52px;padding:1px 4px;border:1px solid #cbd5e1;border-radius:4px;font-size:12px" title="Yield de dividendo del IBEX asumido"> %/año (editable).</div>`;
-    const cmpGrid=`<div class="cmp-grid"><div class="cmp-c cart"><div class="cmp-t">TU CARTERA</div><div class="cmp-v">${fmt(CR.valFinal)}</div><div class="cmp-s">valor + dividendos acumulados</div><div class="cmp-r">${pc(CR.twrAnual)} <span>anual (TWR)</span></div></div><div class="cmp-c ibex"><div class="cmp-t">IBEX-35 (TOTAL RETURN)</div><div class="cmp-v">${fmt(CR.ibexFinal)}</div><div class="cmp-s">mismo dinero, mismas fechas</div><div class="cmp-r">${pc(CR.ibexTwrAnual)} <span>anual (TWR)</span></div></div><div class="cmp-c dif"><div class="cmp-t">DIFERENCIA</div><div class="cmp-v ${dif>=0?'pos':'neg'}">${sgv(dif)}</div><div class="cmp-s">ventaja de tu cartera vs índice</div><div class="cmp-r ${alfa>=0?'pos':'neg'}">${pc(alfa)} <span>alfa anual</span></div></div></div>`;
+    const cmpNote=`<div class="cmp-note">Compara el <b>valor de tu cartera</b> con haber metido en el IBEX-35 con dividendos (<b>total-return</b>) <b>el mismo dinero de tu bolsillo, en las mismas fechas</b>: compras − ventas − dividendos cobrados. Los dividendos no se suman a tu cartera porque el índice ya reinvierte los suyos y lo que tú reinviertes ya no sale de tu bolsillo. Usa los precios de <b>IBEX-TR del repositorio</b>.<br><br>⚠️ La <b>alfa</b> puede ser positiva (${pc(alfa)}) y la <b>diferencia en €</b> del otro signo a la vez: la alfa mide la rentabilidad <b>anual media</b> (ponderada por tiempo, ignora cuándo aportaste); la diferencia en € mide el <b>resultado final</b> teniendo en cuenta que gran parte del dinero pudo entrar en años recientes, con menos tiempo para componer. Ambas son ciertas y miden cosas distintas.<br><br>Dividendo del IBEX asumido para su total-return: <input type="number" step="0.1" min="0" value="${(_ibexYield()*100).toFixed(1)}" onchange="setIbexYield(this.value)" style="width:52px;padding:1px 4px;border:1px solid #cbd5e1;border-radius:4px;font-size:12px" title="Yield de dividendo del IBEX asumido"> %/año (editable).</div>`;
+    const cmpGrid=`<div class="cmp-grid"><div class="cmp-c cart"><div class="cmp-t">TU CARTERA</div><div class="cmp-v">${fmt(CR.valFinal)}</div><div class="cmp-s">valor de mercado (sin sumar dividendos)</div><div class="cmp-r">${pc(CR.twrAnual)} <span>anual (TWR)</span></div></div><div class="cmp-c ibex"><div class="cmp-t">IBEX-35 (TOTAL RETURN)</div><div class="cmp-v">${fmt(CR.ibexFinal)}</div><div class="cmp-s">mismo dinero de tu bolsillo, mismas fechas</div><div class="cmp-r">${pc(CR.ibexTwrAnual)} <span>anual (TWR)</span></div></div><div class="cmp-c dif"><div class="cmp-t">DIFERENCIA</div><div class="cmp-v ${dif>=0?'pos':'neg'}">${sgv(dif)}</div><div class="cmp-s">ventaja de tu cartera vs índice</div><div class="cmp-r ${alfa>=0?'pos':'neg'}">${pc(alfa)} <span>alfa anual</span></div></div></div>`;
     ibexBlk=cmpNote+cmpGrid+_rentaVsIbexSVG(d);
   } else { ibexBlk='<div class="muted" style="font-size:12px">Cargando cotizaciones del IBEX…</div>'; }
   // metodología
@@ -1384,7 +1412,7 @@ function evoChartHTML(opts){ opts=opts||{}; const id=opts.id||'evo'; const d=car
   const brush=wantRanges?`<rect class="evoBrush" x="0" y="${padT}" width="0" height="${plotH}" fill="rgba(37,99,235,.14)" stroke="#2563eb" stroke-dasharray="3 2" style="display:none"/>`:'';
   const svg=`<svg class="evoSvg" data-evo="${id}" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;cursor:crosshair" preserveAspectRatio="xMidYMid meet">${yax}${guide}${poly(coste,'#94a3b8',1.6)}${ibexLine}${nomina?poly(nomina,'#7C3AED',2,'6 4'):''}${poly(valor,'#2563eb',2)}${poly(valdiv,'#16a34a',2)}${brush}${dots}${xl}</svg>`;
   const lc=num(coste[n-1]),lv=num(valor[n-1]),ld=num(valdiv[n-1]); const rev=lc>0?((ld-lc)/lc*100):0;
-  const leg=`<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;margin-top:2px"><span><span style="display:inline-block;width:10px;height:10px;background:#94a3b8;border-radius:2px;margin-right:4px"></span>Precio de coste</span>${wantIbex?'<span><span style="display:inline-block;width:10px;height:10px;background:#f59e0b;border-radius:2px;margin-right:4px"></span>Si fuera IBEX-35</span>':''}<span><span style="display:inline-block;width:10px;height:10px;background:#2563eb;border-radius:2px;margin-right:4px"></span>Valor (cotización)</span><span><span style="display:inline-block;width:10px;height:10px;background:#16a34a;border-radius:2px;margin-right:4px"></span>Valor + dividendos</span>${nomina?'<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed #7C3AED;margin-right:4px;vertical-align:3px"></span>De mi nómina ha salido (aportado − dividendos cobrados)</span>':''}</div>`;
+  const leg=`<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;margin-top:2px"><span><span style="display:inline-block;width:10px;height:10px;background:#94a3b8;border-radius:2px;margin-right:4px"></span>Precio de coste</span>${wantIbex?'<span><span style="display:inline-block;width:10px;height:10px;background:#f59e0b;border-radius:2px;margin-right:4px"></span>IBEX-35 c/div con tu dinero neto (frente a «Valor»)</span>':''}<span><span style="display:inline-block;width:10px;height:10px;background:#2563eb;border-radius:2px;margin-right:4px"></span>Valor (cotización)</span><span><span style="display:inline-block;width:10px;height:10px;background:#16a34a;border-radius:2px;margin-right:4px"></span>Valor + dividendos</span>${nomina?'<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed #7C3AED;margin-right:4px;vertical-align:3px"></span>De mi nómina ha salido (aportado − dividendos cobrados)</span>':''}</div>`;
   const tip=`<div class="evoTip" data-evo="${id}" style="display:none;position:absolute;pointer-events:none;background:#0f172a;color:#fff;font-size:11.5px;line-height:1.35;padding:7px 9px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:20;white-space:nowrap;transform:translateX(-50%)"></div>`;
   const head=(opts.head===false)?'':`<h3 style="cursor:pointer;margin-bottom:6px" data-goto="${opts.goto||'graficas'}">${opts.title||'Evolución de la cartera'} <span class="muted" style="font-size:12px">›</span></h3>`;
   const foot=(opts.foot===false)?'':`<div class="muted" style="font-size:11.5px;margin-top:4px">Hoy · coste ${fmt(lc)} · valor ${fmt(lv)} · con dividendos ${fmt(ld)}${nomina?' · de mi nómina '+fmt(num(nomina[n-1])):''} · revalorización con dividendo <b style="color:${rev>=0?'#16a34a':'#dc2626'}">${rev>=0?'+':''}${rev.toFixed(1)}%</b></div>`;
@@ -1417,14 +1445,14 @@ function aportValorHTML(reRender){ const _ops2=_allOps().filter(o=>o.fecha).sort
   divEv.sort((a,b)=>a.ms-b.ms);
   const t0=new Date(Date.parse(_ops2[0].fecha+'T00:00:00')); let yy=t0.getFullYear(),mn2=t0.getMonth(); const now=new Date(); const labels=[],aport=[],valor=[],valdiv=[]; let divAc=0,di=0; const _bsym=_ibexBenchSym(); const _ibexJ=_precioCache[_bsym]; const hayIbex=!!(_ibexJ&&_ibexJ.data&&_ibexJ.data.length); const ibexVal=[];
   // FIX #1 (timing): unidades IBEX compradas al precio del índice del DÍA de cada operación (no a fin de mes). Fallback al primer precio conocido si la op es anterior al histórico.
-  const _ibx0=(hayIbex&&_ibexJ.data.length)?num(_ibexJ.data[0][1]):0; const _ibexOps=[]; if(hayIbex){ _ops2.forEach(o=>{ const om=Date.parse((o.fecha||'')+'T00:00:00'); if(isNaN(om))return; const cash=(o.tipo==='venta'?-1:1)*num(o.acciones)*num(o.precio); const ipo=priceRepoAt(_bsym,om)||_ibx0; if(ipo>0&&cash!==0)_ibexOps.push({ms:om,units:cash/ipo}); }); _ibexOps.sort((a,b)=>a.ms-b.ms); }
-  let ibexUnits=0,ibexDivCash=0,_ibi=0,_ibexPx=0;
+  const _ibx0=(hayIbex&&_ibexJ.data.length)?num(_ibexJ.data[0][1]):0;   /* [1-ene-2027] al IBEX solo el dinero neto de tu bolsillo (compras − ventas − dividendos), como en carteraEvolData */
+  let ibexUnits=0,_ibexPx=0,_prevOwnM=0,_accM=1;
   while(yy<now.getFullYear()||(yy===now.getFullYear()&&mn2<=now.getMonth())){ const cut=Date.UTC(yy,mn2+1,0); const sh={}; let ap=0;
     _ops2.forEach(o=>{ const om=Date.parse((o.fecha||'')+'T00:00:00'); if(om<=cut){ const t=(o.ticker||'').toUpperCase(); const sg=o.tipo==='venta'?-1:1; sh[t]=(sh[t]||0)+sg*num(o.acciones); ap+=sg*num(o.acciones)*num(o.precio); } });
     while(di<divEv.length&&divEv[di].ms<=cut){ divAc+=divEv[di].eur; di++; }
     const isLast=(yy===now.getFullYear()&&mn2===now.getMonth()); const _pxAt=(t)=>{ const T=(t||'').toUpperCase(); if(isLast){ const v=(DB.valores||{})[T]||{}; const lp=num(v.precioActual), lf=(v.precioFecha||''); const pj=_precioCache[T]; let rp=0,rf=''; if(pj&&pj.data&&pj.data.length){ rp=num(pj.data[pj.data.length-1][1]); rf=pj.data[pj.data.length-1][0]; } if(lp>0&&rp>0) return (lf>=rf)?lp:rp; if(rp>0) return rp; if(lp>0) return lp; } return priceAt(t,cut); }; let val=0; Object.keys(sh).forEach(t=>{ if(sh[t]>0.0001)val+=sh[t]*_pxAt(t); });
-    labels.push(String(yy).slice(2)+'/'+String(mn2+1).padStart(2,'0')); aport.push(ap); valor.push(val); valdiv.push(val+divAc); if(hayIbex){ const ipx=priceRepoAt(_bsym,cut); while(_ibi<_ibexOps.length&&_ibexOps[_ibi].ms<=cut){ ibexUnits+=_ibexOps[_ibi].units; _ibi++; } if(ipx>0){ _ibexPx=ibexUnits*ipx; if(ibexUnits>0)ibexDivCash+=ibexUnits*ipx*(_ibexAccYield()/12); } ibexVal.push(_ibexPx+ibexDivCash); } mn2++; if(mn2>11){mn2=0;yy++;} }
-  const _ser=[{name:'Aportado',color:'#94a3b8',vals:aport}]; if(hayIbex)_ser.push({name:'Si fuera IBEX-35 (c/div)',color:'#f59e0b',vals:ibexVal,dash:'6 4'}); _ser.push({name:'Valor cartera',color:'#2563eb',vals:valor}); _ser.push({name:'Valor + dividendos',color:'#16a34a',vals:valdiv}); return gLines('Aportado vs valor vs valor+dividendos (cotización real)'+(hayIbex?' vs IBEX-35 c/div':''),labels,_ser); }
+    labels.push(String(yy).slice(2)+'/'+String(mn2+1).padStart(2,'0')); aport.push(ap); valor.push(val); valdiv.push(val+divAc); if(hayIbex){ const own=ap-divAc, fl=own-_prevOwnM; _prevOwnM=own; const yld=_ibexAccYield(); if(yld>0&&labels.length>1)_accM*=(1+yld/12); const ipx=(priceRepoAt(_bsym,cut)||_ibx0)*_accM; if(ipx>0){ ibexUnits+=fl/ipx; _ibexPx=ibexUnits*ipx; } ibexVal.push(_ibexPx); } mn2++; if(mn2>11){mn2=0;yy++;} }
+  const _ser=[{name:'Aportado',color:'#94a3b8',vals:aport}]; if(hayIbex)_ser.push({name:'IBEX-35 c/div con tu dinero neto (compárala con «Valor cartera»)',color:'#f59e0b',vals:ibexVal,dash:'6 4'}); _ser.push({name:'Valor cartera',color:'#2563eb',vals:valor}); _ser.push({name:'Valor + dividendos',color:'#16a34a',vals:valdiv}); return gLines('Aportado vs valor vs valor+dividendos (cotización real)'+(hayIbex?' vs IBEX-35 c/div':''),labels,_ser); }
 function renderGraficas(){ const el=$('#grafBody'); if(!el)return; const kp=$('#grafKpis');
   const ys=grafYears(); if(grafYear!=='all' && !ys.includes(grafYear))grafYear=ys[0]||new Date().getFullYear();
   const selEl=$('#grafYear'); if(selEl)selEl.innerHTML='<option value="all"'+(grafYear==='all'?' selected':'')+'>Todos</option>'+ys.map(y=>`<option value="${y}"${y===grafYear?' selected':''}>${y}</option>`).join('');

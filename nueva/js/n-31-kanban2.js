@@ -19,7 +19,8 @@
   }
   function divHist(t){
     var y0=new Date().getFullYear(), out=[];
-    for(var y=y0-7;y<=y0;y++){ var a=null; try{ a=(typeof evoAnioM==='function')?evoAnioM(t,y):null; }catch(e){} var v=a?(+a.dpaBruto||0):0; out.push([y,v]); }
+    for(var y=y0-7;y<=y0;y++){ if(y===y0 && typeof _evoSinPublicar==='function' && _evoSinPublicar(t,y)) continue;   /* [1-ene-2027] año en curso sin publicar: no es un 0 */
+      var a=null; try{ a=(typeof evoAnioM==='function')?evoAnioM(t,y):null; }catch(e){} var v=a?(+a.dpaBruto||0):0; out.push([y,v]); }
     return out;
   }
   function proxPago(t){
