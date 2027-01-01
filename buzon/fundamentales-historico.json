@@ -1971,7 +1971,285 @@
           ]
         }
       ]
+    },
+    {
+      "mesKey": "2027-01",
+      "fecha": "2027-01-01",
+      "periodoTexto": "desde 2026-12-02 (~30 días)",
+      "resumenTexto": "Radar (desde 2026-12-02 (~30 días)): 80 empresas con cambios, 36 con señal accionable. Señales: DESARROLLOS ESPECIALES DE SISTE — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas, ✂️ Dividendo 12m a la baja; UNICAJA BANCO, S.A. — 🟢 Más barata que hace un mes, ⚠️ Payout por encima del 80%, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.8x el año anterior); ATRESMEDIA CORPORACION DE MEDIO — 🟢 Más barata que hace un mes, 🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior); BYTETRAVEL, S.A. — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas; ELECNOR S.A. — 💰 RPD cruzó el 5%, ⚠️ Payout por encima del 80%; GRUPO EZENTIS, S.A. — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas; AIRTIFICIAL INTELLIGENCE STRUCT — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas; PRIM, S.A. — 🟢 Más barata que hace un mes, 📉 Entró en mínimos de 52 semanas.",
+      "totales": {
+        "conCambios": 80,
+        "conSenal": 36,
+        "universo": 133
+      },
+      "senaladas": [
+        {
+          "ticker": "DESA",
+          "nombre": "DESARROLLOS ESPECIALES DE SISTE",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas",
+            "✂️ Dividendo 12m a la baja"
+          ]
+        },
+        {
+          "ticker": "UNI",
+          "nombre": "UNICAJA BANCO, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "⚠️ Payout por encima del 80%",
+            "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.8x el año anterior)"
+          ]
+        },
+        {
+          "ticker": "A3M",
+          "nombre": "ATRESMEDIA CORPORACION DE MEDIO",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior)"
+          ]
+        },
+        {
+          "ticker": "BYTE",
+          "nombre": "BYTETRAVEL, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "ENO",
+          "nombre": "ELECNOR S.A.",
+          "senales": [
+            "💰 RPD cruzó el 5%",
+            "⚠️ Payout por encima del 80%"
+          ]
+        },
+        {
+          "ticker": "EZE",
+          "nombre": "GRUPO EZENTIS, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "AI",
+          "nombre": "AIRTIFICIAL INTELLIGENCE STRUCT",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "PRM",
+          "nombre": "PRIM, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "SAB",
+          "nombre": "BANCO DE SABADELL",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.2x el año anterior)"
+          ]
+        },
+        {
+          "ticker": "ALNT",
+          "nombre": "ALANTRA PARTNERS, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "COXG",
+          "nombre": "COX ABG GROUP, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes",
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "MVC",
+          "nombre": "METROVACESA, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "ARM",
+          "nombre": "ARIMA REAL ESTATE SOCIMI, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "OHLA",
+          "nombre": "OBRASCON HUARTE LAIN, S.A.",
+          "senales": [
+            "📊 BPA revisado ▲ (¿resultados nuevos?)"
+          ]
+        },
+        {
+          "ticker": "TEF",
+          "nombre": "TELEFONICA,S.A.",
+          "senales": [
+            "✂️ Dividendo 12m a la baja"
+          ]
+        },
+        {
+          "ticker": "CLR",
+          "nombre": "CLERHP ESTRUCTURAS, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "HOME",
+          "nombre": "NEINOR HOMES, S.A.",
+          "senales": [
+            "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 2.0x el año anterior)"
+          ]
+        },
+        {
+          "ticker": "LDA",
+          "nombre": "LINEA DIRECTA ASEGURADORA, S.A.",
+          "senales": [
+            "✂️ Dividendo 12m a la baja"
+          ]
+        },
+        {
+          "ticker": "PHM",
+          "nombre": "PHARMA MAR, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "PSG",
+          "nombre": "PROSEGUR",
+          "senales": [
+            "✂️ Dividendo 12m a la baja"
+          ]
+        },
+        {
+          "ticker": "SQRL",
+          "nombre": "SQUIRREL MEDIA, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "EBROM",
+          "nombre": "EBRO MOTORS GROUP EV, S.A.",
+          "senales": [
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "LOG",
+          "nombre": "COMPA...IA DE DISTRIBUCION INTE",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "RIO",
+          "nombre": "BODEGAS RIOJANAS,S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "VOC",
+          "nombre": "VOCENTO",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "AENA",
+          "nombre": "AENA, S.M.E., S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "BKT",
+          "nombre": "BANKINTER, S.A.",
+          "senales": [
+            "📉 Entró en mínimos de 52 semanas"
+          ]
+        },
+        {
+          "ticker": "CABK",
+          "nombre": "CAIXABANK, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "CASH",
+          "nombre": "PROSEGUR CASH, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "ENG",
+          "nombre": "ENAGAS,S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "FER",
+          "nombre": "FERROVIAL N.V.",
+          "senales": [
+            "🚩 Nueva alerta: dividendo irregular (posible extraordinario: 12m = 1.6x el año anterior)"
+          ]
+        },
+        {
+          "ticker": "GRF",
+          "nombre": "GRIFOLS S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "IBG",
+          "nombre": "IBERPAPEL GESTION,S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "PUIG",
+          "nombre": "PUIG BRANDS, S.A. CLASE B",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "RJF",
+          "nombre": "LABORATORIO REIG JOFRE, S.A.",
+          "senales": [
+            "🟢 Más barata que hace un mes"
+          ]
+        },
+        {
+          "ticker": "SNG",
+          "nombre": "SINGULAR PEOPLE S.A.",
+          "senales": [
+            "📊 BPA revisado ▼ (¿resultados nuevos?)"
+          ]
+        }
+      ]
     }
   ],
-  "actualizado": "2026-12-02T02:30:57+01:00"
+  "actualizado": "2027-01-01T15:42:13+01:00"
 }

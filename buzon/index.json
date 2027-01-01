@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T17:34:18+01:00",
+  "actualizado": "2027-01-01T15:42:13+01:00",
   "ficheros": [
     {
       "clave": "agenda",
@@ -16,12 +16,12 @@
       "clave": "radar",
       "titulo": "Radar: qué cambió (fundamentales)",
       "archivo": "fundamentales-cambios.json",
-      "generadoEl": "2026-12-02T02:30:57+01:00",
+      "generadoEl": "2027-01-01T15:42:13+01:00",
       "destinoApp": [
         "radar",
         "informe"
       ],
-      "resumen": "108 con cambios · 56 con señal"
+      "resumen": "80 con cambios · 36 con señal"
     },
     {
       "clave": "vigia",
