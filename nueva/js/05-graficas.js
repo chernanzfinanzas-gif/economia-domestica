@@ -210,7 +210,21 @@ function gLines(title,labels,series,opt){ opt=opt||{}; const W=Math.max(360,labe
   const _gt=_gtRegister(labels,series.map(sg=>({name:sg.name,color:sg.color,vals:sg.vals})),{W,padL,padT,plotH,plotW,mn,rng,pct:false});
   return `<div class="card" style="margin:0"><div style="font-weight:700;font-size:13px;margin-bottom:4px">${title}</div><div style="position:relative"><svg class="gtSvg" data-gt="${_gt.id}" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;cursor:crosshair" preserveAspectRatio="xMidYMid meet">${yax}${_gt.guide}${lines}${_gt.dots}${xl}</svg>${_gt.tip}</div></div>${leg}`; }
 // === Serie mes a mes de la cartera: coste (aportado neto), valor por cotización y valor+dividendos ===
-function carteraEvolData(reRender){ const _ops2=_allOps().filter(o=>o.fecha).sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''));
+/* [1-ene-2027] Recordar el último cálculo: se rehace entera desde 2011 (~0,2 s) y la llaman el Panel, Rentabilidad, la gráfica,
+   la tabla por años… varias veces por pintada. Se reutiliza mientras no cambie nada de lo que usa: operaciones, dividendos,
+   cotizaciones cargadas, precio de hoy y el día. */
+var _cevMemo=null;
+function _cevFirma(){ try{ var h=0, add=function(x){ x=String(x); for(var i=0;i<x.length;i++){ h=((h<<5)-h+x.charCodeAt(i))|0; } };
+  _allOps().forEach(function(o){ add((o.ticker||'')+(o.fecha||'')+(o.tipo||'')+o.acciones+'|'+o.precio+';'); });
+  var dv=DB.dividendos||{}; Object.keys(dv).forEach(function(t){ (dv[t]||[]).forEach(function(d){ add(t+(d.fecha||'')+d.importe); }); });
+  (DB.cerradas||[]).forEach(function(c){ add((c.ticker||'')+((c.divs||[]).length)+((c.ops||[]).length)); });
+  var di=DB.divIngresos||{}; Object.keys(di).forEach(function(t){ add(t+JSON.stringify(di[t])); });
+  var va=DB.valores||{}; Object.keys(va).forEach(function(t){ add(t+(va[t].precioActual||'')+(va[t].precioFecha||'')); });
+  Object.keys(_precioCache||{}).forEach(function(t){ var p=_precioCache[t]; add(t+(p&&p.data?p.data.length+(p.data[p.data.length-1]||[''])[0]:'x')); });
+  add(new Date().toDateString()); add((DB.config||{}).ibexYield); return h; }catch(e){ return Math.random(); } }
+function carteraEvolData(reRender){ const _f=_cevFirma(); if(_cevMemo&&_cevMemo.f===_f) return _cevMemo.r;
+  const _r=_carteraEvolDataCalc(reRender); if(_r&&_r.ok) _cevMemo={f:_f,r:_r}; return _r; }
+function _carteraEvolDataCalc(reRender){ const _ops2=_allOps().filter(o=>o.fecha).sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''));
   if(!_ops2.length) return {empty:true};
   const _needP=[...new Set([..._ops2.map(o=>(o.ticker||'').toUpperCase()).filter(Boolean),'IBEX','IBEXTR'])]; const _faltaP=_needP.filter(t=>_precioCache[t]===undefined);
   if(_faltaP.length){ if(typeof cargarPreciosCartera==='function')cargarPreciosCartera().then(()=>{ if(typeof reRender==='function')reRender(); }); return {loading:true}; }
