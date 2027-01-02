@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generadoEl": "2027-01-01",
+ "generadoEl": "2027-01-02",
  "fuente": "mercado-diario",
  "nota": "Escrito por macro_mercado.py (GitHub Actions, un pase diario). Misma forma que macro.json: la app funde los dos y este pisa al del informe solo donde trae dato. Un indicador que falla no aparece; nunca se escribe 0 ni un valor a medias.",
  "ind": {
