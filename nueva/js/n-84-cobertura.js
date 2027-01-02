@@ -63,10 +63,12 @@
       else if(c.fecha&&c.fecha<hoy){ k='ambar'; txt='se esperaba el '+fd(c.fecha)+' y no ha salido ('+(-diasA(c.fecha))+' días)'; }
       else if(c.fecha){ k='prox'; txt='sale el '+fd(c.fecha)+' (en '+diasA(c.fecha)+' días)'+(c.fuente==='aviso'||c.fuente==='yahoo'?'':' · estimada'); }
       else { k='na'; txt='no publica este informe (solo semestral o sin fecha)'; }
-      return {t:e.ticker,n:e.empresa||'',k:k,txt:txt,rev:e.revisado_hasta}; });
+      /* [2-ene-2027] fecha para ordenar: la de publicación si salió, la esperada si no; revisadas, la de revisión */
+      var fo=(k==='ok')?(e.revisado_fecha||''):(c.estado==='publicado'?(c.publicado||''):(c.fecha||'9999'));
+      return {t:e.ticker,n:e.empresa||'',k:k,txt:txt,rev:e.revisado_hasta,fo:fo}; });
     var C={ok:['#DCFCE7','#166534','al día'],rojo:['#FEE2E2','#B91C1C','sin revisar'],ambar:['#FEF3C7','#92400E','no ha salido'],prox:['#EAF1FD','#1F4A9A','por salir'],na:['#F1F5F9','#64748B','no publica']};
     var N={}; R.forEach(function(r){ N[r.k]=(N[r.k]||0)+1; }); var ord={rojo:0,ambar:1,prox:2,na:3,ok:4};
-    R.sort(function(a,b){ return ord[a.k]-ord[b.k]||a.t.localeCompare(b.t); });
+    R.sort(function(a,b){ return ord[a.k]-ord[b.k]||(a.fo<b.fo?-1:a.fo>b.fo?1:0)||a.t.localeCompare(b.t); });   /* [2-ene-2027] por fecha, no por orden alfabético */
     var cab=(N.rojo?'<b style="color:#B91C1C">'+N.rojo+' sin revisar</b>':'<b style="color:#166534">ninguna sin revisar</b>')+' · '+(N.ok||0)+' al día'+(N.ambar?' · '+N.ambar+' no ha salido':'')+(N.prox?' · '+N.prox+' por salir':'')+(N.na?' · '+N.na+' no publican':'');
     var chips=R.map(function(r){ var c=C[r.k]; return '<span data-ficha="'+E(r.t)+'" title="'+E(r.t+' · '+r.n+': '+r.txt)+'" style="cursor:pointer;display:inline-block;margin:2px;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:700;background:'+c[0]+';color:'+c[1]+'">'+E(r.t)+'</span>'; }).join('');
     var lista=R.filter(function(r){ return r.k!=='ok'; }).map(function(r){ var c=C[r.k]; return '<div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid #EEF2F7;font-size:12.5px"><span style="min-width:86px"><span style="padding:1px 7px;border-radius:20px;font-size:10px;font-weight:700;background:'+c[0]+';color:'+c[1]+'">'+c[2]+'</span></span><b data-ficha="'+E(r.t)+'" style="cursor:pointer;min-width:44px">'+E(r.t)+'</b><span>'+E(r.txt)+'</span></div>'; }).join('');

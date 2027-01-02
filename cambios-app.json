@@ -266,6 +266,13 @@
    "que": "El formulario pide la gasolinera (Repsol o Ballenoil; por defecto, la del último repostaje). Los repostajes anteriores quedan como Repsol. Un bloque nuevo compara el consumo medio de cada una. Cada tramo se apunta a la gasolinera del repostaje anterior, que es la gasolina que se gastó. El total de arriba no cambia.",
    "efecto": "El primer repostaje en Ballenoil todavía cuenta como consumo de Repsol; desde el segundo se mide Ballenoil.",
    "donde": "Finanzas › Mazinger Z"
+  },
+  {
+   "fecha": "2027-01-02",
+   "titulo": "Cobertura: «¿Están todas revisadas?» ordenada por fecha",
+   "que": "Dentro de cada estado, las empresas salen por fecha y no por orden alfabético: las sin revisar por el día en que publicaron, las que están por salir por el día en que salen y las revisadas por el día de la revisión.",
+   "efecto": "Arriba de «por salir» aparecen las que publican antes (BKT el 21/1, BBVA el 4/2…).",
+   "donde": "Cobertura › ¿Están todas revisadas?"
   }
  ]
 }
