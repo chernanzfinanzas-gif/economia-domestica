@@ -27,15 +27,29 @@ function _mzSeed(){
   return d.map(function(r){ return {id:uid(),fecha:r[0],km:r[1],autonomia:r[2],litros:r[3],precio:r[4]}; });
 }
 
+var MZ_GAS={Repsol:{c:'#EA580C',bg:'#FFEDD5'},Ballenoil:{c:'#0284C7',bg:'#E0F2FE'}};
+function _mzGas(e){ return (e&&e.gasolinera)||'Repsol'; }   /* todo lo anterior al 2-ene-2027 es Repsol */
+function _mzGasChip(g){ var m=MZ_GAS[g]||{c:'#475569',bg:'#F1F5F9'}; return '<span class="mz-gas" style="color:'+m.c+';background:'+m.bg+'">'+g+'</span>'; }
+/* Comparación por gasolinera: cada tramo va a la gasolinera del repostaje anterior (también el de depósito mezclado) */
+function _mzPorGas(arr){ var G={}, mez={n:0,km:0,lit:0};
+  arr.forEach(function(e){ var g=_mzGas(e); var q=G[g]=G[g]||{n:0,km:0,lit:0,rep:0,litC:0,eur:0}; q.rep++; q.litC+=num(e.litros); q.eur+=num(e.precio);
+    if(!e._kmRec||!num(e.litros)||!e._gasTramo) return;
+    /* [2-ene-2027 · Carlos: «el segundo cuéntalo para Ballenoil»] el tramo con el depósito mezclado cuenta para la gasolinera nueva */
+    var t=G[e._gasTramo]=G[e._gasTramo]||{n:0,km:0,lit:0,rep:0,litC:0,eur:0}; t.n++; t.km+=e._kmRec; t.lit+=num(e.litros); });
+  return {G:G,mez:mez}; }
 function _mzNum(x,dec){ var n=num(x); return (isNaN(n)?0:n).toFixed(dec==null?2:dec).replace('.',','); }
 
 /* devuelve los repostajes ordenados por km asc con campos calculados */
 function _mzCalc(){
   var arr=(DB.combustible||[]).slice().filter(function(e){return num(e.km)>0;})
     .sort(function(a,b){ return num(a.km)-num(b.km) || (a.fecha||'').localeCompare(b.fecha||''); });
-  var prev=null;
+  var prev=null, gPrev=null, gPrev2=null;
   arr.forEach(function(e){
     var km=num(e.km);
+    /* [2-ene-2027] Gasolinera. Los km de este tramo se hicieron con la gasolina del repostaje ANTERIOR, así que el consumo
+       se atribuye a la gasolinera anterior. Si el anterior fue en otra gasolinera que el de antes, el depósito iba mezclado. */
+    e._gas=_mzGas(e); e._gasTramo=gPrev; e._mezcla=(gPrev!=null&&gPrev2!=null&&gPrev!==gPrev2);
+    gPrev2=gPrev; gPrev=e._gas;
     e._kmRec=(prev!=null)?(km-prev):null;
     e._cons=(e._kmRec&&num(e.litros))?(num(e.litros)/e._kmRec*100):null;
     e._eurL=num(e.litros)?(num(e.precio)/num(e.litros)):null;
@@ -52,12 +66,13 @@ function _mzSaveFromForm(){
   var auton=document.getElementById('mzAuton').value;
   var litros=num(document.getElementById('mzLitros').value);
   var precio=num(document.getElementById('mzPrecio').value);
+  var gas=(document.getElementById('mzGas')||{}).value||'Repsol';
   if(!fecha){ alert('Pon la fecha.'); return; }
   if(!(km>0)){ alert('Pon los km del coche (odómetro).'); return; }
   if(!(litros>0)){ alert('Pon los litros repostados.'); return; }
   DB.combustible=DB.combustible||[];
-  if(_mzEdit){ var e=DB.combustible.find(function(x){return x.id===_mzEdit;}); if(e){ e.fecha=fecha; e.km=km; e.autonomia=(auton===''?null:num(auton)); e.litros=litros; e.precio=precio; } _mzEdit=null; }
-  else { DB.combustible.push({id:uid(),fecha:fecha,km:km,autonomia:(auton===''?null:num(auton)),litros:litros,precio:precio}); }
+  if(_mzEdit){ var e=DB.combustible.find(function(x){return x.id===_mzEdit;}); if(e){ e.fecha=fecha; e.km=km; e.autonomia=(auton===''?null:num(auton)); e.litros=litros; e.precio=precio; e.gasolinera=gas; } _mzEdit=null; }
+  else { DB.combustible.push({id:uid(),fecha:fecha,km:km,autonomia:(auton===''?null:num(auton)),litros:litros,precio:precio,gasolinera:gas}); }
   if(typeof scheduleSave==='function')scheduleSave();
   renderMazinger();
 }
@@ -91,6 +106,8 @@ function renderMazinger(){
     +'<div class="mz-fld"><label>Km del coche</label><input type="number" id="mzKm" step="1" placeholder="odómetro" value="'+(ed?v(ed.km):'')+'"></div>'
     +'<div class="mz-fld"><label>Autonomía (km)</label><input type="number" id="mzAuton" step="1" placeholder="restante" value="'+(ed?v(ed.autonomia):'')+'"></div>'
     +'<div class="mz-fld"><label>Litros</label><input type="number" id="mzLitros" step="0.01" placeholder="0,00" value="'+(ed?v(ed.litros):'')+'"></div>'
+    +(function(){ var last=arr.length?arr[arr.length-1]:null, g=ed?_mzGas(ed):(last?_mzGas(last):'Repsol');
+        return '<div class="mz-fld"><label>Gasolinera</label><select id="mzGas">'+['Repsol','Ballenoil'].map(function(x){ return '<option'+(x===g?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>'; })()
     +'<div class="mz-fld"><label>Precio (€)</label><input type="number" id="mzPrecio" step="0.01" placeholder="0,00" value="'+(ed?v(ed.precio):'')+'"></div>'
     +'<div class="mz-actions"><button class="btn mz-big" data-mzsave>'+(ed?'Guardar cambios':'Añadir repostaje')+'</button>'+(ed?'<button class="btn ghost" data-mzcancel>Cancelar</button>':'')+'</div>'
     +'</div></div></div></div>';
@@ -99,7 +116,7 @@ function renderMazinger(){
     var open=!!window._mzRow[e.id];
     return '<div class="mz-item'+(open?' open':'')+'"><div class="mz-ih" data-mzrow="'+e.id+'">'
       +'<span class="mz-arw">▶</span>'
-      +'<span class="mz-fch">'+(e.fecha?ddmmyyyy(e.fecha):'—')+'</span>'
+      +'<span class="mz-fch">'+(e.fecha?ddmmyyyy(e.fecha):'—')+' '+_mzGasChip(e._gas)+'</span>'
       +'<span class="mz-km">'+_mzNum(e.km,0)+' km</span>'
       +'<span class="mz-n">'+_mzNum(e.litros,2)+' L</span>'
       +'<span class="mz-cons">'+(e._cons!=null?_mzNum(e._cons,2):'—')+'<span class="mz-u"> L/100km</span></span>'
@@ -110,6 +127,7 @@ function renderMazinger(){
       +'<div class="d"><span>Km recorridos</span>'+(e._kmRec!=null?_mzNum(e._kmRec,0)+' km':'—')+'</div>'
       +'<div class="d"><span>€/L</span>'+(e._eurL!=null?_mzNum(e._eurL,3)+' €':'—')+'</div>'
       +'<div class="d"><span>€/100km</span>'+(e._eur100!=null?_mzNum(e._eur100,2)+' €':'—')+'</div>'
+      +'<div class="d"><span>Gasolina de este tramo</span>'+(e._gasTramo?(e._mezcla?'mezcla ('+e._gasTramo+' + resto de antes)':e._gasTramo):'—')+'</div>'
       +'</div><div class="mz-acts"><button class="btn ghost sm" data-mzedit="'+e.id+'">✎ Editar</button><button class="btn danger sm" data-mzdel="'+e.id+'">🗑 Eliminar</button></div></div></div>';
   }).join('');
   var totrow=arr.length?'<div class="mz-tot"><span></span><span>TOTALES</span><span>'+arr.length+' repostajes</span><span>'+_mzNum(totKm,0)+' km</span><span>'+_mzNum(consMedio,2)+'</span><span>'+fmt(gastoTotal)+'</span></div>':'';
@@ -128,12 +146,27 @@ function renderMazinger(){
   var charts=(chart1||chart2)?'<div class="mz-charts">'+(chart1?'<div class="mz-chart">'+chart1+'</div>':'')+(chart2?'<div class="mz-chart">'+chart2+'</div>':'')+'</div>':'<div class="mz-nota">Aún no hay datos suficientes para los gráficos.</div>';
   var grafBlk='<div class="blk mz-blk'+(ui.graf?' open':'')+'"><div class="blk-h" data-mzblk="graf"><span class="blk-arw">▶</span><span class="blk-ic">📊</span><div><div class="blk-t">Gráficos</div><div class="blk-sub">Consumo por repostaje y gasto mensual</div></div></div><div class="blk-b">'+charts+'</div></div>';
 
-  host.innerHTML=hero+kpis+form+listBlk+grafBlk;
+  /* [2-ene-2027] Repsol frente a Ballenoil: se compara el CONSUMO (el precio cambia cada semana y no es comparable) */
+  var PG=_mzPorGas(arr), gs=['Repsol','Ballenoil'].filter(function(g){ return PG.G[g]; });
+  var cons=function(q){ return q&&q.km?q.lit/q.km*100:null; };
+  var filaG=function(g){ var q=PG.G[g], c=cons(q); return '<tr><td>'+_mzGasChip(g)+'</td><td class="r">'+q.rep+'</td><td class="r">'+q.n+'</td><td class="r">'+_mzNum(q.km,0)+' km</td><td class="r"><b>'+(c!=null?_mzNum(c,2)+' L/100km':'—')+'</b></td><td class="r">'+(q.litC?_mzNum(q.eur/q.litC,3)+' €/L':'—')+'</td></tr>'; };
+  var cR=cons(PG.G.Repsol), cB=cons(PG.G.Ballenoil), nB=PG.G.Ballenoil?PG.G.Ballenoil.n:0;
+  var veredicto=(cR!=null&&cB!=null)?('Con Ballenoil gastas <b>'+(cB>=cR?'+':'−')+_mzNum(Math.abs(cB-cR),2)+' L/100km</b> ('+(cB>=cR?'+':'−')+_mzNum(Math.abs(cB/cR-1)*100,1)+' %) '+(cB>=cR?'más':'menos')+' que con Repsol.'+(nB<5?' <span style="color:#B45309">Con '+nB+' tramo'+(nB===1?'':'s')+' aún es poco: cada tramo varía ±10 % por el tipo de conducción. Espera a tener unos 5.</span>':''))
+    :(PG.G.Ballenoil?'Aún no hay ningún tramo hecho con gasolina de Ballenoil: el primer repostaje en Ballenoil mide la gasolina de Repsol que llevabas. Desde el segundo ya cuenta para Ballenoil.':'Cuando reposte en Ballenoil, elige «Ballenoil» en el formulario y aquí saldrá la comparación.');
+  var cmpBlk='<div class="blk mz-blk'+(ui.cmp!==false?' open':'')+'"><div class="blk-h" data-mzblk="cmp"><span class="blk-arw">▶</span><span class="blk-ic">⚖️</span><div><div class="blk-t">Repsol frente a Ballenoil</div><div class="blk-sub">Consumo medio de cada gasolinera · el precio no se compara porque cambia cada semana</div></div></div><div class="blk-b"><div style="padding:12px 16px">'
+    +'<div style="overflow-x:auto"><table class="mz-gtab"><thead><tr><th>Gasolinera</th><th class="r">Repostajes</th><th class="r">Tramos medidos</th><th class="r">Km</th><th class="r">Consumo medio</th><th class="r">Precio medio pagado</th></tr></thead><tbody>'+gs.map(filaG).join('')
+    +(PG.mez.n?'<tr class="mz-mez"><td>Transición (depósito mezclado)</td><td></td><td class="r">'+PG.mez.n+'</td><td class="r">'+_mzNum(PG.mez.km,0)+' km</td><td class="r">'+_mzNum(PG.mez.lit/PG.mez.km*100,2)+' L/100km</td><td></td></tr>':'')
+    +'</tbody></table></div><div class="mz-nota" style="margin-top:8px">'+veredicto+'</div>'
+    +'<div class="mz-nota">Cómo se cuenta: los litros de cada repostaje cubren los km desde el anterior, y esos km se hicieron con la gasolina del repostaje <b>anterior</b>. Por eso cada tramo se apunta a la gasolinera donde llenaste la vez antes. El primer tramo tras cambiar lleva algo de la anterior en el depósito y cuenta ya para la nueva. El total de arriba sigue contando todo.</div>'
+    +'</div></div></div>';
+
+  host.innerHTML=hero+kpis+cmpBlk+form+listBlk+grafBlk;
+  if(!document.getElementById('mzGasCss')){ var st=document.createElement('style'); st.id='mzGasCss'; st.textContent='.mz-gas{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}.mz-gtab{width:100%;border-collapse:collapse;font-size:13px}.mz-gtab th{font-size:11.5px;color:#64748B;text-align:left;font-weight:700;padding:6px 8px;border-bottom:1px solid #E2E8F0}.mz-gtab td{padding:7px 8px;border-bottom:1px solid #F1F5F9}.mz-gtab .r{text-align:right}.mz-gtab tr.mz-mez td{color:#64748B;font-style:italic}@media(max-width:700px){.mz-gtab th:nth-child(2),.mz-gtab td:nth-child(2),.mz-gtab th:nth-child(6),.mz-gtab td:nth-child(6){display:none}}'; document.head.appendChild(st); }
 
   if(!renderMazinger._bound){ renderMazinger._bound=true;
     sec.addEventListener('click',function(ev){
       var t;
-      if(t=ev.target.closest('[data-mzblk]')){ var k=t.getAttribute('data-mzblk'); window._mzUI[k]=!window._mzUI[k]; var blk=t.closest('.mz-blk'); if(blk)blk.classList.toggle('open'); return; }
+      if(t=ev.target.closest('[data-mzblk]')){ var k=t.getAttribute('data-mzblk'); window._mzUI[k]=(k==='cmp')?(window._mzUI[k]===false):!window._mzUI[k]; var blk=t.closest('.mz-blk'); if(blk)blk.classList.toggle('open'); return; }
       if(t=ev.target.closest('[data-mzsave]')){ _mzSaveFromForm(); return; }
       if(t=ev.target.closest('[data-mzcancel]')){ _mzEdit=null; renderMazinger(); return; }
       if(t=ev.target.closest('[data-mzedit]')){ _mzEdit=t.getAttribute('data-mzedit'); window._mzUI.add=true; renderMazinger(); var f=document.getElementById('mzFecha'); if(f)f.scrollIntoView({block:'center'}); return; }

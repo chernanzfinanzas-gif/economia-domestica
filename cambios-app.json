@@ -259,6 +259,13 @@
    "que": "Azul (A): todo lo invertido, también lo pagado con dividendos, frente a valor + dividendos cobrados. Verde (B): lo salido de tu bolsillo frente al valor. Las dos parejas dan la misma ganancia. El IBEX, en naranja, lleva el dinero de tu bolsillo y se compara con la verde fuerte. La línea gris de precio de coste sale de la gráfica y queda en la línea «Hoy».",
    "efecto": "Cada pareja trae su ganancia escrita (289.415 € en las dos) y el IBEX dice cuánto le sacas (68.354 €).",
    "donde": "Mi cartera › Rentabilidad › Invertido, valor e IBEX"
+  },
+  {
+   "fecha": "2027-01-02",
+   "titulo": "Mazinger Z: cada repostaje lleva su gasolinera y se compara Repsol con Ballenoil",
+   "que": "El formulario pide la gasolinera (Repsol o Ballenoil; por defecto, la del último repostaje). Los repostajes anteriores quedan como Repsol. Un bloque nuevo compara el consumo medio de cada una. Cada tramo se apunta a la gasolinera del repostaje anterior, que es la gasolina que se gastó. El total de arriba no cambia.",
+   "efecto": "El primer repostaje en Ballenoil todavía cuenta como consumo de Repsol; desde el segundo se mide Ballenoil.",
+   "donde": "Finanzas › Mazinger Z"
   }
  ]
 }
